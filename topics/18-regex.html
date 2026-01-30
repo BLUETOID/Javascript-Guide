@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regular Expressions - JavaScript Guide</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/prism-light.css">
+</head>
+<body class="topic-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                JS Guide
+            </a>
+            <div class="nav-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" placeholder="Search topics..." id="searchInput">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Topic Header -->
+    <header class="topic-header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <a href="../index.html#intermediate">Expert</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <span>Regular Expressions</span>
+            </nav>
+            <h1>Regular Expressions</h1>
+            <div class="topic-meta">
+                <span class="topic-time">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    20 min read
+                </span>
+                <span class="topic-level intermediate">Intermediate</span>
+            </div>
+            <p class="topic-description">Master pattern matching with regular expressions for searching, validating, and transforming text in JavaScript.</p>
+        </div>
+    </header>
+
+    <!-- Topic Content -->
+    <div class="topic-content container">
+        <main class="topic-main">
+
+                
+                    <h2 id="basics">RegExp Basics</h2>
+                    <p>Regular expressions are patterns used to match character combinations in strings.</p>
+                    
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Creating regular expressions
+const regex1 = /pattern/;              // Literal notation
+const regex2 = new RegExp("pattern");  // Constructor
+
+// Flags
+const caseInsensitive = /pattern/i;    // Case insensitive
+const globalSearch = /pattern/g;       // Find all matches
+const multiLine = /pattern/m;          // Multi-line mode
+const combined = /pattern/gim;         // Multiple flags
+
+// Basic testing
+const pattern = /hello/i;
+console.log(pattern.test("Hello World")); // true
+console.log(pattern.test("Hi there"));    // false
+
+// Finding matches
+const text = "Hello World, hello universe";
+console.log(text.match(/hello/));   // ["hello", index: 13...]
+console.log(text.match(/hello/g));  // ["hello"]
+console.log(text.match(/hello/gi)); // ["Hello", "hello"]
+
+// exec() - more detail
+const regex = /hello/gi;
+let match;
+while ((match = regex.exec(text)) !== null) {
+    console.log(`Found "${match[0]}" at index ${match.index}`);
+}
+// Found "Hello" at index 0
+// Found "hello" at index 13
+
+// Search position
+console.log(text.search(/world/i)); // 6 (index of first match)
+console.log(text.search(/xyz/));    // -1 (not found)
+
+// Replace
+console.log(text.replace(/hello/gi, "Hi"));
+// "Hi World, Hi universe"</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="patterns">Pattern Characters</h2>
+                    <p>Special characters and sequences for building patterns.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// ===== Character Classes =====
+/\d/    // Any digit (0-9)
+/\D/    // Any non-digit
+/\w/    // Word character (a-z, A-Z, 0-9, _)
+/\W/    // Non-word character
+/\s/    // Whitespace (space, tab, newline)
+/\S/    // Non-whitespace
+/./     // Any character except newline
+
+// Examples
+console.log("abc123".match(/\d+/));  // ["123"]
+console.log("hello world".match(/\s/)); // [" "]
+
+// ===== Character Sets =====
+/[abc]/     // Match a, b, or c
+/[a-z]/     // Match any lowercase letter
+/[A-Z]/     // Match any uppercase letter
+/[0-9]/     // Match any digit
+/[a-zA-Z]/  // Match any letter
+/[^abc]/    // Match anything EXCEPT a, b, c (negation)
+
+console.log("apple".match(/[aeiou]/g)); // ["a", "e"]
+console.log("abc123".match(/[^a-z]/g)); // ["1", "2", "3"]
+
+// ===== Anchors =====
+/^hello/    // Start of string
+/world$/    // End of string
+/\bhello\b/ // Word boundary
+
+console.log(/^hello/.test("hello world")); // true
+console.log(/^hello/.test("say hello"));   // false
+console.log(/\bcat\b/.test("category"));   // false
+console.log(/\bcat\b/.test("my cat"));     // true
+
+// ===== Quantifiers =====
+/a*/      // 0 or more a's
+/a+/      // 1 or more a's
+/a?/      // 0 or 1 a
+/a{3}/    // Exactly 3 a's
+/a{2,4}/  // 2 to 4 a's
+/a{2,}/   // 2 or more a's
+
+console.log("aaa".match(/a{2,}/)); // ["aaa"]
+console.log("ab".match(/a+b/));    // ["ab"]
+
+// Greedy vs Lazy
+const html = "<div>content</div>";
+console.log(html.match(/<.+>/));   // ["<div>content</div>"] (greedy)
+console.log(html.match(/<.+?>/));  // ["<div>"] (lazy, add ?)
+
+// ===== Groups =====
+/(abc)/       // Capturing group
+/(?:abc)/     // Non-capturing group
+/(a|b)/       // Alternation (a or b)
+
+const datePattern = /(\d{4})-(\d{2})-(\d{2})/;
+const dateMatch = "2024-01-15".match(datePattern);
+console.log(dateMatch[0]); // "2024-01-15" (full match)
+console.log(dateMatch[1]); // "2024" (group 1)
+console.log(dateMatch[2]); // "01" (group 2)
+console.log(dateMatch[3]); // "15" (group 3)
+
+// Named groups
+const namedPattern = /(?<year>\d{4})-(?<month>\d{2})-(?<day>\d{2})/;
+const namedMatch = "2024-01-15".match(namedPattern);
+console.log(namedMatch.groups.year);  // "2024"
+console.log(namedMatch.groups.month); // "01"</code></pre>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-box-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            <span>Escape Special Characters</span>
+                        </div>
+                        <p>These characters have special meaning and need escaping with <code>\</code>: <code>. * + ? ^ $ { } [ ] ( ) | \ /</code></p>
+                    </div>
+                
+
+                
+                    <h2 id="methods">String & RegExp Methods</h2>
+                    <p>Use regex with string methods for powerful text manipulation.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// ===== String Methods =====
+
+// match() - find matches
+"hello world".match(/o/g); // ["o", "o"]
+
+// matchAll() - iterator of all matches with details
+const text = "test1 test2 test3";
+const matches = text.matchAll(/test(\d)/g);
+for (const match of matches) {
+    console.log(match[0], match[1], match.index);
+}
+// "test1", "1", 0
+// "test2", "2", 6
+// "test3", "3", 12
+
+// replace() - replace matches
+"hello world".replace(/o/g, "0"); // "hell0 w0rld"
+
+// Replace with callback
+"hello world".replace(/\w+/g, (word) => {
+    return word.toUpperCase();
+}); // "HELLO WORLD"
+
+// Replace with capture groups
+"John Smith".replace(/(\w+) (\w+)/, "$2, $1"); // "Smith, John"
+
+// Named group replacement
+"2024-01-15".replace(
+    /(?<y>\d{4})-(?<m>\d{2})-(?<d>\d{2})/,
+    "$<d>/$<m>/$<y>"
+); // "15/01/2024"
+
+// replaceAll() - replace all (ES2021)
+"hello hello".replaceAll(/hello/g, "hi"); // "hi hi"
+
+// split() - split by pattern
+"apple, banana,  orange".split(/,\s*/); 
+// ["apple", "banana", "orange"]
+
+"one1two2three3".split(/\d/);
+// ["one", "two", "three", ""]
+
+// search() - find index
+"hello world".search(/world/); // 6
+
+
+// ===== RegExp Methods =====
+
+// test() - check if matches
+/\d+/.test("abc123"); // true
+/\d+/.test("abcdef"); // false
+
+// exec() - detailed match info
+const regex = /(\w+)@(\w+)/g;
+const str = "user@domain other@site";
+let result;
+
+while ((result = regex.exec(str)) !== null) {
+    console.log({
+        full: result[0],
+        user: result[1],
+        domain: result[2],
+        index: result.index
+    });
+}</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="common-patterns">Common Patterns</h2>
+                    <p>Useful regex patterns for validation and parsing.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Email (basic)
+const emailPattern = /^[\w.-]+@[\w.-]+\.\w{2,}$/;
+emailPattern.test("user@example.com"); // true
+
+// URL
+const urlPattern = /^https?:\/\/[\w.-]+(?:\/[\w.-]*)*\/?$/;
+urlPattern.test("https://example.com/path"); // true
+
+// Phone number (various formats)
+const phonePattern = /^[\d\s\-+()]{10,}$/;
+phonePattern.test("+1 (555) 123-4567"); // true
+
+// Password (8+ chars, letter, number, special)
+const passwordPattern = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/;
+passwordPattern.test("Pass@123"); // true
+
+// Date (YYYY-MM-DD)
+const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+
+// Time (HH:MM or HH:MM:SS)
+const timePattern = /^\d{2}:\d{2}(:\d{2})?$/;
+
+// Hex color
+const hexColorPattern = /^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/;
+hexColorPattern.test("#FFF"); // true
+hexColorPattern.test("#1a2b3c"); // true
+
+// IP address (IPv4)
+const ipPattern = /^(\d{1,3}\.){3}\d{1,3}$/;
+
+// Credit card (basic, just 16 digits)
+const cardPattern = /^\d{4}[- ]?\d{4}[- ]?\d{4}[- ]?\d{4}$/;
+
+// Slug (URL-friendly string)
+const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+// Username (alphanumeric, underscore, 3-16 chars)
+const usernamePattern = /^[a-zA-Z0-9_]{3,16}$/;
+
+// Extract hashtags
+const text = "Hello #world and #javascript";
+const hashtags = text.match(/#\w+/g); // ["#world", "#javascript"]
+
+// Extract mentions
+const mentions = "@user1 and @user2".match(/@\w+/g);
+// ["@user1", "@user2"]
+
+// Extract URLs from text
+const urlExtractor = /https?:\/\/[^\s]+/g;
+"Visit https://example.com for more".match(urlExtractor);
+// ["https://example.com"]
+
+// Remove HTML tags
+const html = "<p>Hello <b>World</b></p>";
+html.replace(/<[^>]+>/g, ""); // "Hello World"
+
+// Trim whitespace
+"  hello  ".replace(/^\s+|\s+$/g, ""); // "hello"
+
+// Collapse multiple spaces
+"hello   world".replace(/\s+/g, " "); // "hello world"</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="advanced">Advanced Features</h2>
+                    <p>Lookahead, lookbehind, and Unicode support.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// ===== Lookahead =====
+// Positive lookahead (?=...) - matches if followed by
+/\d+(?=px)/.test("100px"); // true - digit followed by "px"
+"100px 50em".match(/\d+(?=px)/g); // ["100"]
+
+// Negative lookahead (?!...) - matches if NOT followed by
+/\d+(?!px)/.test("100em"); // true
+"100px 50em".match(/\d+(?!px)/g); // ["10", "50"]
+
+// ===== Lookbehind =====
+// Positive lookbehind (?<=...) - matches if preceded by
+/(?<=\$)\d+/.test("$100"); // true
+"$100 €200".match(/(?<=\$)\d+/g); // ["100"]
+
+// Negative lookbehind (?<!...) - matches if NOT preceded by
+/(?<!\$)\d+/.test("100"); // true
+"$100 200".match(/(?<!\$)\d+/g); // ["00", "200"]
+
+// Password validation with lookahead
+const strongPassword = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+// Must have: lowercase, uppercase, digit, special char, 8+ chars
+
+// ===== Unicode =====
+// Unicode flag (u) for proper Unicode handling
+const unicodePattern = /\u{1F600}/u; // 😀
+unicodePattern.test("😀"); // true
+
+// Unicode property escapes
+const letter = /\p{Letter}/u;     // Any letter
+const emoji = /\p{Emoji}/u;       // Any emoji
+const script = /\p{Script=Greek}/u; // Greek letters
+
+"Ω".match(/\p{Script=Greek}/u); // ["Ω"]
+"😀".match(/\p{Emoji}/u);       // ["😀"]
+
+// ===== Sticky Flag (y) =====
+// Only matches at lastIndex position
+const sticky = /\d+/y;
+sticky.lastIndex = 5;
+sticky.exec("abc12345"); // ["345"]
+
+// ===== dotAll Flag (s) =====
+// Makes . match newlines too
+/hello.world/.test("hello\nworld");  // false
+/hello.world/s.test("hello\nworld"); // true
+
+// ===== Backreferences =====
+// Match repeated patterns
+const repeated = /(\w+)\s+\1/;
+repeated.test("hello hello"); // true
+repeated.test("hello world"); // false
+
+// Match HTML tags
+const htmlTag = /<(\w+)>.*?<\/\1>/;
+htmlTag.test("<div>content</div>"); // true
+htmlTag.test("<div>content</p>");   // false</code></pre>
+                    </div>
+
+                    <div class="info-box info-box-tip">
+                        <div class="info-box-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                <path d="M2 17l10 5 10-5"></path>
+                                <path d="M2 12l10 5 10-5"></path>
+                            </svg>
+                            <span>Testing Regex</span>
+                        </div>
+                        <p>Use online tools like regex101.com to build and test regular expressions with explanations of each part.</p>
+                    </div>
+                
+
+                
+                    <h2 id="summary">Summary</h2>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <h4>Character Classes</h4>
+                            <p>\d, \w, \s for digits, words, whitespace</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Quantifiers</h4>
+                            <p>*, +, ?, {n,m} for repetition</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Anchors</h4>
+                            <p>^, $, \b for positions</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Groups</h4>
+                            <p>() for capturing, (?:) for non-capturing</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Lookahead/behind</h4>
+                            <p>(?=), (?!), (?<=), (?&lt;!)</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Flags</h4>
+                            <p>g, i, m, s, u for behavior</p>
+                        </div>
+                    </div>
+                
+
+                <nav class="topic-nav">
+                    <a href="17-json-api.html" class="topic-nav-link prev">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                        <div>
+                            <span class="nav-label">Previous</span>
+                            <span class="nav-title">JSON & API</span>
+                        </div>
+                    </a>
+                    <a href="19-debugging.html" class="topic-nav-link next">
+                        <div>
+                            <span class="nav-label">Next</span>
+                            <span class="nav-title">Debugging</span>
+                        </div>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </a>
+                </nav>
+            
+        </main>
+
+        <!-- Sidebar: Table of Contents -->
+        <aside class="topic-sidebar">
+            <div class="toc">
+                <div class="toc-title">On This Page</div>
+                <ul class="toc-list">
+                    <li><a href="#basics">RegExp Basics</a></li>
+                    <li><a href="#patterns">Pattern Characters</a></li>
+                    <li><a href="#methods">Methods</a></li>
+                    <li><a href="#common-patterns">Common Patterns</a></li>
+                    <li><a href="#advanced">Advanced Features</a></li>
+                    <li><a href="#summary">Summary</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <span>JavaScript Guide</span>
+                </div>
+                <p class="footer-text">A comprehensive learning resource for JavaScript developers.</p>
+            </div>
+            <div class="footer-bottom">
+                <p>Built for learning. Open source and free to use.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/prism.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

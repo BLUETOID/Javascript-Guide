@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Syntax & Fundamentals - JavaScript Guide</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/prism-light.css">
+</head>
+<body class="topic-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                <span>JS Guide</span>
+            </a>
+            <div class="nav-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" id="search-input" placeholder="Search topics...">
+            </div>
+            <div class="nav-links">
+                <a href="../index.html#foundations" class="nav-link">Foundations</a>
+                <a href="../index.html#intermediate" class="nav-link">Intermediate</a>
+                <a href="../index.html#advanced" class="nav-link">Advanced</a>
+                <a href="../index.html#expert" class="nav-link">Expert</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Topic Header -->
+    <header class="topic-header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <a href="../index.html#foundations">Foundations</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <span>Basic Syntax & Fundamentals</span>
+            </nav>
+            <h1>Basic Syntax & Fundamentals</h1>
+            <div class="topic-meta">
+                <span class="topic-time">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    30 min read
+                </span>
+                <span class="topic-level beginner">Beginner</span>
+            </div>
+            <p class="topic-description">Master the building blocks of JavaScript: variables, data types, operators, and expressions. These fundamentals form the foundation for everything you'll build.</p>
+        </div>
+    </header>
+
+    <!-- Topic Content -->
+    <div class="topic-content container">
+        <main class="topic-main">
+            
+            <!-- Section: Variables -->
+            <h2 id="variables">Variables: Storing Data</h2>
+            
+            <p>Variables are containers that store data values. Think of them as labeled boxes where you can put information and retrieve it later using the label.</p>
+            
+            <p>JavaScript provides three ways to declare variables:</p>
+
+            <h3 id="let-keyword">let - For Changeable Values</h3>
+            
+            <p>Use <code>let</code> when you need a variable whose value can change.</p>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// Declare a variable
+let age = 25;
+console.log(age); // Output: 25
+
+// Change the value
+age = 26;
+console.log(age); // Output: 26
+
+// Declare without initial value
+let score;
+console.log(score); // Output: undefined
+
+score = 100;
+console.log(score); // Output: 100</code></pre>
+            </div>
+
+            <h3 id="const-keyword">const - For Fixed Values</h3>
+            
+            <p>Use <code>const</code> for values that should never change after assignment. This is the preferred choice when you know the value won't need to be reassigned.</p>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// Constants cannot be reassigned
+const PI = 3.14159;
+const APP_NAME = "My Application";
+const MAX_USERS = 100;
+
+console.log(PI); // Output: 3.14159
+
+// This will cause an error:
+// PI = 3.14; // TypeError: Assignment to constant variable
+
+// const must be initialized when declared
+// const x; // SyntaxError: Missing initializer</code></pre>
+            </div>
+
+            <div class="info-box warning">
+                <div class="info-box-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                </div>
+                <div class="info-box-content">
+                    <h4>const with Objects and Arrays</h4>
+                    <p>While you can't reassign a <code>const</code>, you CAN modify the contents of objects and arrays. The reference is constant, not the data inside.</p>
+                </div>
+            </div>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// const with arrays - modifying content is allowed
+const colors = ["red", "green"];
+colors.push("blue"); // This works!
+console.log(colors); // ["red", "green", "blue"]
+
+// colors = ["yellow"]; // Error: can't reassign
+
+// const with objects - modifying properties is allowed
+const user = { name: "John" };
+user.name = "Jane"; // This works!
+user.age = 30;      // This works too!
+console.log(user);  // { name: "Jane", age: 30 }
+
+// user = { name: "Bob" }; // Error: can't reassign</code></pre>
+            </div>
+
+            <h3 id="var-keyword">var - The Legacy Way</h3>
+            
+            <p><code>var</code> is the original way to declare variables in JavaScript. It's still supported but has quirks that can cause bugs.</p>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// var works similarly to let for basic usage
+var message = "Hello";
+message = "Hi";
+console.log(message); // "Hi"
+
+// But var has different scoping rules (function-scoped)
+// We'll cover this in detail in the Functions topic</code></pre>
+            </div>
+
+            <div class="info-box success">
+                <div class="info-box-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                </div>
+                <div class="info-box-content">
+                    <h4>Best Practice</h4>
+                    <p>Use <code>const</code> by default. Only use <code>let</code> when you know the value needs to change. Avoid <code>var</code> in modern JavaScript.</p>
+                </div>
+            </div>
+
+            <h3 id="naming-conventions">Variable Naming Rules</h3>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// Valid variable names
+let firstName = "John";      // camelCase (recommended)
+let last_name = "Doe";       // snake_case
+let _private = "secret";     // can start with underscore
+let $element = "jQuery";     // can start with $
+let café = "coffee";         // Unicode letters allowed
+let π = 3.14159;             // Unicode symbols work too
+
+// Invalid variable names
+// let 123abc = "error";     // Cannot start with number
+// let my-var = "error";     // Hyphens not allowed
+// let let = "error";        // Cannot use reserved words
+
+// Naming conventions
+const MAX_SIZE = 100;        // UPPER_SNAKE_CASE for constants
+let userAge = 25;            // camelCase for variables
+let isActive = true;         // prefix booleans with is/has/can</code></pre>
+            </div>
+
+            <!-- Section: Data Types -->
+            <h2 id="data-types">Data Types</h2>
+            
+            <p>JavaScript has eight data types. Seven are "primitive" (simple values) and one is "complex" (objects).</p>
+
+            <h3 id="primitive-types">Primitive Types</h3>
+
+            <h4>1. String - Text Data</h4>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// Three ways to create strings
+const single = 'Hello';           // Single quotes
+const double = "World";           // Double quotes
+const backtick = `Hello World`;   // Template literals (backticks)
+
+// String length
+console.log(single.length); // 5
+
+// Accessing characters
+console.log(single[0]);     // "H"
+console.log(single[4]);     // "o"
+
+// Template literals - embed expressions
+const name = "Alice";
+const age = 25;
+const greeting = `Hello, ${name}! You are ${age} years old.`;
+console.log(greeting); // "Hello, Alice! You are 25 years old."
+
+// Multi-line strings (only with backticks)
+const multiLine = `
+    This is line 1
+    This is line 2
+    This is line 3
+`;
+
+// Escape characters
+const escaped = "She said \"Hello!\"";  // She said "Hello!"
+const newLine = "Line 1\nLine 2";       // \n = new line
+const tab = "Column1\tColumn2";         // \t = tab</code></pre>
+            </div>
+
+            <h4>2. Number - Numeric Data</h4>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// Integers and decimals are both "number" type
+const integer = 42;
+const decimal = 3.14;
+const negative = -10;
+
+// Scientific notation
+const big = 1.5e6;     // 1,500,000
+const small = 1.5e-6;  // 0.0000015
+
+// Special numeric values
+const infinity = Infinity;
+const negInfinity = -Infinity;
+const notANumber = NaN;  // Result of invalid math
+
+// Checking for special values
+console.log(isNaN(NaN));          // true
+console.log(isFinite(100));       // true
+console.log(isFinite(Infinity));  // false
+
+// Number methods
+const num = 3.14159;
+console.log(num.toFixed(2));      // "3.14" (string)
+console.log(num.toPrecision(3));  // "3.14" (string)
+
+// Parsing strings to numbers
+console.log(parseInt("42"));       // 42
+console.log(parseFloat("3.14"));   // 3.14
+console.log(Number("123"));        // 123
+console.log(+"456");               // 456 (unary plus)</code></pre>
+            </div>
+
+            <h4>3. Boolean - True or False</h4>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// Boolean values
+const isActive = true;
+const isComplete = false;
+
+// Comparisons return booleans
+console.log(5 > 3);   // true
+console.log(5 < 3);   // false
+console.log(5 === 5); // true
+
+// Truthy and Falsy values
+// Falsy: false, 0, "", null, undefined, NaN
+// Truthy: everything else
+
+console.log(Boolean(0));         // false
+console.log(Boolean(""));        // false
+console.log(Boolean(null));      // false
+console.log(Boolean(undefined)); // false
+
+console.log(Boolean(1));         // true
+console.log(Boolean("hello"));   // true
+console.log(Boolean([]));        // true (empty array is truthy!)
+console.log(Boolean({}));        // true (empty object is truthy!)</code></pre>
+            </div>
+
+            <h4>4. undefined - No Value Assigned</h4>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// Variable declared but not assigned
+let x;
+console.log(x);        // undefined
+console.log(typeof x); // "undefined"
+
+// Function with no return value
+function doNothing() {}
+console.log(doNothing()); // undefined
+
+// Accessing non-existent property
+const obj = { name: "John" };
+console.log(obj.age); // undefined</code></pre>
+            </div>
+
+            <h4>5. null - Intentional Empty Value</h4>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// null means "no value" intentionally
+let selectedUser = null;
+console.log(selectedUser); // null
+
+// typeof null is "object" (historical bug)
+console.log(typeof null); // "object"
+
+// Checking for null
+console.log(selectedUser === null); // true
+
+// null vs undefined
+let a;           // undefined (not assigned)
+let b = null;    // null (intentionally empty)
+
+console.log(a == b);  // true (loose equality)
+console.log(a === b); // false (strict equality)</code></pre>
+            </div>
+
+            <h4>6. Symbol - Unique Identifiers (ES6)</h4>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// Symbols are unique and immutable
+const sym1 = Symbol("description");
+const sym2 = Symbol("description");
+
+console.log(sym1 === sym2); // false (always unique!)
+
+// Useful for object property keys
+const id = Symbol("id");
+const user = {
+    name: "John",
+    [id]: 12345
+};
+
+console.log(user[id]); // 12345</code></pre>
+            </div>
+
+            <h4>7. BigInt - Large Integers (ES2020)</h4>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// Regular numbers have limits
+const maxSafe = Number.MAX_SAFE_INTEGER;
+console.log(maxSafe); // 9007199254740991
+
+// BigInt for larger numbers (add 'n' suffix)
+const bigNum = 9007199254740991n;
+const anotherBig = BigInt("9999999999999999999999");
+
+console.log(bigNum + 1n); // 9007199254740992n
+
+// Cannot mix BigInt and regular numbers
+// console.log(bigNum + 1); // TypeError!</code></pre>
+            </div>
+
+            <h3 id="typeof-operator">The typeof Operator</h3>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// typeof returns a string describing the type
+console.log(typeof "hello");     // "string"
+console.log(typeof 42);          // "number"
+console.log(typeof true);        // "boolean"
+console.log(typeof undefined);   // "undefined"
+console.log(typeof Symbol());    // "symbol"
+console.log(typeof 10n);         // "bigint"
+
+// Quirks
+console.log(typeof null);        // "object" (historical bug)
+console.log(typeof []);          // "object"
+console.log(typeof {});          // "object"
+console.log(typeof function(){}); // "function"</code></pre>
+            </div>
+
+            <!-- Section: Operators -->
+            <h2 id="operators">Operators</h2>
+
+            <h3 id="arithmetic-operators">Arithmetic Operators</h3>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// Basic arithmetic
+console.log(10 + 5);  // 15 (addition)
+console.log(10 - 5);  // 5  (subtraction)
+console.log(10 * 5);  // 50 (multiplication)
+console.log(10 / 5);  // 2  (division)
+console.log(10 % 3);  // 1  (modulus/remainder)
+console.log(2 ** 3);  // 8  (exponentiation)
+
+// Order of operations (PEMDAS)
+console.log(2 + 3 * 4);     // 14 (not 20)
+console.log((2 + 3) * 4);   // 20
+
+// Increment and decrement
+let count = 5;
+count++;        // count is now 6
+count--;        // count is now 5
+
+// Pre vs post increment
+let a = 5;
+console.log(a++); // 5 (returns old value, then increments)
+console.log(a);   // 6
+
+let b = 5;
+console.log(++b); // 6 (increments first, then returns)
+console.log(b);   // 6</code></pre>
+            </div>
+
+            <h3 id="comparison-operators">Comparison Operators</h3>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// Comparison operators return booleans
+console.log(5 > 3);   // true  (greater than)
+console.log(5 < 3);   // false (less than)
+console.log(5 >= 5);  // true  (greater than or equal)
+console.log(5 <= 4);  // false (less than or equal)
+
+// Equality: == vs ===
+console.log(5 == "5");   // true  (loose: converts types)
+console.log(5 === "5");  // false (strict: no conversion)
+console.log(5 === 5);    // true
+
+// Inequality: != vs !==
+console.log(5 != "5");   // false (loose)
+console.log(5 !== "5");  // true  (strict)
+
+// String comparison (lexicographic)
+console.log("apple" < "banana");  // true
+console.log("a" < "b");           // true
+console.log("2" > "10");          // true (string comparison!)</code></pre>
+            </div>
+
+            <div class="info-box success">
+                <div class="info-box-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                </div>
+                <div class="info-box-content">
+                    <h4>Best Practice</h4>
+                    <p>Always use <code>===</code> and <code>!==</code> (strict equality) to avoid unexpected type coercion bugs.</p>
+                </div>
+            </div>
+
+            <h3 id="logical-operators">Logical Operators</h3>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// AND (&&) - both must be true
+console.log(true && true);   // true
+console.log(true && false);  // false
+console.log(5 > 3 && 10 > 5); // true
+
+// OR (||) - at least one must be true
+console.log(true || false);  // true
+console.log(false || false); // false
+console.log(5 > 10 || 10 > 5); // true
+
+// NOT (!) - inverts the boolean
+console.log(!true);  // false
+console.log(!false); // true
+console.log(!0);     // true (0 is falsy)
+console.log(!"");    // true (empty string is falsy)
+
+// Short-circuit evaluation
+const user = null;
+const name = user && user.name; // undefined (doesn't error)
+const defaultName = name || "Guest"; // "Guest"
+
+// Nullish coalescing (??) - ES2020
+const value = null ?? "default";  // "default"
+const zero = 0 ?? "default";      // 0 (only null/undefined trigger default)</code></pre>
+            </div>
+
+            <h3 id="assignment-operators">Assignment Operators</h3>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">let x = 10;
+
+x += 5;   // x = x + 5  → 15
+x -= 3;   // x = x - 3  → 12
+x *= 2;   // x = x * 2  → 24
+x /= 4;   // x = x / 4  → 6
+x %= 4;   // x = x % 4  → 2
+x **= 3;  // x = x ** 3 → 8
+
+// Logical assignment (ES2021)
+let a = null;
+a ||= "default";  // a = a || "default" → "default"
+
+let b = "hello";
+b &&= "world";    // b = b && "world" → "world"
+
+let c = null;
+c ??= "fallback"; // c = c ?? "fallback" → "fallback"</code></pre>
+            </div>
+
+            <!-- Section: Type Conversion -->
+            <h2 id="type-conversion">Type Conversion</h2>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// To String
+String(123);          // "123"
+(123).toString();     // "123"
+123 + "";             // "123"
+
+// To Number
+Number("123");        // 123
+Number("hello");      // NaN
+Number(true);         // 1
+Number(false);        // 0
+parseInt("42px");     // 42
+parseFloat("3.14");   // 3.14
++"123";               // 123 (unary plus)
+
+// To Boolean
+Boolean(1);           // true
+Boolean(0);           // false
+Boolean("hello");     // true
+Boolean("");          // false
+!!value;              // Convert to boolean (double NOT)
+
+// Automatic coercion (be careful!)
+console.log("5" + 3);     // "53" (string concatenation)
+console.log("5" - 3);     // 2   (subtraction converts to number)
+console.log("5" * "2");   // 10  (multiplication converts)
+console.log(true + true); // 2   (booleans become 1)</code></pre>
+            </div>
+
+            <!-- Section: Comments -->
+            <h2 id="comments">Comments</h2>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// This is a single-line comment
+
+/*
+   This is a multi-line comment.
+   It can span multiple lines.
+   Useful for longer explanations.
+*/
+
+/**
+ * JSDoc comment - used for documentation
+ * @param {string} name - The user's name
+ * @returns {string} A greeting message
+ */
+function greet(name) {
+    return `Hello, ${name}!`;
+}
+
+// Comments are ignored by JavaScript
+let x = 5; // This comment explains the variable
+
+// Use comments to temporarily disable code
+// console.log("This won't run");</code></pre>
+            </div>
+
+            <!-- Section: Summary -->
+            <h2 id="summary">Summary</h2>
+
+            <p>In this chapter, you learned the fundamental building blocks of JavaScript:</p>
+
+            <ul>
+                <li><strong>Variables:</strong> Use <code>const</code> by default, <code>let</code> when values change, avoid <code>var</code></li>
+                <li><strong>Data Types:</strong> String, Number, Boolean, undefined, null, Symbol, BigInt, and Object</li>
+                <li><strong>Operators:</strong> Arithmetic, comparison, logical, and assignment operators</li>
+                <li><strong>Type Conversion:</strong> How to convert between types explicitly and beware of implicit coercion</li>
+                <li><strong>Comments:</strong> Document your code with single-line and multi-line comments</li>
+            </ul>
+
+            <div class="info-box success">
+                <div class="info-box-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                </div>
+                <div class="info-box-content">
+                    <h4>Next Steps</h4>
+                    <p>Now that you understand variables and data types, you're ready to learn how to control the flow of your programs with conditionals and loops!</p>
+                </div>
+            </div>
+
+            <!-- Topic Navigation -->
+            <nav class="topic-nav">
+                <a href="01-introduction.html" class="topic-nav-link prev">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 12H5"></path>
+                        <path d="m12 19-7-7 7-7"></path>
+                    </svg>
+                    <div>
+                        <div class="topic-nav-label">Previous Topic</div>
+                        <div class="topic-nav-title">Introduction & Setup</div>
+                    </div>
+                </a>
+                <a href="03-control-flow.html" class="topic-nav-link next">
+                    <div>
+                        <div class="topic-nav-label">Next Topic</div>
+                        <div class="topic-nav-title">Control Flow</div>
+                    </div>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14"></path>
+                        <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                </a>
+            </nav>
+
+        </main>
+
+        <!-- Sidebar: Table of Contents -->
+        <aside class="topic-sidebar">
+            <div class="toc">
+                <div class="toc-title">On This Page</div>
+                <ul class="toc-list">
+                    <li><a href="#variables">Variables</a></li>
+                    <li><a href="#let-keyword">let Keyword</a></li>
+                    <li><a href="#const-keyword">const Keyword</a></li>
+                    <li><a href="#var-keyword">var Keyword</a></li>
+                    <li><a href="#naming-conventions">Naming Conventions</a></li>
+                    <li><a href="#data-types">Data Types</a></li>
+                    <li><a href="#primitive-types">Primitive Types</a></li>
+                    <li><a href="#typeof-operator">typeof Operator</a></li>
+                    <li><a href="#operators">Operators</a></li>
+                    <li><a href="#arithmetic-operators">Arithmetic</a></li>
+                    <li><a href="#comparison-operators">Comparison</a></li>
+                    <li><a href="#logical-operators">Logical</a></li>
+                    <li><a href="#assignment-operators">Assignment</a></li>
+                    <li><a href="#type-conversion">Type Conversion</a></li>
+                    <li><a href="#comments">Comments</a></li>
+                    <li><a href="#summary">Summary</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <span>JavaScript Guide</span>
+                </div>
+                <p class="footer-text">A comprehensive learning resource for JavaScript developers.</p>
+            </div>
+            <div class="footer-bottom">
+                <p>Built for learning. Open source and free to use.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/prism.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

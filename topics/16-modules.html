@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modules - JavaScript Guide</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/prism-light.css">
+</head>
+<body class="topic-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                JS Guide
+            </a>
+            <div class="nav-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" placeholder="Search topics..." id="searchInput">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Topic Header -->
+    <header class="topic-header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <a href="../index.html#intermediate">Advanced</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <span>JavaScript Modules</span>
+            </nav>
+            <h1>JavaScript Modules</h1>
+            <div class="topic-meta">
+                <span class="topic-time">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    20 min read
+                </span>
+                <span class="topic-level intermediate">Intermediate</span>
+            </div>
+            <p class="topic-description">Organize your code into reusable modules with ES6 import/export syntax, dynamic imports, and module patterns.</p>
+        </div>
+    </header>
+
+    <!-- Topic Content -->
+    <div class="topic-content container">
+        <main class="topic-main">
+
+                
+                    <h2 id="why-modules">Why Modules?</h2>
+                    <p>Modules help organize code into separate files, avoid naming conflicts, and make code reusable and maintainable.</p>
+                    
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Without modules - global scope pollution
+// file1.js
+var userName = "John";
+function greet() { console.log("Hello"); }
+
+// file2.js
+var userName = "Jane"; // Conflict! Overwrites file1.js
+function greet() { }   // Conflict!
+
+// With modules - each file has its own scope
+// user.js
+export const userName = "John";
+export function greet() { console.log("Hello"); }
+
+// app.js
+import { userName, greet } from "./user.js";
+// No conflicts, explicit dependencies</code></pre>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-box-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            <span>Module Benefits</span>
+                        </div>
+                        <ul>
+                            <li>Encapsulation - private by default</li>
+                            <li>Explicit dependencies - clear imports</li>
+                            <li>Reusability - import anywhere</li>
+                            <li>Maintainability - smaller, focused files</li>
+                            <li>Tree shaking - remove unused code</li>
+                        </ul>
+                    </div>
+                
+
+                
+                    <h2 id="export">Exporting</h2>
+                    <p>Export variables, functions, and classes to make them available to other modules.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// ===== Named Exports =====
+// math.js
+
+// Export inline
+export const PI = 3.14159;
+
+export function add(a, b) {
+    return a + b;
+}
+
+export function subtract(a, b) {
+    return a - b;
+}
+
+export class Calculator {
+    multiply(a, b) {
+        return a * b;
+    }
+}
+
+// Or export at the end
+const E = 2.71828;
+function divide(a, b) {
+    return a / b;
+}
+
+export { E, divide };
+
+// Export with alias
+export { divide as div };
+
+
+// ===== Default Export =====
+// Each module can have ONE default export
+// logger.js
+export default class Logger {
+    log(message) {
+        console.log(`[LOG] ${message}`);
+    }
+    
+    error(message) {
+        console.error(`[ERROR] ${message}`);
+    }
+}
+
+// Or for functions
+// greet.js
+export default function greet(name) {
+    return `Hello, ${name}!`;
+}
+
+// Or for values
+// config.js
+export default {
+    apiUrl: "https://api.example.com",
+    timeout: 5000,
+    debug: true
+};
+
+
+// ===== Mixed Exports =====
+// utils.js
+export const VERSION = "1.0.0";
+export function helper() { }
+
+export default class Utils {
+    static format(value) { }
+}</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="import">Importing</h2>
+                    <p>Import modules to use their exports in your code.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// ===== Named Imports =====
+import { add, subtract, PI } from "./math.js";
+
+console.log(add(2, 3));    // 5
+console.log(PI);           // 3.14159
+
+// Import with alias
+import { add as addition, subtract as sub } from "./math.js";
+console.log(addition(2, 3)); // 5
+
+// Import all as namespace
+import * as math from "./math.js";
+console.log(math.add(2, 3)); // 5
+console.log(math.PI);        // 3.14159
+
+
+// ===== Default Imports =====
+import Logger from "./logger.js";
+// Can use any name for default imports
+import MyLogger from "./logger.js"; // Same thing
+
+const logger = new Logger();
+logger.log("Hello");
+
+
+// ===== Mixed Imports =====
+// Import default and named together
+import Utils, { VERSION, helper } from "./utils.js";
+
+console.log(VERSION);
+Utils.format("test");
+
+
+// ===== Side-Effect Imports =====
+// Import module for its side effects only
+import "./polyfills.js";
+import "./styles.css"; // With bundlers like webpack
+
+
+// ===== Import Paths =====
+// Relative paths
+import { func } from "./utils.js";       // Same directory
+import { func } from "../utils.js";      // Parent directory
+import { func } from "./lib/utils.js";   // Subdirectory
+
+// Absolute paths (with bundler/config)
+import { func } from "@/utils";          // Alias
+import { func } from "lodash";           // node_modules</code></pre>
+                    </div>
+
+                    <div class="info-box info-box-warning">
+                        <div class="info-box-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                <line x1="12" y1="9" x2="12" y2="13"></line>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                            <span>File Extension Required</span>
+                        </div>
+                        <p>In browsers and Node.js ES modules, you must include the file extension (e.g., <code>./utils.js</code>). Bundlers like webpack may allow omitting it.</p>
+                    </div>
+                
+
+                
+                    <h2 id="dynamic-imports">Dynamic Imports</h2>
+                    <p>Load modules on demand for code splitting and lazy loading.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Dynamic import returns a Promise
+const module = await import("./math.js");
+console.log(module.add(2, 3));
+
+// With .then()
+import("./math.js").then(module => {
+    console.log(module.PI);
+});
+
+// Conditional loading
+if (needsFeature) {
+    const { feature } = await import("./feature.js");
+    feature();
+}
+
+// Load based on user action
+button.addEventListener("click", async () => {
+    const { openModal } = await import("./modal.js");
+    openModal();
+});
+
+// Load based on route
+async function loadPage(route) {
+    switch (route) {
+        case "/home":
+            return import("./pages/home.js");
+        case "/about":
+            return import("./pages/about.js");
+        case "/contact":
+            return import("./pages/contact.js");
+        default:
+            return import("./pages/404.js");
+    }
+}
+
+// Dynamic path (variable)
+const lang = "en";
+const translations = await import(`./locales/${lang}.js`);
+
+// Import default export
+const { default: Component } = await import("./Component.js");
+
+// Error handling
+try {
+    const module = await import("./might-not-exist.js");
+} catch (error) {
+    console.error("Failed to load module:", error);
+    // Fallback behavior
+}
+
+// Preload modules
+function preloadModule(path) {
+    const link = document.createElement("link");
+    link.rel = "modulepreload";
+    link.href = path;
+    document.head.appendChild(link);
+}
+
+preloadModule("./heavy-feature.js");</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="re-export">Re-exporting</h2>
+                    <p>Create barrel files to simplify imports from multiple modules.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// utils/index.js - Barrel file
+
+// Re-export everything from a module
+export * from "./math.js";
+export * from "./string.js";
+export * from "./array.js";
+
+// Re-export specific items
+export { add, subtract } from "./math.js";
+export { capitalize, trim } from "./string.js";
+
+// Re-export with rename
+export { add as sum } from "./math.js";
+
+// Re-export default as named
+export { default as Logger } from "./Logger.js";
+export { default as Formatter } from "./Formatter.js";
+
+// Now import from one place
+// app.js
+import { 
+    add, 
+    subtract, 
+    capitalize, 
+    Logger 
+} from "./utils/index.js";
+
+// Or simply
+import { add, capitalize } from "./utils";
+
+
+// ===== Organizing a project =====
+// components/index.js
+export { Button } from "./Button.js";
+export { Modal } from "./Modal.js";
+export { Card } from "./Card.js";
+export { Input } from "./Input.js";
+
+// Usage
+import { Button, Modal, Card } from "./components";
+
+
+// ===== API module pattern =====
+// api/index.js
+export { fetchUsers, createUser } from "./users.js";
+export { fetchPosts, createPost } from "./posts.js";
+export { login, logout } from "./auth.js";
+
+// All API functions in one import
+import * as api from "./api";
+api.fetchUsers();
+api.login();</code></pre>
+                    </div>
+                
+
+                
+                    <h2>Modules in Browser</h2>
+                    <p>Use ES modules directly in modern browsers.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>HTML</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-html">&lt;!-- Use type="module" to enable ES modules --&gt;
+&lt;script type="module" src="./app.js"&gt;&lt;/script&gt;
+
+&lt;!-- Inline module --&gt;
+&lt;script type="module"&gt;
+    import { greet } from "./utils.js";
+    greet("World");
+&lt;/script&gt;
+
+&lt;!-- Fallback for older browsers --&gt;
+&lt;script type="module" src="./app.js"&gt;&lt;/script&gt;
+&lt;script nomodule src="./app-legacy.js"&gt;&lt;/script&gt;</code></pre>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Module behavior differences
+
+// 1. Modules are deferred by default
+// (equivalent to defer attribute)
+
+// 2. Modules run in strict mode automatically
+// "use strict" is implied
+
+// 3. Top-level 'this' is undefined
+console.log(this); // undefined in module, window in script
+
+// 4. Top-level variables are scoped to module
+const secret = "hidden"; // Not on window object
+
+// 5. import.meta - module metadata
+console.log(import.meta.url); // Full URL of current module
+
+// 6. Modules are loaded once and cached
+import "./init.js"; // Runs once
+import "./init.js"; // Uses cached version
+
+// 7. CORS required for cross-origin modules
+// Modules from other origins need proper CORS headers</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="commonjs">CommonJS (Node.js)</h2>
+                    <p>Node.js traditionally uses CommonJS modules. Understanding both systems is important.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// ===== CommonJS (Node.js traditional) =====
+// math.js
+const add = (a, b) => a + b;
+const subtract = (a, b) => a - b;
+
+module.exports = { add, subtract };
+// or
+exports.add = add;
+exports.subtract = subtract;
+
+// app.js
+const math = require("./math");
+console.log(math.add(2, 3));
+
+const { add, subtract } = require("./math");
+
+
+// ===== ES Modules in Node.js =====
+// package.json
+{
+    "type": "module" // Enable ES modules for .js files
+}
+
+// Or use .mjs extension for ES modules
+// math.mjs
+export const add = (a, b) => a + b;
+
+// app.mjs
+import { add } from "./math.mjs";
+
+
+// ===== Key Differences =====
+// CommonJS:
+// - require() is synchronous
+// - Can use conditionally
+// - Variables are copied
+// - require is a function call
+
+// ES Modules:
+// - import is asynchronous
+// - Static (top-level only)*
+// - Variables are live bindings
+// - import is a declaration
+
+// *Dynamic import() works anywhere
+
+// Interop: Import CommonJS in ES Module
+import pkg from "./commonjs-module.cjs";
+const { namedExport } = pkg;
+
+// Interop: Require ES Module in CommonJS
+// (requires async context)
+const module = await import("./es-module.mjs");</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="summary">Summary</h2>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <h4>Named Export</h4>
+                            <p><code>export { name }</code> - multiple per file</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Default Export</h4>
+                            <p><code>export default</code> - one per file</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Named Import</h4>
+                            <p><code>import { name }</code> - specific items</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Dynamic Import</h4>
+                            <p><code>import()</code> - load on demand</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Barrel Files</h4>
+                            <p>Re-export for cleaner imports</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Browser Usage</h4>
+                            <p><code>&lt;script type="module"&gt;</code></p>
+                        </div>
+                    </div>
+                
+
+                <nav class="topic-nav">
+                    <a href="15-es6-features.html" class="topic-nav-link prev">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                        <div>
+                            <span class="nav-label">Previous</span>
+                            <span class="nav-title">ES6+ Features</span>
+                        </div>
+                    </a>
+                    <a href="17-json-api.html" class="topic-nav-link next">
+                        <div>
+                            <span class="nav-label">Next</span>
+                            <span class="nav-title">JSON & API</span>
+                        </div>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </a>
+                </nav>
+            
+        </main>
+
+        <!-- Sidebar: Table of Contents -->
+        <aside class="topic-sidebar">
+            <div class="toc">
+                <div class="toc-title">On This Page</div>
+                <ul class="toc-list">
+                    <li><a href="#why-modules">Why Modules?</a></li>
+                    <li><a href="#export">Exporting</a></li>
+                    <li><a href="#import">Importing</a></li>
+                    <li><a href="#dynamic-imports">Dynamic Imports</a></li>
+                    <li><a href="#re-export">Re-exporting</a></li>
+                    <li><a href="#browser-modules">Browser Modules</a></li>
+                    <li><a href="#commonjs">CommonJS</a></li>
+                    <li><a href="#summary">Summary</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <span>JavaScript Guide</span>
+                </div>
+                <p class="footer-text">A comprehensive learning resource for JavaScript developers.</p>
+            </div>
+            <div class="footer-bottom">
+                <p>Built for learning. Open source and free to use.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/prism.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Flow - JavaScript Guide</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/prism-light.css">
+</head>
+<body class="topic-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                <span>JS Guide</span>
+            </a>
+            <div class="nav-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" id="search-input" placeholder="Search topics...">
+            </div>
+            <div class="nav-links">
+                <a href="../index.html#foundations" class="nav-link">Foundations</a>
+                <a href="../index.html#intermediate" class="nav-link">Intermediate</a>
+                <a href="../index.html#advanced" class="nav-link">Advanced</a>
+                <a href="../index.html#expert" class="nav-link">Expert</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Topic Header -->
+    <header class="topic-header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <a href="../index.html#foundations">Foundations</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <span>Control Flow</span>
+            </nav>
+            <h1>Control Flow</h1>
+            <div class="topic-meta">
+                <span class="topic-time">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    25 min read
+                </span>
+                <span class="topic-level beginner">Beginner</span>
+            </div>
+            <p class="topic-description">Learn to control the flow of your programs using conditionals and loops. Make decisions, repeat actions, and create dynamic, responsive code.</p>
+        </div>
+    </header>
+
+    <!-- Topic Content -->
+    <div class="topic-content container">
+        <main class="topic-main">
+            
+            <!-- Section: Conditional Statements -->
+            <h2 id="conditionals">Conditional Statements</h2>
+            
+            <p>Conditional statements allow your code to make decisions. They execute different code blocks based on whether a condition is true or false.</p>
+
+            <h3 id="if-statement">if Statement</h3>
+            
+            <p>The <code>if</code> statement executes a block of code only if a condition is true.</p>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">const age = 18;
+
+// Basic if statement
+if (age >= 18) {
+    console.log("You are an adult");
+}
+
+// The condition can be any expression that evaluates to truthy/falsy
+const isLoggedIn = true;
+if (isLoggedIn) {
+    console.log("Welcome back!");
+}
+
+// Checking for existence
+const username = "john_doe";
+if (username) {
+    console.log(`Hello, ${username}`);
+}</code></pre>
+            </div>
+
+            <h3 id="if-else">if...else Statement</h3>
+            
+            <p>Use <code>else</code> to specify code that runs when the condition is false.</p>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">const temperature = 15;
+
+if (temperature > 25) {
+    console.log("It's hot outside!");
+} else {
+    console.log("It's not too hot.");
+}
+
+// Checking user authentication
+const user = null;
+
+if (user) {
+    console.log(`Welcome, ${user.name}`);
+} else {
+    console.log("Please log in");
+}</code></pre>
+            </div>
+
+            <h3 id="else-if">else if - Multiple Conditions</h3>
+            
+            <p>Chain multiple conditions using <code>else if</code>.</p>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">const score = 85;
+
+if (score >= 90) {
+    console.log("Grade: A");
+} else if (score >= 80) {
+    console.log("Grade: B");
+} else if (score >= 70) {
+    console.log("Grade: C");
+} else if (score >= 60) {
+    console.log("Grade: D");
+} else {
+    console.log("Grade: F");
+}
+
+// Time-based greeting
+const hour = new Date().getHours();
+
+if (hour < 12) {
+    console.log("Good morning!");
+} else if (hour < 17) {
+    console.log("Good afternoon!");
+} else if (hour < 21) {
+    console.log("Good evening!");
+} else {
+    console.log("Good night!");
+}</code></pre>
+            </div>
+
+            <div class="info-box info">
+                <div class="info-box-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 16v-4"></path>
+                        <path d="M12 8h.01"></path>
+                    </svg>
+                </div>
+                <div class="info-box-content">
+                    <h4>Order Matters</h4>
+                    <p>Conditions are checked in order, and only the first matching block runs. Put more specific conditions before general ones.</p>
+                </div>
+            </div>
+
+            <h3 id="ternary-operator">Ternary Operator</h3>
+            
+            <p>A shorthand for simple if-else statements. Syntax: <code>condition ? valueIfTrue : valueIfFalse</code></p>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">const age = 20;
+
+// Instead of:
+// if (age >= 18) {
+//     status = "adult";
+// } else {
+//     status = "minor";
+// }
+
+// Use ternary:
+const status = age >= 18 ? "adult" : "minor";
+console.log(status); // "adult"
+
+// Inline in template literals
+console.log(`You are ${age >= 18 ? "an adult" : "a minor"}`);
+
+// Nested ternary (use sparingly, can be hard to read)
+const score = 85;
+const grade = score >= 90 ? "A" 
+            : score >= 80 ? "B" 
+            : score >= 70 ? "C" 
+            : "F";
+
+// Great for conditional values
+const greeting = user ? `Hello, ${user.name}` : "Hello, guest";
+const discount = isPremium ? 0.2 : 0;</code></pre>
+            </div>
+
+            <h3 id="switch-statement">switch Statement</h3>
+            
+            <p>Use <code>switch</code> when comparing one value against many possible matches. Cleaner than many else-if chains.</p>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">const day = "Monday";
+
+switch (day) {
+    case "Monday":
+        console.log("Start of the work week");
+        break;
+    case "Tuesday":
+    case "Wednesday":
+    case "Thursday":
+        console.log("Midweek");
+        break;
+    case "Friday":
+        console.log("TGIF!");
+        break;
+    case "Saturday":
+    case "Sunday":
+        console.log("Weekend!");
+        break;
+    default:
+        console.log("Invalid day");
+}
+
+// Switch with expressions
+const fruit = "apple";
+let color;
+
+switch (fruit) {
+    case "banana":
+        color = "yellow";
+        break;
+    case "apple":
+        color = "red";
+        break;
+    case "grape":
+        color = "purple";
+        break;
+    default:
+        color = "unknown";
+}
+
+console.log(`A ${fruit} is ${color}`); // "A apple is red"</code></pre>
+            </div>
+
+            <div class="info-box warning">
+                <div class="info-box-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                </div>
+                <div class="info-box-content">
+                    <h4>Don't Forget break!</h4>
+                    <p>Without <code>break</code>, execution "falls through" to the next case. This is sometimes useful, but usually a bug if unintentional.</p>
+                </div>
+            </div>
+
+            <!-- Section: Loops -->
+            <h2 id="loops">Loops</h2>
+            
+            <p>Loops repeat code multiple times. They're essential for processing lists, waiting for conditions, and automating repetitive tasks.</p>
+
+            <h3 id="for-loop">for Loop</h3>
+            
+            <p>The classic loop with initialization, condition, and increment in one line.</p>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// Basic for loop
+// for (initialization; condition; increment) { code }
+for (let i = 0; i < 5; i++) {
+    console.log(i); // 0, 1, 2, 3, 4
+}
+
+// Counting backwards
+for (let i = 5; i > 0; i--) {
+    console.log(i); // 5, 4, 3, 2, 1
+}
+
+// Stepping by 2
+for (let i = 0; i <= 10; i += 2) {
+    console.log(i); // 0, 2, 4, 6, 8, 10
+}
+
+// Looping through an array
+const fruits = ["apple", "banana", "cherry"];
+for (let i = 0; i < fruits.length; i++) {
+    console.log(`${i}: ${fruits[i]}`);
+}
+// Output:
+// 0: apple
+// 1: banana
+// 2: cherry
+
+// Nested loops (for grids, matrices)
+for (let row = 1; row <= 3; row++) {
+    for (let col = 1; col <= 3; col++) {
+        console.log(`Row ${row}, Col ${col}`);
+    }
+}</code></pre>
+            </div>
+
+            <h3 id="while-loop">while Loop</h3>
+            
+            <p>Repeats as long as a condition is true. Best when you don't know how many iterations you need.</p>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// Basic while loop
+let count = 0;
+while (count < 5) {
+    console.log(count);
+    count++;
+}
+// Output: 0, 1, 2, 3, 4
+
+// Waiting for a condition
+let number = 1;
+while (number <= 1000) {
+    number *= 2;
+}
+console.log(number); // 1024 (first power of 2 over 1000)
+
+// Processing until empty
+const tasks = ["task1", "task2", "task3"];
+while (tasks.length > 0) {
+    const task = tasks.pop();
+    console.log(`Processing: ${task}`);
+}
+// Output:
+// Processing: task3
+// Processing: task2
+// Processing: task1</code></pre>
+            </div>
+
+            <div class="info-box error">
+                <div class="info-box-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                </div>
+                <div class="info-box-content">
+                    <h4>Beware Infinite Loops!</h4>
+                    <p>Always ensure the condition will eventually become false. An infinite loop will freeze your browser or crash your program.</p>
+                </div>
+            </div>
+
+            <h3 id="do-while-loop">do...while Loop</h3>
+            
+            <p>Like <code>while</code>, but the code runs at least once before checking the condition.</p>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// Runs at least once
+let num = 10;
+do {
+    console.log(num); // 10 (runs once even though condition is false)
+    num++;
+} while (num < 5);
+
+// Useful for input validation (conceptually)
+let userInput;
+do {
+    // In real code, this would prompt the user
+    userInput = Math.random() > 0.3 ? "valid" : "invalid";
+    console.log(`Got: ${userInput}`);
+} while (userInput !== "valid");</code></pre>
+            </div>
+
+            <h3 id="for-of-loop">for...of Loop (ES6)</h3>
+            
+            <p>The modern way to iterate over arrays and other iterable objects. Cleaner than traditional for loops.</p>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// Iterate over array values
+const colors = ["red", "green", "blue"];
+for (const color of colors) {
+    console.log(color);
+}
+// Output: red, green, blue
+
+// Iterate over string characters
+const word = "Hello";
+for (const char of word) {
+    console.log(char);
+}
+// Output: H, e, l, l, o
+
+// With array entries (get index too)
+for (const [index, color] of colors.entries()) {
+    console.log(`${index}: ${color}`);
+}
+// Output:
+// 0: red
+// 1: green
+// 2: blue</code></pre>
+            </div>
+
+            <h3 id="for-in-loop">for...in Loop</h3>
+            
+            <p>Iterates over object property names (keys). Not recommended for arrays.</p>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// Iterate over object keys
+const user = {
+    name: "John",
+    age: 30,
+    city: "New York"
+};
+
+for (const key in user) {
+    console.log(`${key}: ${user[key]}`);
+}
+// Output:
+// name: John
+// age: 30
+// city: New York
+
+// Better alternatives for objects:
+Object.keys(user).forEach(key => console.log(key));
+Object.values(user).forEach(value => console.log(value));
+Object.entries(user).forEach(([key, value]) => {
+    console.log(`${key}: ${value}`);
+});</code></pre>
+            </div>
+
+            <!-- Section: Break and Continue -->
+            <h2 id="break-continue">break and continue</h2>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// break - exit the loop entirely
+for (let i = 0; i < 10; i++) {
+    if (i === 5) {
+        break; // Stop when i reaches 5
+    }
+    console.log(i);
+}
+// Output: 0, 1, 2, 3, 4
+
+// continue - skip to next iteration
+for (let i = 0; i < 5; i++) {
+    if (i === 2) {
+        continue; // Skip when i is 2
+    }
+    console.log(i);
+}
+// Output: 0, 1, 3, 4
+
+// Finding first match
+const numbers = [3, 7, 2, 9, 5];
+let firstEven;
+for (const num of numbers) {
+    if (num % 2 === 0) {
+        firstEven = num;
+        break;
+    }
+}
+console.log(firstEven); // 2
+
+// Skipping invalid items
+const data = [1, null, 3, undefined, 5];
+for (const item of data) {
+    if (item == null) continue;
+    console.log(item * 2);
+}
+// Output: 2, 6, 10</code></pre>
+            </div>
+
+            <!-- Section: Labeled Statements -->
+            <h2 id="labeled-statements">Labeled Statements (Nested Loop Control)</h2>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">script.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// Labels let you break/continue outer loops
+outerLoop: for (let i = 0; i < 3; i++) {
+    for (let j = 0; j < 3; j++) {
+        if (i === 1 && j === 1) {
+            break outerLoop; // Breaks BOTH loops
+        }
+        console.log(`i=${i}, j=${j}`);
+    }
+}
+// Output:
+// i=0, j=0
+// i=0, j=1
+// i=0, j=2
+// i=1, j=0
+// (stops at i=1, j=1)
+
+// Without label, only inner loop breaks
+for (let i = 0; i < 3; i++) {
+    for (let j = 0; j < 3; j++) {
+        if (j === 1) {
+            break; // Only breaks inner loop
+        }
+        console.log(`i=${i}, j=${j}`);
+    }
+}</code></pre>
+            </div>
+
+            <!-- Section: Summary -->
+            <h2 id="summary">Summary</h2>
+
+            <p>You've learned how to control the flow of your JavaScript programs:</p>
+
+            <ul>
+                <li><strong>if/else:</strong> Make decisions based on conditions</li>
+                <li><strong>Ternary operator:</strong> Concise conditional expressions</li>
+                <li><strong>switch:</strong> Compare one value against many possibilities</li>
+                <li><strong>for loop:</strong> Repeat a known number of times</li>
+                <li><strong>while loop:</strong> Repeat while a condition is true</li>
+                <li><strong>do...while:</strong> Run at least once, then check condition</li>
+                <li><strong>for...of:</strong> Modern way to iterate over arrays</li>
+                <li><strong>for...in:</strong> Iterate over object keys</li>
+                <li><strong>break/continue:</strong> Exit loops or skip iterations</li>
+            </ul>
+
+            <div class="info-box success">
+                <div class="info-box-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                </div>
+                <div class="info-box-content">
+                    <h4>Next Steps</h4>
+                    <p>With conditionals and loops, you can create dynamic programs. Next, learn about functions to organize your code into reusable building blocks!</p>
+                </div>
+            </div>
+
+            <!-- Topic Navigation -->
+            <nav class="topic-nav">
+                <a href="02-basic-syntax.html" class="topic-nav-link prev">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 12H5"></path>
+                        <path d="m12 19-7-7 7-7"></path>
+                    </svg>
+                    <div>
+                        <div class="topic-nav-label">Previous Topic</div>
+                        <div class="topic-nav-title">Basic Syntax & Fundamentals</div>
+                    </div>
+                </a>
+                <a href="04-functions-basics.html" class="topic-nav-link next">
+                    <div>
+                        <div class="topic-nav-label">Next Topic</div>
+                        <div class="topic-nav-title">Functions Basics</div>
+                    </div>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14"></path>
+                        <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                </a>
+            </nav>
+
+        </main>
+
+        <!-- Sidebar: Table of Contents -->
+        <aside class="topic-sidebar">
+            <div class="toc">
+                <div class="toc-title">On This Page</div>
+                <ul class="toc-list">
+                    <li><a href="#conditionals">Conditionals</a></li>
+                    <li><a href="#if-statement">if Statement</a></li>
+                    <li><a href="#if-else">if...else</a></li>
+                    <li><a href="#else-if">else if</a></li>
+                    <li><a href="#ternary-operator">Ternary Operator</a></li>
+                    <li><a href="#switch-statement">switch Statement</a></li>
+                    <li><a href="#loops">Loops</a></li>
+                    <li><a href="#for-loop">for Loop</a></li>
+                    <li><a href="#while-loop">while Loop</a></li>
+                    <li><a href="#do-while-loop">do...while Loop</a></li>
+                    <li><a href="#for-of-loop">for...of Loop</a></li>
+                    <li><a href="#for-in-loop">for...in Loop</a></li>
+                    <li><a href="#break-continue">break & continue</a></li>
+                    <li><a href="#labeled-statements">Labeled Statements</a></li>
+                    <li><a href="#summary">Summary</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <span>JavaScript Guide</span>
+                </div>
+                <p class="footer-text">A comprehensive learning resource for JavaScript developers.</p>
+            </div>
+            <div class="footer-bottom">
+                <p>Built for learning. Open source and free to use.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/prism.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

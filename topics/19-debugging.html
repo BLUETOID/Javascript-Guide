@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debugging - JavaScript Guide</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/prism-light.css">
+</head>
+<body class="topic-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                JS Guide
+            </a>
+            <div class="nav-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" placeholder="Search topics..." id="searchInput">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Topic Header -->
+    <header class="topic-header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <a href="../index.html#intermediate">Expert</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <span>Debugging JavaScript</span>
+            </nav>
+            <h1>Debugging JavaScript</h1>
+            <div class="topic-meta">
+                <span class="topic-time">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    20 min read
+                </span>
+                <span class="topic-level intermediate">Intermediate</span>
+            </div>
+            <p class="topic-description">Master debugging techniques using browser DevTools, console methods, breakpoints, and systematic debugging strategies.</p>
+        </div>
+    </header>
+
+    <!-- Topic Content -->
+    <div class="topic-content container">
+        <main class="topic-main">
+
+                
+                    <h2 id="console-methods">Console Methods</h2>
+                    <p>The console object provides various methods beyond <code>console.log()</code>.</p>
+                    
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Basic logging
+console.log("Simple message");
+console.log("Value:", variable, "Another:", other);
+
+// Log levels
+console.info("Informational message");
+console.warn("Warning message");   // Yellow highlight
+console.error("Error message");    // Red highlight, with stack trace
+
+// Format output
+console.log("%c Styled text", "color: blue; font-size: 20px");
+console.log("%o", object);  // Object format
+console.log("%d", 123);     // Integer
+console.log("%f", 3.14);    // Float
+console.log("%s", "text");  // String
+
+// Display objects
+const user = { name: "John", age: 30 };
+console.log(user);          // Collapsed view
+console.dir(user);          // Full object tree
+console.table([             // Table format
+    { name: "John", age: 30 },
+    { name: "Jane", age: 25 }
+]);
+
+// Grouping
+console.group("User Details");
+console.log("Name:", user.name);
+console.log("Age:", user.age);
+console.groupEnd();
+
+console.groupCollapsed("Hidden by default");
+console.log("Details inside");
+console.groupEnd();
+
+// Assertions
+console.assert(1 === 1, "This won't show");
+console.assert(1 === 2, "Assertion failed!"); // Shows error
+
+// Counting
+console.count("loop");  // loop: 1
+console.count("loop");  // loop: 2
+console.countReset("loop");
+
+// Timing
+console.time("operation");
+// ... code to measure ...
+console.timeLog("operation");  // Intermediate time
+// ... more code ...
+console.timeEnd("operation");  // Final time
+
+// Stack trace
+function a() { b(); }
+function b() { c(); }
+function c() { console.trace("Call stack:"); }
+a(); // Shows: c -> b -> a
+
+// Clear console
+console.clear();</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="breakpoints">Breakpoints & DevTools</h2>
+                    <p>Use browser DevTools for step-by-step debugging.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Programmatic breakpoint
+function calculateTotal(items) {
+    debugger; // Execution pauses here when DevTools is open
+    
+    let total = 0;
+    for (const item of items) {
+        total += item.price * item.quantity;
+    }
+    return total;
+}
+
+// Conditional breakpoint (set in DevTools)
+// Right-click line number -> "Add conditional breakpoint"
+// Example condition: item.price > 100
+
+
+// ===== DevTools Features =====
+
+// Sources Panel:
+// - Set breakpoints by clicking line numbers
+// - Step Over (F10) - next line
+// - Step Into (F11) - enter function
+// - Step Out (Shift+F11) - exit function
+// - Continue (F8) - run until next breakpoint
+
+// Watch expressions:
+// Add variables to watch panel to monitor their values
+
+// Call Stack:
+// Shows the path of function calls to current point
+
+// Scope:
+// View local, closure, and global variables
+
+
+// ===== Event Listener Breakpoints =====
+// In Sources panel, expand "Event Listener Breakpoints"
+// Check events like "Mouse > click" to break on any click handler
+
+
+// ===== XHR/Fetch Breakpoints =====
+// Break when URL contains specific string
+// Useful for debugging API calls
+
+
+// ===== DOM Breakpoints =====
+// Right-click element in Elements panel
+// - Break on subtree modifications
+// - Break on attribute modifications
+// - Break on node removal</code></pre>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-box-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            <span>DevTools Keyboard Shortcuts</span>
+                        </div>
+                        <ul>
+                            <li><strong>F12</strong> or <strong>Ctrl+Shift+I</strong> - Open DevTools</li>
+                            <li><strong>Ctrl+Shift+J</strong> - Open Console directly</li>
+                            <li><strong>Ctrl+P</strong> - Quick file open in Sources</li>
+                            <li><strong>Ctrl+Shift+F</strong> - Search all files</li>
+                        </ul>
+                    </div>
+                
+
+                
+                    <h2 id="error-debugging">Debugging Errors</h2>
+                    <p>Techniques for tracking down and fixing common errors.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// ===== TypeError =====
+// "Cannot read property 'x' of undefined"
+const obj = undefined;
+// obj.property; // Error!
+
+// Fix: Check before accessing
+if (obj && obj.property) { }
+// Or use optional chaining
+obj?.property;
+
+
+// ===== ReferenceError =====
+// "x is not defined"
+// console.log(undefinedVar); // Error!
+
+// Fix: Ensure variable is declared
+let definedVar = "value";
+
+
+// ===== SyntaxError =====
+// Usually caught before runtime
+// Check for:
+// - Missing brackets/parentheses
+// - Invalid JSON
+// - Reserved words as identifiers
+
+
+// ===== Debugging async code =====
+async function fetchData() {
+    try {
+        const response = await fetch("/api/data");
+        console.log("Response status:", response.status);
+        
+        if (!response.ok) {
+            console.error("Request failed:", response.statusText);
+            return;
+        }
+        
+        const data = await response.json();
+        console.log("Data received:", data);
+        return data;
+        
+    } catch (error) {
+        console.error("Fetch error:", error);
+        console.error("Stack:", error.stack);
+    }
+}
+
+
+// ===== Debugging event listeners =====
+function handleClick(event) {
+    console.log("Event type:", event.type);
+    console.log("Target:", event.target);
+    console.log("Current target:", event.currentTarget);
+    console.log("Event phase:", event.eventPhase);
+    // Do something
+}
+
+
+// ===== Debugging this context =====
+const obj2 = {
+    value: 42,
+    getValue() {
+        console.log("this is:", this);
+        console.log("this.value:", this.value);
+        return this.value;
+    }
+};
+
+obj2.getValue();  // this = obj2
+const fn = obj2.getValue;
+fn();  // this = undefined (strict) or window
+
+// Fix: bind, arrow function, or call with context
+fn.call(obj2);  // this = obj2</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="strategies">Debugging Strategies</h2>
+                    <p>Systematic approaches to finding and fixing bugs.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// ===== 1. Reproduce the Bug =====
+// Create minimal test case that triggers the bug
+function buggyFunction(data) {
+    // Simplify until you isolate the issue
+}
+
+// ===== 2. Binary Search Debugging =====
+// Add console.log in the middle of code
+// If bug is before that point, move log earlier
+// If after, move log later
+function processData(items) {
+    console.log("Step 1: items received", items);
+    
+    const filtered = items.filter(x => x.active);
+    console.log("Step 2: after filter", filtered);
+    
+    const mapped = filtered.map(x => x.value);
+    console.log("Step 3: after map", mapped);
+    
+    return mapped.reduce((a, b) => a + b, 0);
+}
+
+
+// ===== 3. Rubber Duck Debugging =====
+// Explain your code line-by-line out loud
+// Often reveals faulty assumptions
+
+
+// ===== 4. Check Inputs and Outputs =====
+function calculate(a, b) {
+    console.log("Input:", { a, b, typeA: typeof a, typeB: typeof b });
+    
+    const result = a + b;
+    console.log("Output:", result, typeof result);
+    
+    return result;
+}
+
+calculate(5, "3");  // Might reveal string concatenation!
+
+
+// ===== 5. Use Defensive Programming =====
+function divide(a, b) {
+    if (typeof a !== "number" || typeof b !== "number") {
+        throw new TypeError("Arguments must be numbers");
+    }
+    if (b === 0) {
+        throw new Error("Cannot divide by zero");
+    }
+    return a / b;
+}
+
+
+// ===== 6. Isolate Components =====
+// Test each function independently
+function validateEmail(email) {
+    const pattern = /^[\w.-]+@[\w.-]+\.\w{2,}$/;
+    return pattern.test(email);
+}
+
+// Test in console
+console.log(validateEmail("test@example.com")); // true
+console.log(validateEmail("invalid"));          // false
+
+
+// ===== 7. Check for Common Issues =====
+// - Off-by-one errors in loops
+// - Async timing issues
+// - Scope and closure problems
+// - Mutating objects unexpectedly
+// - Type coercion surprises</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="network-debugging">Network Debugging</h2>
+                    <p>Debug API calls and network issues.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Wrap fetch for logging
+async function debugFetch(url, options = {}) {
+    console.group(`Fetch: ${options.method || "GET"} ${url}`);
+    console.log("Options:", options);
+    console.time("Request duration");
+    
+    try {
+        const response = await fetch(url, options);
+        
+        console.log("Status:", response.status, response.statusText);
+        console.log("Headers:", Object.fromEntries(response.headers));
+        
+        // Clone to read body without consuming it
+        const clone = response.clone();
+        const body = await clone.text();
+        console.log("Body:", body.substring(0, 500));
+        
+        console.timeEnd("Request duration");
+        console.groupEnd();
+        
+        return response;
+        
+    } catch (error) {
+        console.error("Request failed:", error);
+        console.timeEnd("Request duration");
+        console.groupEnd();
+        throw error;
+    }
+}
+
+// DevTools Network Panel:
+// - View all requests and responses
+// - Filter by type (XHR, Fetch, JS, CSS)
+// - See request/response headers
+// - Preview response body
+// - View timing breakdown
+// - Throttle connection speed
+// - Block specific requests
+// - Replay requests</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="summary">Summary</h2>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <h4>Console Methods</h4>
+                            <p>log, warn, error, table, group, time</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Breakpoints</h4>
+                            <p>debugger keyword, line/conditional</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>DevTools</h4>
+                            <p>Sources, Network, Elements panels</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Step Debugging</h4>
+                            <p>Step over, into, out, continue</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Error Analysis</h4>
+                            <p>Read stack traces, check types</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Strategies</h4>
+                            <p>Binary search, isolate, rubber duck</p>
+                        </div>
+                    </div>
+                
+
+                <nav class="topic-nav">
+                    <a href="18-regex.html" class="topic-nav-link prev">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                        <div>
+                            <span class="nav-label">Previous</span>
+                            <span class="nav-title">Regular Expressions</span>
+                        </div>
+                    </a>
+                    <a href="20-testing.html" class="topic-nav-link next">
+                        <div>
+                            <span class="nav-label">Next</span>
+                            <span class="nav-title">Testing</span>
+                        </div>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </a>
+                </nav>
+            
+        </main>
+
+        <!-- Sidebar: Table of Contents -->
+        <aside class="topic-sidebar">
+            <div class="toc">
+                <div class="toc-title">On This Page</div>
+                <ul class="toc-list">
+                    <li><a href="#console-methods">Console Methods</a></li>
+                    <li><a href="#breakpoints">Breakpoints & DevTools</a></li>
+                    <li><a href="#error-debugging">Debugging Errors</a></li>
+                    <li><a href="#strategies">Strategies</a></li>
+                    <li><a href="#network-debugging">Network Debugging</a></li>
+                    <li><a href="#summary">Summary</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <span>JavaScript Guide</span>
+                </div>
+                <p class="footer-text">A comprehensive learning resource for JavaScript developers.</p>
+            </div>
+            <div class="footer-bottom">
+                <p>Built for learning. Open source and free to use.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/prism.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

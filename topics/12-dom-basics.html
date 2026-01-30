@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Basics - JavaScript Guide</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/prism-light.css">
+</head>
+<body class="topic-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                JS Guide
+            </a>
+            <div class="nav-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" placeholder="Search topics..." id="searchInput">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Topic Header -->
+    <header class="topic-header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <a href="../index.html#intermediate">Advanced</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <span>DOM Basics</span>
+            </nav>
+            <h1>DOM Basics</h1>
+            <div class="topic-meta">
+                <span class="topic-time">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    20 min read
+                </span>
+                <span class="topic-level intermediate">Intermediate</span>
+            </div>
+            <p class="topic-description">Learn to interact with web pages using the Document Object Model (DOM). Select elements, modify content, handle events, and create dynamic web experiences.</p>
+        </div>
+    </header>
+
+    <!-- Topic Content -->
+    <div class="topic-content container">
+        <main class="topic-main">
+
+                
+                    <h2 id="what-is-dom">What is the DOM?</h2>
+                    <p>The Document Object Model (DOM) is a programming interface for web documents. It represents the page as a tree of objects that JavaScript can manipulate.</p>
+                    
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>HTML</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;My Page&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hello World&lt;/h1&gt;
+    &lt;p id="intro"&gt;Welcome to my site&lt;/p&gt;
+    &lt;ul class="list"&gt;
+      &lt;li&gt;Item 1&lt;/li&gt;
+      &lt;li&gt;Item 2&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// The DOM represents this as a tree:
+// document
+//   └── html
+//       ├── head
+//       │   └── title
+//       └── body
+//           ├── h1
+//           ├── p#intro
+//           └── ul.list
+//               ├── li
+//               └── li
+
+// Access document object
+console.log(document);
+console.log(document.title);       // "My Page"
+console.log(document.body);        // <body> element
+console.log(document.head);        // <head> element
+console.log(document.documentElement); // <html> element</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="selecting-elements">Selecting Elements</h2>
+                    <p>JavaScript provides several methods to find and select DOM elements.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// getElementById - select by ID (fastest)
+const intro = document.getElementById("intro");
+console.log(intro); // <p id="intro">
+
+// querySelector - select first match (CSS selectors)
+const heading = document.querySelector("h1");
+const firstItem = document.querySelector(".list li");
+const byId = document.querySelector("#intro");
+const complex = document.querySelector("ul.list > li:first-child");
+
+// querySelectorAll - select ALL matches (returns NodeList)
+const allItems = document.querySelectorAll(".list li");
+console.log(allItems.length); // 2
+
+// Convert NodeList to Array for array methods
+const itemsArray = [...allItems];
+// or: Array.from(allItems)
+
+// getElementsByClassName - returns HTMLCollection (live)
+const lists = document.getElementsByClassName("list");
+
+// getElementsByTagName - returns HTMLCollection (live)
+const paragraphs = document.getElementsByTagName("p");
+
+// Searching within an element
+const list = document.querySelector(".list");
+const nestedItem = list.querySelector("li"); // Search inside list only
+
+// Checking if element exists
+const maybeElement = document.querySelector(".nonexistent");
+if (maybeElement) {
+    console.log("Found it!");
+} else {
+    console.log("Not found"); // This runs
+}</code></pre>
+                    </div>
+
+                    <div class="info-box info-box-tip">
+                        <div class="info-box-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                <path d="M2 17l10 5 10-5"></path>
+                                <path d="M2 12l10 5 10-5"></path>
+                            </svg>
+                            <span>Prefer querySelector</span>
+                        </div>
+                        <p>Use <code>querySelector</code> and <code>querySelectorAll</code> for most cases—they're flexible and use familiar CSS selectors. Use <code>getElementById</code> for simple ID lookups (slightly faster).</p>
+                    </div>
+                
+
+                
+                    <h2 id="modifying-content">Modifying Content</h2>
+                    <p>Change text, HTML, and attributes of elements.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">const element = document.querySelector("#intro");
+
+// textContent - get/set text (ignores HTML)
+console.log(element.textContent); // "Welcome to my site"
+element.textContent = "New text content";
+element.textContent = "<b>Bold</b>"; // Shows as plain text, not HTML
+
+// innerHTML - get/set HTML (parses HTML)
+element.innerHTML = "<b>Bold</b> text"; // Renders bold
+element.innerHTML = ""; // Clear all content
+
+// innerText - similar to textContent but respects CSS
+// (hidden elements won't show)
+
+// outerHTML - includes the element itself
+console.log(element.outerHTML); // "<p id='intro'>...</p>"
+
+// Working with attributes
+const link = document.querySelector("a");
+
+// getAttribute / setAttribute
+console.log(link.getAttribute("href"));
+link.setAttribute("href", "https://new-url.com");
+link.setAttribute("target", "_blank");
+
+// Direct property access (for standard attributes)
+link.href = "https://example.com";
+link.id = "myLink";
+
+// hasAttribute / removeAttribute
+if (link.hasAttribute("target")) {
+    link.removeAttribute("target");
+}
+
+// data-* attributes
+// <div data-user-id="123" data-role="admin">
+const div = document.querySelector("div");
+console.log(div.dataset.userId); // "123"
+console.log(div.dataset.role);   // "admin"
+div.dataset.newAttr = "value";   // Adds data-new-attr="value"</code></pre>
+                    </div>
+                
+
+                
+                    <h2>Modifying Styles and Classes</h2>
+                    <p>Change the appearance of elements with styles and CSS classes.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">const box = document.querySelector(".box");
+
+// Inline styles (camelCase for CSS properties)
+box.style.backgroundColor = "blue";
+box.style.fontSize = "20px";
+box.style.marginTop = "10px";
+box.style.display = "flex";
+
+// Multiple styles at once
+box.style.cssText = "background: red; padding: 10px; border: 1px solid black;";
+
+// Get computed styles (actual rendered values)
+const styles = getComputedStyle(box);
+console.log(styles.width);
+console.log(styles.backgroundColor);
+
+// classList - manage CSS classes (preferred!)
+box.classList.add("active");           // Add class
+box.classList.remove("hidden");        // Remove class
+box.classList.toggle("visible");       // Toggle on/off
+box.classList.replace("old", "new");   // Replace class
+
+// Check if class exists
+if (box.classList.contains("active")) {
+    console.log("Box is active!");
+}
+
+// Add/remove multiple classes
+box.classList.add("class1", "class2", "class3");
+box.classList.remove("class1", "class2");
+
+// className - full class string (use classList instead)
+console.log(box.className); // "box active visible"
+box.className = "completely-new-classes"; // Replaces all
+
+// Toggle class conditionally
+const isLoggedIn = true;
+box.classList.toggle("logged-in", isLoggedIn);  // Add if true
+box.classList.toggle("logged-out", !isLoggedIn); // Remove if false</code></pre>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-box-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            <span>Classes vs Inline Styles</span>
+                        </div>
+                        <p>Prefer using CSS classes over inline styles. Classes are easier to maintain, more performant, and keep your styles separate from JavaScript logic.</p>
+                    </div>
+                
+
+                
+                    <h2>Creating and Removing Elements</h2>
+                    <p>Dynamically add and remove elements from the page.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Create new element
+const newParagraph = document.createElement("p");
+newParagraph.textContent = "I'm a new paragraph!";
+newParagraph.id = "new-para";
+newParagraph.classList.add("highlight");
+
+// Append to parent
+const container = document.querySelector(".container");
+container.appendChild(newParagraph);
+
+// Insert at specific positions
+const list = document.querySelector("ul");
+const newItem = document.createElement("li");
+newItem.textContent = "New Item";
+
+list.prepend(newItem);        // First child
+list.append(newItem);         // Last child
+list.before(newItem);         // Before the list
+list.after(newItem);          // After the list
+
+// Insert relative to specific element
+const secondItem = list.querySelector("li:nth-child(2)");
+secondItem.before(newItem);   // Before second item
+secondItem.after(newItem);    // After second item
+
+// insertBefore (older method)
+list.insertBefore(newItem, secondItem);
+
+// insertAdjacentHTML - insert HTML string
+container.insertAdjacentHTML("beforeend", "<p>HTML string</p>");
+// Positions: "beforebegin", "afterbegin", "beforeend", "afterend"
+
+// Create multiple elements efficiently
+const fragment = document.createDocumentFragment();
+for (let i = 0; i < 100; i++) {
+    const li = document.createElement("li");
+    li.textContent = `Item ${i}`;
+    fragment.appendChild(li);
+}
+list.appendChild(fragment); // Single DOM update!
+
+// Cloning elements
+const clone = newParagraph.cloneNode(true);  // true = deep clone
+container.appendChild(clone);
+
+// Removing elements
+newParagraph.remove(); // Modern way
+
+// Older way (still works)
+container.removeChild(newParagraph);
+
+// Replace element
+const oldElement = document.querySelector(".old");
+const newElement = document.createElement("div");
+oldElement.replaceWith(newElement);
+
+// Clear all children
+container.innerHTML = "";
+// or
+while (container.firstChild) {
+    container.removeChild(container.firstChild);
+}</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="traversing">Traversing the DOM</h2>
+                    <p>Navigate between elements using parent, child, and sibling relationships.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Sample structure:
+// <div class="container">
+//   <h1>Title</h1>
+//   <p>Paragraph 1</p>
+//   <p>Paragraph 2</p>
+// </div>
+
+const para = document.querySelector("p");
+
+// Parent navigation
+console.log(para.parentElement);  // <div class="container">
+console.log(para.parentNode);     // Same (usually)
+
+// Closest ancestor matching selector
+console.log(para.closest(".container")); // <div class="container">
+console.log(para.closest("body"));       // <body>
+
+// Children
+const container = document.querySelector(".container");
+console.log(container.children);         // HTMLCollection of children
+console.log(container.childElementCount); // 3
+console.log(container.firstElementChild); // <h1>
+console.log(container.lastElementChild);  // <p> (last one)
+
+// All nodes (including text nodes)
+console.log(container.childNodes);  // Includes text nodes, comments
+console.log(container.firstChild);  // Could be text node (whitespace)
+
+// Siblings
+console.log(para.nextElementSibling);     // <p> Paragraph 2
+console.log(para.previousElementSibling); // <h1>
+
+// All nodes version
+console.log(para.nextSibling);     // Could be text node
+console.log(para.previousSibling); // Could be text node
+
+// Practical: find all siblings
+function getSiblings(element) {
+    return [...element.parentElement.children].filter(
+        child => child !== element
+    );
+}
+
+// Check relationships
+const heading = container.querySelector("h1");
+console.log(container.contains(heading)); // true
+console.log(heading.contains(container)); // false
+
+// Match against selector
+console.log(para.matches("p"));           // true
+console.log(para.matches(".container p")); // true</code></pre>
+                    </div>
+                
+
+                
+                    <h2>Introduction to Events</h2>
+                    <p>Events allow you to respond to user interactions and other occurrences.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">const button = document.querySelector("button");
+
+// addEventListener (recommended)
+button.addEventListener("click", function(event) {
+    console.log("Button clicked!");
+    console.log(event.target); // The clicked element
+});
+
+// Arrow function version
+button.addEventListener("click", (e) => {
+    console.log("Clicked with arrow function");
+});
+
+// Named function (can be removed later)
+function handleClick(event) {
+    console.log("Handled!");
+}
+button.addEventListener("click", handleClick);
+
+// Remove event listener
+button.removeEventListener("click", handleClick);
+
+// Event object properties
+document.addEventListener("click", (e) => {
+    console.log(e.type);      // "click"
+    console.log(e.target);    // Element that was clicked
+    console.log(e.currentTarget); // Element with the listener
+    console.log(e.clientX, e.clientY); // Mouse coordinates
+    console.log(e.timeStamp); // When event occurred
+});
+
+// Common events
+// Mouse: click, dblclick, mouseenter, mouseleave, mousemove
+// Keyboard: keydown, keyup, keypress
+// Form: submit, change, input, focus, blur
+// Window: load, resize, scroll, unload
+// Touch: touchstart, touchmove, touchend
+
+// Prevent default behavior
+const link = document.querySelector("a");
+link.addEventListener("click", (e) => {
+    e.preventDefault(); // Don't navigate
+    console.log("Link clicked but not followed");
+});
+
+const form = document.querySelector("form");
+form.addEventListener("submit", (e) => {
+    e.preventDefault(); // Don't submit
+    console.log("Form handled with JS");
+});
+
+// Stop propagation (prevent bubbling)
+button.addEventListener("click", (e) => {
+    e.stopPropagation(); // Parent won't receive event
+});</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="event-delegation">Event Delegation</h2>
+                    <p>Attach a single event listener to a parent element to handle events from its children. This is more efficient and works with dynamically added elements.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Instead of adding listeners to each item...
+const items = document.querySelectorAll("li");
+items.forEach(item => {
+    item.addEventListener("click", () => {
+        // Handle click
+    });
+});
+
+// ...add ONE listener to the parent (delegation)
+const list = document.querySelector("ul");
+list.addEventListener("click", (e) => {
+    // Check if clicked element is a list item
+    if (e.target.tagName === "LI") {
+        console.log("Clicked:", e.target.textContent);
+    }
+});
+
+// Using closest() for nested elements
+// <li>
+//   <span class="title">Item Title</span>
+//   <button class="delete">×</button>
+// </li>
+
+list.addEventListener("click", (e) => {
+    // Find the li even if we clicked something inside it
+    const item = e.target.closest("li");
+    if (!item) return; // Clicked outside any li
+    
+    // Handle delete button
+    if (e.target.closest(".delete")) {
+        item.remove();
+        return;
+    }
+    
+    // Handle item click
+    console.log("Selected:", item);
+});
+
+// Works with dynamically added elements!
+function addItem(text) {
+    const li = document.createElement("li");
+    li.innerHTML = `
+        <span class="title">${text}</span>
+        <button class="delete">×</button>
+    `;
+    list.appendChild(li);
+    // No need to add new event listeners!
+}
+
+addItem("New Item"); // Click handling already works</code></pre>
+                    </div>
+
+                    <div class="info-box info-box-tip">
+                        <div class="info-box-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                <path d="M2 17l10 5 10-5"></path>
+                                <path d="M2 12l10 5 10-5"></path>
+                            </svg>
+                            <span>Benefits of Delegation</span>
+                        </div>
+                        <ul>
+                            <li>Fewer event listeners = better performance</li>
+                            <li>Works with dynamically added elements</li>
+                            <li>Simpler code management</li>
+                            <li>Less memory usage</li>
+                        </ul>
+                    </div>
+                
+
+                
+                    <h2 id="summary">Summary</h2>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <h4>Selecting</h4>
+                            <p><code>querySelector</code>, <code>querySelectorAll</code>, <code>getElementById</code></p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Content</h4>
+                            <p><code>textContent</code>, <code>innerHTML</code>, <code>getAttribute</code></p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Styles</h4>
+                            <p><code>classList</code> (add/remove/toggle), <code>style</code></p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Creating</h4>
+                            <p><code>createElement</code>, <code>append</code>, <code>remove</code></p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Traversing</h4>
+                            <p><code>parentElement</code>, <code>children</code>, <code>closest</code></p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Events</h4>
+                            <p><code>addEventListener</code>, delegation, <code>preventDefault</code></p>
+                        </div>
+                    </div>
+                
+
+                <nav class="topic-nav">
+                    <a href="11-async-javascript.html" class="topic-nav-link prev">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                        <div>
+                            <span class="nav-label">Previous</span>
+                            <span class="nav-title">Async JavaScript</span>
+                        </div>
+                    </a>
+                    <a href="13-events-deep-dive.html" class="topic-nav-link next">
+                        <div>
+                            <span class="nav-label">Next</span>
+                            <span class="nav-title">Events Deep Dive</span>
+                        </div>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </a>
+                </nav>
+            
+        </main>
+
+        <!-- Sidebar: Table of Contents -->
+        <aside class="topic-sidebar">
+            <div class="toc">
+                <div class="toc-title">On This Page</div>
+                <ul class="toc-list">
+                    <li><a href="#what-is-dom">What is the DOM?</a></li>
+                    <li><a href="#selecting-elements">Selecting Elements</a></li>
+                    <li><a href="#modifying-content">Modifying Content</a></li>
+                    <li><a href="#modifying-styles">Styles & Classes</a></li>
+                    <li><a href="#creating-elements">Creating Elements</a></li>
+                    <li><a href="#traversing">Traversing the DOM</a></li>
+                    <li><a href="#events-intro">Events Introduction</a></li>
+                    <li><a href="#event-delegation">Event Delegation</a></li>
+                    <li><a href="#summary">Summary</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <span>JavaScript Guide</span>
+                </div>
+                <p class="footer-text">A comprehensive learning resource for JavaScript developers.</p>
+            </div>
+            <div class="footer-bottom">
+                <p>Built for learning. Open source and free to use.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/prism.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

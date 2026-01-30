@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Structures - JavaScript Guide</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/prism-light.css">
+</head>
+<body class="topic-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                JS Guide
+            </a>
+            <div class="nav-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" placeholder="Search topics..." id="searchInput">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Topic Header -->
+    <header class="topic-header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <a href="../index.html#foundations">Foundations</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <span>Data Structures</span>
+            </nav>
+            <h1>Data Structures</h1>
+            <div class="topic-meta">
+                <span class="topic-time">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    35 min read
+                </span>
+                <span class="topic-level beginner">Beginner</span>
+            </div>
+            <p class="topic-description">Learn to work with JavaScript's built-in data structures: Arrays for ordered collections and Objects for key-value storage.</p>
+        </div>
+    </header>
+
+    <!-- Topic Content -->
+    <div class="topic-content container">
+        <main class="topic-main">
+            
+            <h2 id="arrays-intro">Introduction to Arrays</h2>
+            <p>Arrays are ordered collections of values. They can hold any data type and are one of the most commonly used data structures in JavaScript.</p>
+            
+            <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Creating arrays
+const fruits = ["apple", "banana", "orange"];
+const numbers = [1, 2, 3, 4, 5];
+const mixed = [1, "two", true, null, { name: "John" }];
+const empty = [];
+
+// Array constructor (less common)
+const arr = new Array(3); // Creates array with 3 empty slots
+const arr2 = new Array(1, 2, 3); // Creates [1, 2, 3]
+
+console.log(fruits);  // Output: ["apple", "banana", "orange"]
+console.log(numbers); // Output: [1, 2, 3, 4, 5]</code></pre>
+                    </div>
+                
+
+                
+                    <h2>Accessing Array Elements</h2>
+                    <p>Array elements are accessed using zero-based indices. The first element is at index 0, the second at index 1, and so on.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">const colors = ["red", "green", "blue", "yellow"];
+
+// Accessing elements by index
+console.log(colors[0]); // Output: "red"
+console.log(colors[1]); // Output: "green"
+console.log(colors[2]); // Output: "blue"
+
+// Last element
+console.log(colors[colors.length - 1]); // Output: "yellow"
+
+// Using at() method (ES2022) - supports negative indices
+console.log(colors.at(0));  // Output: "red"
+console.log(colors.at(-1)); // Output: "yellow" (last element)
+console.log(colors.at(-2)); // Output: "blue" (second to last)
+
+// Accessing non-existent index
+console.log(colors[10]); // Output: undefined
+
+// Array length
+console.log(colors.length); // Output: 4
+
+// Modifying elements
+colors[0] = "crimson";
+console.log(colors); // Output: ["crimson", "green", "blue", "yellow"]</code></pre>
+                    </div>
+                
+
+                
+                    <h2>Basic Array Methods</h2>
+                    <p>JavaScript arrays come with many built-in methods for adding, removing, and manipulating elements.</p>
+
+                    <h3>Adding Elements</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">const fruits = ["apple", "banana"];
+
+// push() - Add to end (returns new length)
+fruits.push("orange");
+console.log(fruits); // ["apple", "banana", "orange"]
+
+// Add multiple items
+fruits.push("grape", "mango");
+console.log(fruits); // ["apple", "banana", "orange", "grape", "mango"]
+
+// unshift() - Add to beginning (returns new length)
+fruits.unshift("strawberry");
+console.log(fruits); // ["strawberry", "apple", "banana", "orange", "grape", "mango"]
+
+// Add at specific index using splice()
+const colors = ["red", "blue"];
+colors.splice(1, 0, "green"); // At index 1, remove 0, insert "green"
+console.log(colors); // ["red", "green", "blue"]</code></pre>
+                    </div>
+
+                    <h3>Removing Elements</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">const fruits = ["apple", "banana", "orange", "grape", "mango"];
+
+// pop() - Remove from end (returns removed element)
+const last = fruits.pop();
+console.log(last);   // "mango"
+console.log(fruits); // ["apple", "banana", "orange", "grape"]
+
+// shift() - Remove from beginning (returns removed element)
+const first = fruits.shift();
+console.log(first);  // "apple"
+console.log(fruits); // ["banana", "orange", "grape"]
+
+// splice() - Remove at specific index
+// splice(startIndex, deleteCount)
+const removed = fruits.splice(1, 1); // At index 1, remove 1 element
+console.log(removed); // ["orange"]
+console.log(fruits);  // ["banana", "grape"]
+
+// Remove multiple elements
+const numbers = [1, 2, 3, 4, 5];
+numbers.splice(1, 3); // Remove 3 elements starting at index 1
+console.log(numbers); // [1, 5]</code></pre>
+                    </div>
+
+                    <h3>Finding Elements</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">const fruits = ["apple", "banana", "orange", "banana", "grape"];
+
+// indexOf() - Find first occurrence (returns -1 if not found)
+console.log(fruits.indexOf("banana"));  // 1
+console.log(fruits.indexOf("mango"));   // -1
+
+// lastIndexOf() - Find last occurrence
+console.log(fruits.lastIndexOf("banana")); // 3
+
+// includes() - Check if element exists (returns boolean)
+console.log(fruits.includes("orange")); // true
+console.log(fruits.includes("mango"));  // false
+
+// find() - Find first element matching a condition
+const numbers = [1, 5, 10, 15, 20];
+const found = numbers.find(num => num > 8);
+console.log(found); // 10
+
+// findIndex() - Find index of first matching element
+const index = numbers.findIndex(num => num > 8);
+console.log(index); // 2
+
+// findLast() and findLastIndex() (ES2023)
+const lastLarge = numbers.findLast(num => num > 8);
+console.log(lastLarge); // 20</code></pre>
+                    </div>
+
+                    <h3>Other Useful Methods</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// slice() - Extract a portion (doesn't modify original)
+const fruits = ["apple", "banana", "orange", "grape", "mango"];
+const sliced = fruits.slice(1, 4); // From index 1 to 4 (exclusive)
+console.log(sliced); // ["banana", "orange", "grape"]
+console.log(fruits); // Original unchanged
+
+// concat() - Combine arrays
+const arr1 = [1, 2];
+const arr2 = [3, 4];
+const combined = arr1.concat(arr2);
+console.log(combined); // [1, 2, 3, 4]
+
+// join() - Convert to string
+const words = ["Hello", "World"];
+console.log(words.join(" ")); // "Hello World"
+console.log(words.join("-")); // "Hello-World"
+console.log(words.join(""));  // "HelloWorld"
+
+// reverse() - Reverse array (modifies original)
+const nums = [1, 2, 3, 4, 5];
+nums.reverse();
+console.log(nums); // [5, 4, 3, 2, 1]
+
+// sort() - Sort array (modifies original)
+const letters = ["d", "b", "a", "c"];
+letters.sort();
+console.log(letters); // ["a", "b", "c", "d"]
+
+// Sorting numbers (needs compare function!)
+const numbers = [10, 2, 5, 1, 9];
+numbers.sort((a, b) => a - b); // Ascending
+console.log(numbers); // [1, 2, 5, 9, 10]
+
+numbers.sort((a, b) => b - a); // Descending
+console.log(numbers); // [10, 9, 5, 2, 1]</code></pre>
+                    </div>
+                
+
+                
+                    <h2>Introduction to Objects</h2>
+                    <p>Objects are collections of key-value pairs. They're used to store structured data and represent real-world entities with properties and behaviors.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Creating objects with object literal syntax
+const person = {
+    firstName: "John",
+    lastName: "Doe",
+    age: 30,
+    isEmployed: true,
+    hobbies: ["reading", "gaming", "hiking"],
+    address: {
+        street: "123 Main St",
+        city: "New York",
+        country: "USA"
+    }
+};
+
+console.log(person);
+
+// Empty object
+const empty = {};
+
+// Object with methods
+const calculator = {
+    add: function(a, b) {
+        return a + b;
+    },
+    // Shorthand method syntax
+    subtract(a, b) {
+        return a - b;
+    }
+};
+
+console.log(calculator.add(5, 3));      // 8
+console.log(calculator.subtract(10, 4)); // 6</code></pre>
+                    </div>
+                
+
+                
+                    <h2>Accessing Object Properties</h2>
+                    <p>There are two ways to access object properties: dot notation and bracket notation.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">const person = {
+    firstName: "John",
+    lastName: "Doe",
+    age: 30,
+    "favorite color": "blue" // Property with space
+};
+
+// Dot notation (preferred when possible)
+console.log(person.firstName); // "John"
+console.log(person.age);       // 30
+
+// Bracket notation (required for special characters/spaces)
+console.log(person["firstName"]);      // "John"
+console.log(person["favorite color"]); // "blue"
+
+// Dynamic property access
+const prop = "lastName";
+console.log(person[prop]); // "Doe"
+
+// Nested properties
+const user = {
+    name: "Alice",
+    address: {
+        city: "Boston",
+        zip: "02101"
+    }
+};
+
+console.log(user.address.city);    // "Boston"
+console.log(user["address"]["zip"]); // "02101"
+
+// Accessing non-existent property
+console.log(person.salary); // undefined
+
+// Optional chaining (?.) - safe access
+const data = { user: null };
+console.log(data.user?.name); // undefined (no error!)
+console.log(data.user.name);  // Error: Cannot read property 'name' of null</code></pre>
+                    </div>
+                
+
+                
+                    <h2>Modifying Objects</h2>
+                    <p>You can add, update, and delete properties from objects after they're created.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">const person = {
+    name: "John",
+    age: 30
+};
+
+// Adding new properties
+person.email = "john@example.com";
+person["phone"] = "555-1234";
+console.log(person);
+// { name: "John", age: 30, email: "john@example.com", phone: "555-1234" }
+
+// Updating existing properties
+person.age = 31;
+person.name = "John Smith";
+console.log(person.age);  // 31
+console.log(person.name); // "John Smith"
+
+// Deleting properties
+delete person.phone;
+console.log(person.phone); // undefined
+console.log(person);
+// { name: "John Smith", age: 31, email: "john@example.com" }
+
+// Checking if property exists
+console.log("email" in person);    // true
+console.log("phone" in person);    // false
+console.log(person.hasOwnProperty("name")); // true</code></pre>
+                    </div>
+                
+
+                
+                    <h2>Object Methods</h2>
+                    <p>JavaScript provides several useful methods for working with objects.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">const person = {
+    name: "Alice",
+    age: 25,
+    city: "Boston"
+};
+
+// Object.keys() - Get array of keys
+const keys = Object.keys(person);
+console.log(keys); // ["name", "age", "city"]
+
+// Object.values() - Get array of values
+const values = Object.values(person);
+console.log(values); // ["Alice", 25, "Boston"]
+
+// Object.entries() - Get array of [key, value] pairs
+const entries = Object.entries(person);
+console.log(entries);
+// [["name", "Alice"], ["age", 25], ["city", "Boston"]]
+
+// Object.fromEntries() - Create object from entries
+const arr = [["a", 1], ["b", 2], ["c", 3]];
+const obj = Object.fromEntries(arr);
+console.log(obj); // { a: 1, b: 2, c: 3 }
+
+// Object.assign() - Copy/merge objects
+const defaults = { theme: "light", fontSize: 14 };
+const userPrefs = { fontSize: 16 };
+const settings = Object.assign({}, defaults, userPrefs);
+console.log(settings); // { theme: "light", fontSize: 16 }
+
+// Spread operator (modern alternative to assign)
+const merged = { ...defaults, ...userPrefs };
+console.log(merged); // { theme: "light", fontSize: 16 }
+
+// Object.freeze() - Prevent modifications
+const frozen = Object.freeze({ x: 1, y: 2 });
+frozen.x = 100;  // Silently fails (or throws in strict mode)
+frozen.z = 3;    // Also fails
+console.log(frozen); // { x: 1, y: 2 }
+
+// Object.seal() - Prevent adding/deleting, but allow updates
+const sealed = Object.seal({ a: 1, b: 2 });
+sealed.a = 100;  // Works!
+sealed.c = 3;    // Fails
+delete sealed.b; // Fails
+console.log(sealed); // { a: 100, b: 2 }</code></pre>
+                    </div>
+                
+
+                
+                    <h2>Iterating Over Data Structures</h2>
+                    <p>There are multiple ways to iterate over arrays and objects in JavaScript.</p>
+
+                    <h3>Iterating Arrays</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">const fruits = ["apple", "banana", "orange"];
+
+// for loop
+for (let i = 0; i < fruits.length; i++) {
+    console.log(i, fruits[i]);
+}
+
+// for...of (recommended for arrays)
+for (const fruit of fruits) {
+    console.log(fruit);
+}
+
+// forEach method
+fruits.forEach((fruit, index) => {
+    console.log(index, fruit);
+});
+
+// forEach with just value
+fruits.forEach(fruit => console.log(fruit));
+
+// Using entries() for index and value
+for (const [index, fruit] of fruits.entries()) {
+    console.log(index, fruit);
+}</code></pre>
+                    </div>
+
+                    <h3>Iterating Objects</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">const person = {
+    name: "John",
+    age: 30,
+    city: "New York"
+};
+
+// for...in loop (for objects)
+for (const key in person) {
+    console.log(key, person[key]);
+}
+// Output:
+// name John
+// age 30
+// city New York
+
+// Using Object.keys()
+Object.keys(person).forEach(key => {
+    console.log(key, person[key]);
+});
+
+// Using Object.values()
+for (const value of Object.values(person)) {
+    console.log(value);
+}
+
+// Using Object.entries() (recommended)
+for (const [key, value] of Object.entries(person)) {
+    console.log(`${key}: ${value}`);
+}
+
+// With forEach
+Object.entries(person).forEach(([key, value]) => {
+    console.log(`${key}: ${value}`);
+});</code></pre>
+                    </div>
+                
+
+                
+                    <h2>Destructuring</h2>
+                    <p>Destructuring is a convenient way to extract values from arrays and objects into separate variables.</p>
+
+                    <h3>Array Destructuring</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">const colors = ["red", "green", "blue", "yellow"];
+
+// Basic destructuring
+const [first, second] = colors;
+console.log(first);  // "red"
+console.log(second); // "green"
+
+// Skip elements
+const [, , third] = colors;
+console.log(third); // "blue"
+
+// Rest pattern
+const [primary, ...others] = colors;
+console.log(primary); // "red"
+console.log(others);  // ["green", "blue", "yellow"]
+
+// Default values
+const [a, b, c, d, e = "purple"] = colors;
+console.log(e); // "purple"
+
+// Swapping variables
+let x = 1;
+let y = 2;
+[x, y] = [y, x];
+console.log(x, y); // 2 1
+
+// From function returns
+function getCoordinates() {
+    return [10, 20];
+}
+const [xCoord, yCoord] = getCoordinates();
+console.log(xCoord, yCoord); // 10 20</code></pre>
+                    </div>
+
+                    <h3>Object Destructuring</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">const person = {
+    name: "John",
+    age: 30,
+    city: "New York",
+    country: "USA"
+};
+
+// Basic destructuring
+const { name, age } = person;
+console.log(name); // "John"
+console.log(age);  // 30
+
+// Rename variables
+const { name: userName, city: userCity } = person;
+console.log(userName); // "John"
+console.log(userCity); // "New York"
+
+// Default values
+const { name: n, salary = 50000 } = person;
+console.log(salary); // 50000
+
+// Rest pattern
+const { name: personName, ...rest } = person;
+console.log(personName); // "John"
+console.log(rest);       // { age: 30, city: "New York", country: "USA" }
+
+// Nested destructuring
+const user = {
+    id: 1,
+    profile: {
+        username: "johndoe",
+        email: "john@example.com"
+    }
+};
+
+const { profile: { username, email } } = user;
+console.log(username); // "johndoe"
+console.log(email);    // "john@example.com"
+
+// In function parameters
+function greet({ name, age }) {
+    console.log(`Hello ${name}, you are ${age} years old`);
+}
+
+greet(person); // "Hello John, you are 30 years old"</code></pre>
+                    </div>
+                
+
+                
+                    <h2>Spread Operator</h2>
+                    <p>The spread operator (<code>...</code>) expands arrays and objects into individual elements.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Spreading arrays
+const arr1 = [1, 2, 3];
+const arr2 = [4, 5, 6];
+
+// Combining arrays
+const combined = [...arr1, ...arr2];
+console.log(combined); // [1, 2, 3, 4, 5, 6]
+
+// Copying arrays
+const copy = [...arr1];
+copy.push(4);
+console.log(arr1); // [1, 2, 3] (unchanged)
+console.log(copy); // [1, 2, 3, 4]
+
+// Adding elements
+const withExtra = [0, ...arr1, 4];
+console.log(withExtra); // [0, 1, 2, 3, 4]
+
+// Spreading in function calls
+const numbers = [5, 2, 8, 1, 9];
+console.log(Math.max(...numbers)); // 9
+console.log(Math.min(...numbers)); // 1
+
+// Spreading objects
+const defaults = {
+    theme: "light",
+    fontSize: 14,
+    language: "en"
+};
+
+const userSettings = {
+    fontSize: 16,
+    darkMode: true
+};
+
+// Merge objects (later properties override earlier ones)
+const settings = { ...defaults, ...userSettings };
+console.log(settings);
+// { theme: "light", fontSize: 16, language: "en", darkMode: true }
+
+// Copying objects
+const original = { a: 1, b: 2 };
+const clone = { ...original };
+clone.c = 3;
+console.log(original); // { a: 1, b: 2 }
+console.log(clone);    // { a: 1, b: 2, c: 3 }
+
+// Adding/overriding properties
+const product = { name: "Widget", price: 10 };
+const updated = { ...product, price: 15, inStock: true };
+console.log(updated);
+// { name: "Widget", price: 15, inStock: true }</code></pre>
+                    </div>
+
+                    <div class="info-box info-box-warning">
+                        <div class="info-box-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                <line x1="12" y1="9" x2="12" y2="13"></line>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                            <span>Shallow Copy Warning</span>
+                        </div>
+                        <p>Spread creates a shallow copy. Nested objects/arrays are still referenced, not copied:</p>
+                        <pre><code class="language-javascript">const original = { user: { name: "John" } };
+const copy = { ...original };
+copy.user.name = "Jane";
+console.log(original.user.name); // "Jane" - original also changed!</code></pre>
+                    </div>
+                
+
+                
+                    <h2>Summary</h2>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <h4>Arrays</h4>
+                            <p>Ordered collections accessed by index. Use <code>push/pop</code>, <code>shift/unshift</code>, <code>splice</code>.</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Objects</h4>
+                            <p>Key-value pairs accessed by dot or bracket notation. Use <code>Object.keys/values/entries</code>.</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Iteration</h4>
+                            <p><code>for...of</code> for arrays, <code>for...in</code> or <code>Object.entries</code> for objects.</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Destructuring</h4>
+                            <p>Extract values: <code>[a, b] = arr</code> or <code>{ name } = obj</code>.</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Spread</h4>
+                            <p>Expand with <code>...</code>: copy, merge, or pass as arguments.</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Best Practices</h4>
+                            <p>Prefer <code>const</code> for arrays/objects, use modern methods, avoid mutation when possible.</p>
+                        </div>
+                    </div>
+                
+            
+            <nav class="topic-nav">
+                <a href="04-functions-basics.html" class="topic-nav-link prev">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 12H5"></path>
+                        <path d="m12 19-7-7 7-7"></path>
+                    </svg>
+                    <div>
+                        <div class="topic-nav-label">Previous Topic</div>
+                        <div class="topic-nav-title">Functions Basics</div>
+                    </div>
+                </a>
+                <a href="06-advanced-functions.html" class="topic-nav-link next">
+                    <div>
+                        <div class="topic-nav-label">Next Topic</div>
+                        <div class="topic-nav-title">Advanced Functions</div>
+                    </div>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14"></path>
+                        <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                </a>
+            </nav>
+
+        </main>
+
+        <!-- Sidebar: Table of Contents -->
+        <aside class="topic-sidebar">
+            <div class="toc">
+                <div class="toc-title">On This Page</div>
+                <ul class="toc-list">
+                    <li><a href="#arrays-intro">Introduction to Arrays</a></li>
+                    <li><a href="#accessing-arrays">Accessing Array Elements</a></li>
+                    <li><a href="#array-methods-basic">Basic Array Methods</a></li>
+                    <li><a href="#objects-intro">Introduction to Objects</a></li>
+                    <li><a href="#accessing-objects">Accessing Object Properties</a></li>
+                    <li><a href="#modifying-objects">Modifying Objects</a></li>
+                    <li><a href="#object-methods">Object Methods</a></li>
+                    <li><a href="#iterating">Iterating Over Data</a></li>
+                    <li><a href="#destructuring">Destructuring</a></li>
+                    <li><a href="#spread-operator">Spread Operator</a></li>
+                    <li><a href="#summary">Summary</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <span>JavaScript Guide</span>
+                </div>
+                <p class="footer-text">A comprehensive learning resource for JavaScript developers.</p>
+            </div>
+            <div class="footer-bottom">
+                <p>Built for learning. Open source and free to use.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/prism.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

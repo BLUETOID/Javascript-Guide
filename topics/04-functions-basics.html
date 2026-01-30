@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Functions Basics - JavaScript Guide</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/prism-light.css">
+</head>
+<body class="topic-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                JS Guide
+            </a>
+            <div class="nav-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" placeholder="Search topics..." id="searchInput">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Topic Header -->
+    <header class="topic-header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <a href="../index.html#foundations">Foundations</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <span>Functions Basics</span>
+            </nav>
+            <h1>Functions Basics</h1>
+            <div class="topic-meta">
+                <span class="topic-time">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    30 min read
+                </span>
+                <span class="topic-level beginner">Beginner</span>
+            </div>
+            <p class="topic-description">Master the fundamental building blocks of reusable code. Learn how to create, call, and work with functions in JavaScript.</p>
+        </div>
+    </header>
+
+    <!-- Topic Content -->
+    <div class="topic-content container">
+        <main class="topic-main">
+            
+            <h2 id="what-are-functions">What Are Functions?</h2>
+            <p>A function is a reusable block of code designed to perform a specific task. Functions help you organize code, avoid repetition, and make your programs more modular and maintainable.</p>
+            
+            <div class="info-box">
+                        <div class="info-box-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            <span>Why Use Functions?</span>
+                        </div>
+                        <ul>
+                            <li><strong>Reusability:</strong> Write once, use many times</li>
+                            <li><strong>Organization:</strong> Break complex problems into smaller pieces</li>
+                            <li><strong>Maintainability:</strong> Fix bugs in one place</li>
+                            <li><strong>Abstraction:</strong> Hide complex implementation details</li>
+                        </ul>
+                    </div>
+                
+
+                
+                    <h2>Function Declarations</h2>
+                    <p>The most traditional way to create a function is using a function declaration. It starts with the <code>function</code> keyword, followed by a name, parameters, and the function body.</p>
+                    
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Basic function declaration
+function greet() {
+    console.log("Hello, World!");
+}
+
+// Calling the function
+greet(); // Output: Hello, World!
+
+// Function with parameters
+function greetPerson(name) {
+    console.log("Hello, " + name + "!");
+}
+
+greetPerson("Alice"); // Output: Hello, Alice!
+greetPerson("Bob");   // Output: Hello, Bob!
+
+// Function with multiple parameters
+function addNumbers(a, b) {
+    console.log(a + b);
+}
+
+addNumbers(5, 3);  // Output: 8
+addNumbers(10, 20); // Output: 30</code></pre>
+                    </div>
+
+                    <h3>Hoisting</h3>
+                    <p>Function declarations are hoisted to the top of their scope. This means you can call a function before it's defined in your code:</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// This works due to hoisting!
+sayHello(); // Output: Hello!
+
+function sayHello() {
+    console.log("Hello!");
+}</code></pre>
+                    </div>
+                
+
+                
+                    <h2>Function Expressions</h2>
+                    <p>A function expression creates a function and assigns it to a variable. The function can be named or anonymous (unnamed).</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Anonymous function expression
+const greet = function() {
+    console.log("Hello!");
+};
+
+greet(); // Output: Hello!
+
+// Named function expression
+const factorial = function fact(n) {
+    if (n <= 1) return 1;
+    return n * fact(n - 1); // Can call itself by name
+};
+
+console.log(factorial(5)); // Output: 120
+
+// Function expression with parameters
+const multiply = function(a, b) {
+    return a * b;
+};
+
+console.log(multiply(4, 7)); // Output: 28</code></pre>
+                    </div>
+
+                    <div class="info-box info-box-warning">
+                        <div class="info-box-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                <line x1="12" y1="9" x2="12" y2="13"></line>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                            <span>No Hoisting!</span>
+                        </div>
+                        <p>Unlike function declarations, function expressions are NOT hoisted. You must define them before calling them:</p>
+                        <pre><code class="language-javascript">// This will throw an error!
+// greet(); // Error: Cannot access 'greet' before initialization
+
+const greet = function() {
+    console.log("Hello!");
+};
+
+greet(); // This works</code></pre>
+                    </div>
+                
+
+                
+                    <h2>Arrow Functions</h2>
+                    <p>Arrow functions provide a shorter syntax for writing function expressions. Introduced in ES6, they're especially useful for short, simple functions.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Traditional function expression
+const add = function(a, b) {
+    return a + b;
+};
+
+// Arrow function equivalent
+const addArrow = (a, b) => {
+    return a + b;
+};
+
+// Concise arrow function (implicit return)
+const addConcise = (a, b) => a + b;
+
+console.log(add(2, 3));        // Output: 5
+console.log(addArrow(2, 3));   // Output: 5
+console.log(addConcise(2, 3)); // Output: 5
+
+// Single parameter (parentheses optional)
+const double = x => x * 2;
+const square = (x) => x * x;
+
+console.log(double(5));  // Output: 10
+console.log(square(4));  // Output: 16
+
+// No parameters (parentheses required)
+const sayHi = () => console.log("Hi!");
+sayHi(); // Output: Hi!
+
+// Multi-line arrow function
+const greetUser = (name) => {
+    const greeting = "Welcome";
+    const message = `${greeting}, ${name}!`;
+    return message;
+};
+
+console.log(greetUser("Alice")); // Output: Welcome, Alice!</code></pre>
+                    </div>
+
+                    <h3>Returning Objects</h3>
+                    <p>When returning an object literal with the concise syntax, wrap it in parentheses:</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Wrong - JavaScript thinks {} is a code block
+// const createPerson = (name) => { name: name }; // Returns undefined!
+
+// Correct - wrap object in parentheses
+const createPerson = (name, age) => ({ name: name, age: age });
+
+// With shorthand property syntax
+const createPersonShort = (name, age) => ({ name, age });
+
+console.log(createPerson("John", 30));
+// Output: { name: "John", age: 30 }</code></pre>
+                    </div>
+                
+
+                
+                    <h2>Parameters and Arguments</h2>
+                    <p>Parameters are variables listed in a function's definition. Arguments are the actual values passed when calling the function.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">//          parameters
+//              ↓  ↓
+function greet(name, age) {
+    console.log(`${name} is ${age} years old`);
+}
+
+//         arguments
+//            ↓    ↓
+greet("Alice", 25); // Output: Alice is 25 years old</code></pre>
+                    </div>
+
+                    <h3>Default Parameters</h3>
+                    <p>You can set default values for parameters. If no argument is provided, the default is used:</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Default parameter values
+function greet(name = "Guest", greeting = "Hello") {
+    console.log(`${greeting}, ${name}!`);
+}
+
+greet();                    // Output: Hello, Guest!
+greet("Alice");             // Output: Hello, Alice!
+greet("Bob", "Welcome");    // Output: Welcome, Bob!
+
+// Default with arrow functions
+const multiply = (a, b = 1) => a * b;
+
+console.log(multiply(5));    // Output: 5 (5 * 1)
+console.log(multiply(5, 3)); // Output: 15
+
+// Default using expressions
+function createDate(year = new Date().getFullYear()) {
+    return year;
+}
+
+console.log(createDate());     // Output: current year
+console.log(createDate(2020)); // Output: 2020
+
+// Default using previous parameters
+function greetFormal(firstName, lastName, fullName = `${firstName} ${lastName}`) {
+    console.log(`Welcome, ${fullName}!`);
+}
+
+greetFormal("John", "Doe"); // Output: Welcome, John Doe!</code></pre>
+                    </div>
+
+                    <h3>Rest Parameters</h3>
+                    <p>Rest parameters allow a function to accept an indefinite number of arguments as an array:</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Rest parameter collects all arguments into an array
+function sum(...numbers) {
+    let total = 0;
+    for (const num of numbers) {
+        total += num;
+    }
+    return total;
+}
+
+console.log(sum(1, 2));          // Output: 3
+console.log(sum(1, 2, 3, 4, 5)); // Output: 15
+console.log(sum());              // Output: 0
+
+// Combining regular and rest parameters
+function introduce(greeting, ...names) {
+    names.forEach(name => {
+        console.log(`${greeting}, ${name}!`);
+    });
+}
+
+introduce("Hello", "Alice", "Bob", "Charlie");
+// Output:
+// Hello, Alice!
+// Hello, Bob!
+// Hello, Charlie!
+
+// Using with array methods
+const average = (...numbers) => {
+    if (numbers.length === 0) return 0;
+    const total = numbers.reduce((sum, n) => sum + n, 0);
+    return total / numbers.length;
+};
+
+console.log(average(10, 20, 30)); // Output: 20</code></pre>
+                    </div>
+                
+
+                
+                    <h2>Return Values</h2>
+                    <p>Functions can return a value using the <code>return</code> statement. Once <code>return</code> executes, the function stops immediately.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Returning a value
+function add(a, b) {
+    return a + b;
+}
+
+const result = add(5, 3);
+console.log(result); // Output: 8
+
+// Using return value directly
+console.log(add(10, 20)); // Output: 30
+
+// Return stops execution
+function checkAge(age) {
+    if (age < 0) {
+        return "Invalid age";
+    }
+    if (age < 18) {
+        return "Minor";
+    }
+    return "Adult";
+    // Code after return is never executed
+    console.log("This never runs");
+}
+
+console.log(checkAge(-5));  // Output: Invalid age
+console.log(checkAge(15));  // Output: Minor
+console.log(checkAge(25));  // Output: Adult
+
+// Functions without return statement return undefined
+function noReturn() {
+    console.log("Hello");
+}
+
+const value = noReturn(); // Logs: Hello
+console.log(value);       // Output: undefined
+
+// Empty return also returns undefined
+function earlyExit(x) {
+    if (x < 0) {
+        return; // Returns undefined
+    }
+    return x * 2;
+}
+
+console.log(earlyExit(-5)); // Output: undefined
+console.log(earlyExit(5));  // Output: 10</code></pre>
+                    </div>
+
+                    <h3>Returning Multiple Values</h3>
+                    <p>JavaScript functions can only return one value, but you can return an array or object containing multiple values:</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Return an array
+function getMinMax(numbers) {
+    const min = Math.min(...numbers);
+    const max = Math.max(...numbers);
+    return [min, max];
+}
+
+const [min, max] = getMinMax([5, 2, 9, 1, 7]);
+console.log(min, max); // Output: 1 9
+
+// Return an object
+function getUserInfo(id) {
+    // Simulating fetched data
+    return {
+        id: id,
+        name: "John Doe",
+        email: "john@example.com"
+    };
+}
+
+const { name, email } = getUserInfo(123);
+console.log(name, email); // Output: John Doe john@example.com
+
+// Return object with calculations
+function calculate(a, b) {
+    return {
+        sum: a + b,
+        difference: a - b,
+        product: a * b,
+        quotient: a / b
+    };
+}
+
+const results = calculate(10, 5);
+console.log(results);
+// Output: { sum: 15, difference: 5, product: 50, quotient: 2 }</code></pre>
+                    </div>
+                
+
+                
+                    <h2>Function Scope</h2>
+                    <p>Variables declared inside a function are local to that function and cannot be accessed from outside. This is called function scope.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Local scope
+function greet() {
+    const message = "Hello!"; // Local variable
+    console.log(message);      // Works fine
+}
+
+greet();
+// console.log(message); // Error! message is not defined
+
+// Global vs local scope
+let globalVar = "I'm global";
+
+function showScopes() {
+    let localVar = "I'm local";
+    console.log(globalVar); // Can access global
+    console.log(localVar);  // Can access local
+}
+
+showScopes();
+console.log(globalVar); // Works
+// console.log(localVar); // Error! localVar is not defined
+
+// Variable shadowing
+let name = "Global Name";
+
+function shadowExample() {
+    let name = "Local Name"; // Shadows the global variable
+    console.log(name);       // Output: Local Name
+}
+
+shadowExample();
+console.log(name); // Output: Global Name (unchanged)
+
+// Nested functions and scope
+function outer() {
+    const outerVar = "outer";
+    
+    function inner() {
+        const innerVar = "inner";
+        console.log(outerVar); // Can access outer's variable
+        console.log(innerVar); // Can access its own variable
+    }
+    
+    inner();
+    // console.log(innerVar); // Error! Can't access inner's variable
+}
+
+outer();</code></pre>
+                    </div>
+
+                    <div class="info-box info-box-tip">
+                        <div class="info-box-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                <path d="M2 17l10 5 10-5"></path>
+                                <path d="M2 12l10 5 10-5"></path>
+                            </svg>
+                            <span>Best Practice</span>
+                        </div>
+                        <p>Prefer local variables over global ones. Global variables can be modified from anywhere, making bugs harder to track. Keep your functions self-contained when possible.</p>
+                    </div>
+                
+
+                
+                    <h2>Functions as Values</h2>
+                    <p>In JavaScript, functions are first-class citizens. This means functions can be assigned to variables, passed as arguments, and returned from other functions.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Functions stored in variables
+const greet = function(name) {
+    return `Hello, ${name}!`;
+};
+
+// Passing functions to other functions (callbacks)
+function processUserInput(callback) {
+    const name = "Alice";
+    const result = callback(name);
+    console.log(result);
+}
+
+processUserInput(greet); // Output: Hello, Alice!
+
+// Functions in arrays
+const operations = [
+    (x) => x + 1,
+    (x) => x * 2,
+    (x) => x ** 2
+];
+
+let value = 5;
+for (const operation of operations) {
+    value = operation(value);
+}
+console.log(value); // ((5 + 1) * 2) ** 2 = 144
+
+// Functions in objects (methods)
+const calculator = {
+    add: (a, b) => a + b,
+    subtract: (a, b) => a - b,
+    multiply: (a, b) => a * b,
+    divide: (a, b) => a / b
+};
+
+console.log(calculator.add(10, 5));      // Output: 15
+console.log(calculator.multiply(4, 3));  // Output: 12
+
+// Returning functions from functions
+function createMultiplier(factor) {
+    return function(number) {
+        return number * factor;
+    };
+}
+
+const double = createMultiplier(2);
+const triple = createMultiplier(3);
+
+console.log(double(5));  // Output: 10
+console.log(triple(5));  // Output: 15</code></pre>
+                    </div>
+                
+
+                
+                    <h2>Summary</h2>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <h4>Function Declaration</h4>
+                            <p><code>function name() {}</code> - Traditional, hoisted syntax</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Function Expression</h4>
+                            <p><code>const fn = function() {}</code> - Assigned to variable, not hoisted</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Arrow Function</h4>
+                            <p><code>const fn = () => {}</code> - Shorter syntax, implicit return</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Parameters</h4>
+                            <p>Input values with defaults, rest (...args)</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Return Values</h4>
+                            <p>Output value, stops execution, undefined if omitted</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Scope</h4>
+                            <p>Local variables are private to the function</p>
+                        </div>
+                    </div>
+            
+            <nav class="topic-nav">
+                <a href="03-control-flow.html" class="topic-nav-link prev">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 12H5"></path>
+                        <path d="m12 19-7-7 7-7"></path>
+                    </svg>
+                    <div>
+                        <div class="topic-nav-label">Previous Topic</div>
+                        <div class="topic-nav-title">Control Flow</div>
+                    </div>
+                </a>
+                <a href="05-data-structures.html" class="topic-nav-link next">
+                    <div>
+                        <div class="topic-nav-label">Next Topic</div>
+                        <div class="topic-nav-title">Data Structures</div>
+                    </div>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14"></path>
+                        <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                </a>
+            </nav>
+
+        </main>
+
+        <!-- Sidebar: Table of Contents -->
+        <aside class="topic-sidebar">
+            <div class="toc">
+                <div class="toc-title">On This Page</div>
+                <ul class="toc-list">
+                    <li><a href="#what-are-functions">What Are Functions?</a></li>
+                    <li><a href="#function-declarations">Function Declarations</a></li>
+                    <li><a href="#function-expressions">Function Expressions</a></li>
+                    <li><a href="#arrow-functions">Arrow Functions</a></li>
+                    <li><a href="#parameters-arguments">Parameters & Arguments</a></li>
+                    <li><a href="#return-values">Return Values</a></li>
+                    <li><a href="#scope">Function Scope</a></li>
+                    <li><a href="#functions-as-values">Functions as Values</a></li>
+                    <li><a href="#summary">Summary</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <span>JavaScript Guide</span>
+                </div>
+                <p class="footer-text">A comprehensive learning resource for JavaScript developers.</p>
+            </div>
+            <div class="footer-bottom">
+                <p>Built for learning. Open source and free to use.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/prism.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

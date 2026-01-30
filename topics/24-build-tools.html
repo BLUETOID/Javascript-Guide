@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Tools - JavaScript Guide</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/prism-light.css">
+</head>
+<body class="topic-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                JS Guide
+            </a>
+            <div class="nav-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" placeholder="Search topics..." id="searchInput">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Topic Header -->
+    <header class="topic-header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <a href="../index.html#intermediate">Expert</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <span>Build Tools & Toolchain</span>
+            </nav>
+            <h1>Build Tools & Toolchain</h1>
+            <div class="topic-meta">
+                <span class="topic-time">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    20 min read
+                </span>
+                <span class="topic-level intermediate">Intermediate</span>
+            </div>
+            <p class="topic-description">Master modern JavaScript development tools including npm, bundlers, transpilers, and development workflows.</p>
+        </div>
+    </header>
+
+    <!-- Topic Content -->
+    <div class="topic-content container">
+        <main class="topic-main">
+
+                
+                    <h2 id="npm">npm & Package Management</h2>
+                    <p>npm is the standard package manager for JavaScript projects.</p>
+                    
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Bash</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-bash"># Initialize a new project
+npm init -y
+
+# Install dependencies
+npm install lodash           # Production dependency
+npm install -D jest          # Dev dependency (-D or --save-dev)
+npm install -g typescript    # Global install
+
+# Install from package.json
+npm install                  # or npm i
+
+# Update packages
+npm update                   # Update all
+npm update lodash            # Update specific package
+
+# Check for outdated
+npm outdated
+
+# Remove package
+npm uninstall lodash
+
+# Run scripts
+npm run build
+npm run test
+npm start                    # Special: no 'run' needed
+
+# Audit for vulnerabilities
+npm audit
+npm audit fix</code></pre>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JSON</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-json">// package.json
+{
+    "name": "my-project",
+    "version": "1.0.0",
+    "description": "My JavaScript project",
+    "main": "src/index.js",
+    "type": "module",
+    "scripts": {
+        "start": "node src/index.js",
+        "dev": "vite",
+        "build": "vite build",
+        "test": "jest",
+        "lint": "eslint src",
+        "format": "prettier --write src"
+    },
+    "dependencies": {
+        "lodash": "^4.17.21"
+    },
+    "devDependencies": {
+        "jest": "^29.0.0",
+        "eslint": "^8.0.0",
+        "prettier": "^3.0.0",
+        "vite": "^5.0.0"
+    },
+    "engines": {
+        "node": ">=18.0.0"
+    }
+}</code></pre>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-box-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            <span>Version Ranges</span>
+                        </div>
+                        <ul>
+                            <li><code>^4.17.21</code> - Compatible with 4.x.x (most common)</li>
+                            <li><code>~4.17.21</code> - Patch updates only (4.17.x)</li>
+                            <li><code>4.17.21</code> - Exact version</li>
+                            <li><code>*</code> - Any version (avoid in production)</li>
+                        </ul>
+                    </div>
+                
+
+                
+                    <h2 id="bundlers">Bundlers</h2>
+                    <p>Bundlers combine modules into optimized files for production.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// ===== Vite (Recommended for new projects) =====
+// Fast dev server with HMR, optimized builds
+
+// vite.config.js
+import { defineConfig } from "vite";
+
+export default defineConfig({
+    root: "src",
+    build: {
+        outDir: "../dist",
+        minify: "terser",
+        sourcemap: true
+    },
+    server: {
+        port: 3000,
+        open: true
+    },
+    resolve: {
+        alias: {
+            "@": "/src"
+        }
+    }
+});
+
+
+// ===== Webpack =====
+// Most configurable, large ecosystem
+
+// webpack.config.js
+const path = require("path");
+
+module.exports = {
+    mode: "production",
+    entry: "./src/index.js",
+    output: {
+        path: path.resolve(__dirname, "dist"),
+        filename: "[name].[contenthash].js",
+        clean: true
+    },
+    module: {
+        rules: [
+            {
+                test: /\.js$/,
+                exclude: /node_modules/,
+                use: "babel-loader"
+            },
+            {
+                test: /\.css$/,
+                use: ["style-loader", "css-loader"]
+            }
+        ]
+    },
+    optimization: {
+        splitChunks: {
+            chunks: "all"
+        }
+    }
+};
+
+
+// ===== esbuild =====
+// Extremely fast, written in Go
+
+// esbuild.config.js
+require("esbuild").build({
+    entryPoints: ["src/index.js"],
+    bundle: true,
+    minify: true,
+    sourcemap: true,
+    outfile: "dist/bundle.js"
+});</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="transpilers">Transpilers</h2>
+                    <p>Convert modern JavaScript/TypeScript to widely supported versions.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// ===== Babel =====
+// Transform modern JS to older versions
+
+// babel.config.json
+{
+    "presets": [
+        ["@babel/preset-env", {
+            "targets": "> 0.5%, not dead",
+            "useBuiltIns": "usage",
+            "corejs": 3
+        }]
+    ],
+    "plugins": [
+        "@babel/plugin-transform-runtime"
+    ]
+}
+
+// Input (ES2020+):
+const result = array.at(-1);
+const value = obj?.property ?? "default";
+
+// Output (ES5):
+var result = array[array.length - 1];
+var value = obj !== null && obj !== void 0 
+    ? obj.property 
+    : "default";
+
+
+// ===== TypeScript =====
+// Type-safe JavaScript superset
+
+// tsconfig.json
+{
+    "compilerOptions": {
+        "target": "ES2020",
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "strict": true,
+        "noEmit": true,
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
+        "resolveJsonModule": true,
+        "declaration": true,
+        "outDir": "./dist",
+        "rootDir": "./src",
+        "baseUrl": ".",
+        "paths": {
+            "@/*": ["./src/*"]
+        }
+    },
+    "include": ["src/**/*"],
+    "exclude": ["node_modules", "dist"]
+}</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="linters">Linters & Formatters</h2>
+                    <p>Ensure code quality and consistent style.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// ===== ESLint =====
+// Find and fix code problems
+
+// eslint.config.js (Flat config - ESLint 9+)
+import js from "@eslint/js";
+
+export default [
+    js.configs.recommended,
+    {
+        rules: {
+            "no-unused-vars": "warn",
+            "no-console": "warn",
+            "eqeqeq": "error",
+            "curly": "error",
+            "prefer-const": "error",
+            "no-var": "error"
+        },
+        languageOptions: {
+            ecmaVersion: 2024,
+            sourceType: "module"
+        }
+    }
+];
+
+// .eslintignore
+// node_modules
+// dist
+// coverage
+
+
+// ===== Prettier =====
+// Opinionated code formatter
+
+// .prettierrc
+{
+    "semi": true,
+    "singleQuote": false,
+    "tabWidth": 4,
+    "trailingComma": "es5",
+    "printWidth": 80,
+    "bracketSpacing": true,
+    "arrowParens": "always"
+}
+
+// Run with:
+// npx prettier --write src
+
+
+// ===== Husky + lint-staged =====
+// Run linters on git commit
+
+// package.json
+{
+    "scripts": {
+        "prepare": "husky install"
+    },
+    "lint-staged": {
+        "*.js": ["eslint --fix", "prettier --write"],
+        "*.{json,md}": "prettier --write"
+    }
+}
+
+// .husky/pre-commit
+// npx lint-staged</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="task-runners">Task Runners & Scripts</h2>
+                    <p>Automate development tasks with npm scripts.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JSON</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-json">// package.json scripts
+{
+    "scripts": {
+        // Development
+        "dev": "vite",
+        "dev:host": "vite --host",
+        
+        // Building
+        "build": "tsc && vite build",
+        "build:watch": "tsc --watch",
+        
+        // Testing
+        "test": "jest",
+        "test:watch": "jest --watch",
+        "test:coverage": "jest --coverage",
+        
+        // Linting & Formatting
+        "lint": "eslint src --ext .js,.ts",
+        "lint:fix": "eslint src --ext .js,.ts --fix",
+        "format": "prettier --write \"src/**/*.{js,ts,json}\"",
+        "format:check": "prettier --check \"src/**/*.{js,ts,json}\"",
+        
+        // Type checking
+        "typecheck": "tsc --noEmit",
+        
+        // Combined
+        "validate": "npm run lint && npm run typecheck && npm run test",
+        
+        // Pre-commit hooks
+        "prepare": "husky install",
+        
+        // Deployment
+        "preview": "vite preview",
+        "deploy": "npm run build && npm run upload"
+    }
+}</code></pre>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Bash</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-bash"># Run multiple scripts in sequence
+npm run lint && npm run test
+
+# Run scripts in parallel (use npm-run-all)
+npm install -D npm-run-all
+
+# package.json:
+# "dev": "run-p dev:*",
+# "dev:server": "vite",
+# "dev:types": "tsc --watch"
+
+# Pass arguments to scripts
+npm run test -- --watch
+
+# Environment variables
+cross-env NODE_ENV=production npm run build</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="project-structure">Project Structure</h2>
+                    <p>Organize files for maintainability and scalability.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Plain Text</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code>my-project/
+├── src/
+│   ├── index.js          # Entry point
+│   ├── components/       # UI components
+│   │   ├── Button.js
+│   │   └── Modal.js
+│   ├── services/         # API/business logic
+│   │   ├── api.js
+│   │   └── auth.js
+│   ├── utils/            # Helper functions
+│   │   ├── format.js
+│   │   └── validation.js
+│   ├── styles/           # CSS/SCSS files
+│   │   └── main.css
+│   └── assets/           # Images, fonts
+│       └── logo.svg
+├── tests/                # Test files
+│   ├── unit/
+│   └── integration/
+├── public/               # Static files
+│   └── index.html
+├── dist/                 # Build output (gitignored)
+├── node_modules/         # Dependencies (gitignored)
+├── .gitignore
+├── .eslintrc.js
+├── .prettierrc
+├── babel.config.js
+├── vite.config.js
+├── package.json
+├── package-lock.json
+└── README.md</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="summary">Summary</h2>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <h4>npm</h4>
+                            <p>Package management, scripts</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Vite/Webpack</h4>
+                            <p>Bundle and optimize code</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Babel/TypeScript</h4>
+                            <p>Transpile modern JS/TS</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>ESLint</h4>
+                            <p>Find and fix code issues</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Prettier</h4>
+                            <p>Consistent code formatting</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Husky</h4>
+                            <p>Git hooks for automation</p>
+                        </div>
+                    </div>
+                
+
+                <nav class="topic-nav">
+                    <a href="23-security.html" class="topic-nav-link prev">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                        <div>
+                            <span class="nav-label">Previous</span>
+                            <span class="nav-title">Security</span>
+                        </div>
+                    </a>
+                    <a href="../index.html" class="topic-nav-link next">
+                        <div>
+                            <span class="nav-label">Complete!</span>
+                            <span class="nav-title">Back to Home</span>
+                        </div>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </a>
+                </nav>
+            
+        </main>
+
+        <!-- Sidebar: Table of Contents -->
+        <aside class="topic-sidebar">
+            <div class="toc">
+                <div class="toc-title">On This Page</div>
+                <ul class="toc-list">
+                    <li><a href="#npm">npm</a></li>
+                    <li><a href="#bundlers">Bundlers</a></li>
+                    <li><a href="#transpilers">Transpilers</a></li>
+                    <li><a href="#linters">Linters & Formatters</a></li>
+                    <li><a href="#task-runners">Task Runners</a></li>
+                    <li><a href="#project-structure">Project Structure</a></li>
+                    <li><a href="#summary">Summary</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <span>JavaScript Guide</span>
+                </div>
+                <p class="footer-text">A comprehensive learning resource for JavaScript developers.</p>
+            </div>
+            <div class="footer-bottom">
+                <p>Built for learning. Open source and free to use.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/prism.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

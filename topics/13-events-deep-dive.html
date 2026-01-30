@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events Deep Dive - JavaScript Guide</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/prism-light.css">
+</head>
+<body class="topic-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                JS Guide
+            </a>
+            <div class="nav-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" placeholder="Search topics..." id="searchInput">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Topic Header -->
+    <header class="topic-header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <a href="../index.html#intermediate">Advanced</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <span>Events Deep Dive</span>
+            </nav>
+            <h1>Events Deep Dive</h1>
+            <div class="topic-meta">
+                <span class="topic-time">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    20 min read
+                </span>
+                <span class="topic-level intermediate">Intermediate</span>
+            </div>
+            <p class="topic-description">Master JavaScript events: mouse, keyboard, form events, event propagation, custom events, and advanced patterns for interactive applications.</p>
+        </div>
+    </header>
+
+    <!-- Topic Content -->
+    <div class="topic-content container">
+        <main class="topic-main">
+
+                
+                    <h2 id="mouse-events">Mouse Events</h2>
+                    <p>Handle various mouse interactions from clicks to movement.</p>
+                    
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">const element = document.querySelector(".interactive");
+
+// Click events
+element.addEventListener("click", (e) => {
+    console.log("Single click");
+});
+
+element.addEventListener("dblclick", (e) => {
+    console.log("Double click");
+});
+
+element.addEventListener("contextmenu", (e) => {
+    e.preventDefault(); // Prevent context menu
+    console.log("Right click");
+});
+
+// Mouse button info
+element.addEventListener("mousedown", (e) => {
+    console.log("Button pressed:", e.button);
+    // 0 = left, 1 = middle, 2 = right
+});
+
+element.addEventListener("mouseup", (e) => {
+    console.log("Button released");
+});
+
+// Mouse enter/leave (don't bubble)
+element.addEventListener("mouseenter", () => {
+    element.classList.add("hovered");
+});
+
+element.addEventListener("mouseleave", () => {
+    element.classList.remove("hovered");
+});
+
+// Mouse over/out (bubble, fire on children too)
+element.addEventListener("mouseover", (e) => {
+    console.log("Over:", e.target);
+});
+
+// Mouse movement
+element.addEventListener("mousemove", (e) => {
+    // Coordinates relative to viewport
+    console.log(`Client: ${e.clientX}, ${e.clientY}`);
+    
+    // Coordinates relative to page
+    console.log(`Page: ${e.pageX}, ${e.pageY}`);
+    
+    // Coordinates relative to element
+    console.log(`Offset: ${e.offsetX}, ${e.offsetY}`);
+    
+    // Screen coordinates
+    console.log(`Screen: ${e.screenX}, ${e.screenY}`);
+});
+
+// Practical: Follow cursor
+document.addEventListener("mousemove", (e) => {
+    const cursor = document.querySelector(".cursor");
+    cursor.style.left = e.clientX + "px";
+    cursor.style.top = e.clientY + "px";
+});
+
+// Drag detection
+let isDragging = false;
+let startPos = { x: 0, y: 0 };
+
+element.addEventListener("mousedown", (e) => {
+    isDragging = true;
+    startPos = { x: e.clientX, y: e.clientY };
+});
+
+document.addEventListener("mousemove", (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - startPos.x;
+    const dy = e.clientY - startPos.y;
+    console.log(`Dragged: ${dx}, ${dy}`);
+});
+
+document.addEventListener("mouseup", () => {
+    isDragging = false;
+});</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="keyboard-events">Keyboard Events</h2>
+                    <p>Respond to keyboard input for shortcuts, games, and form handling.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// keydown - fires when key is pressed (repeats if held)
+document.addEventListener("keydown", (e) => {
+    console.log("Key:", e.key);       // "a", "Enter", "ArrowUp"
+    console.log("Code:", e.code);     // "KeyA", "Enter", "ArrowUp"
+    console.log("Repeat:", e.repeat); // true if key is held
+});
+
+// keyup - fires when key is released
+document.addEventListener("keyup", (e) => {
+    console.log("Released:", e.key);
+});
+
+// Modifier keys
+document.addEventListener("keydown", (e) => {
+    console.log("Ctrl:", e.ctrlKey);
+    console.log("Shift:", e.shiftKey);
+    console.log("Alt:", e.altKey);
+    console.log("Meta:", e.metaKey); // Cmd on Mac, Win on Windows
+});
+
+// Keyboard shortcuts
+document.addEventListener("keydown", (e) => {
+    // Ctrl/Cmd + S
+    if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+        e.preventDefault();
+        saveDocument();
+    }
+    
+    // Ctrl/Cmd + Shift + P
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === "P") {
+        e.preventDefault();
+        openCommandPalette();
+    }
+    
+    // Escape key
+    if (e.key === "Escape") {
+        closeModal();
+    }
+});
+
+// Key navigation
+const focusableItems = document.querySelectorAll(".menu-item");
+let currentIndex = 0;
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") {
+        e.preventDefault();
+        currentIndex = Math.min(currentIndex + 1, focusableItems.length - 1);
+        focusableItems[currentIndex].focus();
+    }
+    
+    if (e.key === "ArrowUp") {
+        e.preventDefault();
+        currentIndex = Math.max(currentIndex - 1, 0);
+        focusableItems[currentIndex].focus();
+    }
+});
+
+// Input specific events
+const input = document.querySelector("input");
+
+input.addEventListener("keydown", (e) => {
+    // Prevent certain characters
+    if (e.key === " ") {
+        e.preventDefault(); // No spaces allowed
+    }
+});
+
+// Difference: key vs code
+// key = character ("a" or "A" based on Shift)
+// code = physical key ("KeyA" regardless of Shift)
+
+document.addEventListener("keydown", (e) => {
+    if (e.code === "KeyW") {
+        // Always W key, regardless of layout or shift
+        movePlayer("up");
+    }
+});</code></pre>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-box-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            <span>keypress is Deprecated</span>
+                        </div>
+                        <p>The <code>keypress</code> event is deprecated. Use <code>keydown</code> for most cases, or the <code>input</code> event for text input changes.</p>
+                    </div>
+                
+
+                
+                    <h2 id="form-events">Form Events</h2>
+                    <p>Handle form submissions and input changes effectively.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">const form = document.querySelector("form");
+const input = document.querySelector("input");
+const select = document.querySelector("select");
+
+// Form submit
+form.addEventListener("submit", (e) => {
+    e.preventDefault(); // Prevent page reload
+    
+    // Get form data
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData);
+    console.log(data);
+    
+    // Or access individual fields
+    console.log(formData.get("email"));
+});
+
+// Input event - fires on every change
+input.addEventListener("input", (e) => {
+    console.log("Current value:", e.target.value);
+    // Great for real-time validation or search
+});
+
+// Change event - fires when value is "committed"
+// (on blur for text, immediately for checkboxes/selects)
+input.addEventListener("change", (e) => {
+    console.log("Value changed to:", e.target.value);
+});
+
+select.addEventListener("change", (e) => {
+    console.log("Selected:", e.target.value);
+});
+
+// Focus events
+input.addEventListener("focus", () => {
+    console.log("Input focused");
+    input.parentElement.classList.add("focused");
+});
+
+input.addEventListener("blur", () => {
+    console.log("Input blurred");
+    input.parentElement.classList.remove("focused");
+    validateInput(input);
+});
+
+// focusin/focusout - same but bubble
+form.addEventListener("focusin", (e) => {
+    console.log("Focused:", e.target.name);
+});
+
+// Real-time validation
+input.addEventListener("input", (e) => {
+    const value = e.target.value;
+    const isValid = value.length >= 3;
+    
+    input.classList.toggle("invalid", !isValid);
+    input.classList.toggle("valid", isValid);
+});
+
+// Form reset
+form.addEventListener("reset", (e) => {
+    // Optionally prevent or add custom logic
+    console.log("Form was reset");
+});
+
+// Getting all form values
+function getFormValues(form) {
+    const formData = new FormData(form);
+    const values = {};
+    
+    for (const [key, value] of formData.entries()) {
+        values[key] = value;
+    }
+    
+    return values;
+}
+
+// Checkbox handling
+const checkbox = document.querySelector('input[type="checkbox"]');
+checkbox.addEventListener("change", (e) => {
+    console.log("Checked:", e.target.checked);
+});
+
+// Radio button handling
+const radios = document.querySelectorAll('input[name="choice"]');
+radios.forEach(radio => {
+    radio.addEventListener("change", (e) => {
+        if (e.target.checked) {
+            console.log("Selected:", e.target.value);
+        }
+    });
+});</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="event-propagation">Event Propagation</h2>
+                    <p>Understand how events travel through the DOM tree.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Event phases:
+// 1. Capturing - event travels DOWN from document to target
+// 2. Target - event reaches the target element
+// 3. Bubbling - event travels UP from target to document
+
+// &lt;div class="outer"&gt;
+//   &lt;div class="inner"&gt;
+//     &lt;button&gt;Click me&lt;/button&gt;
+//   &lt;/div&gt;
+// &lt;/div&gt;
+
+const outer = document.querySelector(".outer");
+const inner = document.querySelector(".inner");
+const button = document.querySelector("button");
+
+// Default: bubbling phase (bottom to top)
+outer.addEventListener("click", () => console.log("Outer"));
+inner.addEventListener("click", () => console.log("Inner"));
+button.addEventListener("click", () => console.log("Button"));
+
+// Click button logs: "Button", "Inner", "Outer"
+
+// Capturing phase (top to bottom)
+outer.addEventListener("click", () => console.log("Outer (capture)"), true);
+// or: { capture: true }
+
+// Click button logs: "Outer (capture)", "Button", "Inner", "Outer"
+
+// Stop propagation - prevent event from continuing
+button.addEventListener("click", (e) => {
+    e.stopPropagation();
+    console.log("Button clicked");
+    // Parent handlers won't fire
+});
+
+// Stop immediate propagation - stop ALL handlers
+button.addEventListener("click", (e) => {
+    e.stopImmediatePropagation();
+    console.log("First handler");
+});
+
+button.addEventListener("click", () => {
+    console.log("Second handler"); // Won't run!
+});
+
+// Practical example: modal closing
+const modal = document.querySelector(".modal");
+const modalContent = document.querySelector(".modal-content");
+
+modal.addEventListener("click", () => {
+    // Close when clicking backdrop
+    closeModal();
+});
+
+modalContent.addEventListener("click", (e) => {
+    // Don't close when clicking content
+    e.stopPropagation();
+});
+
+// Check event phase
+document.addEventListener("click", (e) => {
+    console.log("Phase:", e.eventPhase);
+    // 1 = capturing, 2 = target, 3 = bubbling
+});</code></pre>
+                    </div>
+
+                    <div class="info-box info-box-tip">
+                        <div class="info-box-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                <path d="M2 17l10 5 10-5"></path>
+                                <path d="M2 12l10 5 10-5"></path>
+                            </svg>
+                            <span>Bubbling vs Capturing</span>
+                        </div>
+                        <p>Most event handling uses bubbling (default). Use capturing only when you need to intercept events before they reach their target, like for global keyboard shortcuts.</p>
+                    </div>
+                
+
+                
+                    <h2 id="custom-events">Custom Events</h2>
+                    <p>Create and dispatch your own events for component communication.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Create a custom event
+const event = new Event("myEvent");
+
+// CustomEvent for passing data
+const customEvent = new CustomEvent("userLoggedIn", {
+    detail: {
+        userId: 123,
+        username: "john_doe"
+    },
+    bubbles: true,      // Allow bubbling
+    cancelable: true    // Allow preventDefault
+});
+
+// Listen for custom event
+document.addEventListener("userLoggedIn", (e) => {
+    console.log("User logged in:", e.detail.username);
+    console.log("User ID:", e.detail.userId);
+});
+
+// Dispatch the event
+document.dispatchEvent(customEvent);
+
+// Practical: Component communication
+class ShoppingCart {
+    constructor() {
+        this.items = [];
+    }
+    
+    addItem(item) {
+        this.items.push(item);
+        
+        // Dispatch event when cart changes
+        document.dispatchEvent(new CustomEvent("cartUpdated", {
+            detail: {
+                items: this.items,
+                total: this.getTotal()
+            },
+            bubbles: true
+        }));
+    }
+    
+    getTotal() {
+        return this.items.reduce((sum, item) => sum + item.price, 0);
+    }
+}
+
+// UI listens for cart updates
+document.addEventListener("cartUpdated", (e) => {
+    const cartBadge = document.querySelector(".cart-badge");
+    cartBadge.textContent = e.detail.items.length;
+    
+    const totalDisplay = document.querySelector(".cart-total");
+    totalDisplay.textContent = `$${e.detail.total}`;
+});
+
+// Cancelable custom events
+const beforeDelete = new CustomEvent("itemBeforeDelete", {
+    detail: { itemId: 5 },
+    cancelable: true
+});
+
+// Handler can prevent the action
+document.addEventListener("itemBeforeDelete", (e) => {
+    const confirmDelete = confirm("Are you sure?");
+    if (!confirmDelete) {
+        e.preventDefault();
+    }
+});
+
+// Check if event was cancelled
+const wasCancelled = !document.dispatchEvent(beforeDelete);
+if (!wasCancelled) {
+    deleteItem(5);
+}
+
+// Event emitter pattern
+class EventEmitter {
+    constructor() {
+        this.events = {};
+    }
+    
+    on(event, callback) {
+        if (!this.events[event]) {
+            this.events[event] = [];
+        }
+        this.events[event].push(callback);
+    }
+    
+    off(event, callback) {
+        if (!this.events[event]) return;
+        this.events[event] = this.events[event].filter(cb => cb !== callback);
+    }
+    
+    emit(event, data) {
+        if (!this.events[event]) return;
+        this.events[event].forEach(callback => callback(data));
+    }
+}
+
+const emitter = new EventEmitter();
+emitter.on("message", (data) => console.log("Received:", data));
+emitter.emit("message", { text: "Hello!" });</code></pre>
+                    </div>
+                
+
+                
+                    <h2>Window and Document Events</h2>
+                    <p>Handle page lifecycle, scrolling, and resizing events.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Page load events
+window.addEventListener("DOMContentLoaded", () => {
+    // DOM is ready, but images/stylesheets may still load
+    console.log("DOM ready!");
+});
+
+window.addEventListener("load", () => {
+    // Everything loaded (images, styles, etc.)
+    console.log("Page fully loaded!");
+});
+
+// Before page unload
+window.addEventListener("beforeunload", (e) => {
+    if (hasUnsavedChanges) {
+        e.preventDefault();
+        e.returnValue = ""; // Required for Chrome
+        // Browser will show confirmation dialog
+    }
+});
+
+// Window resize
+window.addEventListener("resize", () => {
+    console.log(`Window: ${window.innerWidth} x ${window.innerHeight}`);
+});
+
+// Debounced resize (for performance)
+let resizeTimeout;
+window.addEventListener("resize", () => {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(() => {
+        console.log("Resize finished");
+        handleResize();
+    }, 250);
+});
+
+// Scroll events
+window.addEventListener("scroll", () => {
+    console.log("Scroll Y:", window.scrollY);
+    console.log("Scroll X:", window.scrollX);
+});
+
+// Throttled scroll (for performance)
+let ticking = false;
+window.addEventListener("scroll", () => {
+    if (!ticking) {
+        requestAnimationFrame(() => {
+            handleScroll();
+            ticking = false;
+        });
+        ticking = true;
+    }
+});
+
+// Scroll-triggered animations
+function handleScroll() {
+    const header = document.querySelector("header");
+    if (window.scrollY > 100) {
+        header.classList.add("scrolled");
+    } else {
+        header.classList.remove("scrolled");
+    }
+}
+
+// Visibility change (tab hidden/shown)
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+        console.log("Tab is hidden");
+        pauseVideo();
+    } else {
+        console.log("Tab is visible");
+        resumeVideo();
+    }
+});
+
+// Online/offline detection
+window.addEventListener("online", () => {
+    console.log("Back online!");
+    showNotification("Connection restored");
+});
+
+window.addEventListener("offline", () => {
+    console.log("Lost connection");
+    showNotification("You are offline");
+});
+
+// Hashchange (URL hash changes)
+window.addEventListener("hashchange", (e) => {
+    console.log("Old URL:", e.oldURL);
+    console.log("New URL:", e.newURL);
+    console.log("Hash:", location.hash);
+});
+
+// Popstate (browser back/forward)
+window.addEventListener("popstate", (e) => {
+    console.log("Navigation state:", e.state);
+});</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="touch-events">Touch Events</h2>
+                    <p>Handle touch interactions for mobile devices.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">const element = document.querySelector(".touch-area");
+
+// Touch events
+element.addEventListener("touchstart", (e) => {
+    const touch = e.touches[0];
+    console.log(`Touch started at: ${touch.clientX}, ${touch.clientY}`);
+    e.preventDefault(); // Prevent scrolling if needed
+});
+
+element.addEventListener("touchmove", (e) => {
+    const touch = e.touches[0];
+    console.log(`Touch moved to: ${touch.clientX}, ${touch.clientY}`);
+});
+
+element.addEventListener("touchend", (e) => {
+    const touch = e.changedTouches[0];
+    console.log(`Touch ended at: ${touch.clientX}, ${touch.clientY}`);
+});
+
+element.addEventListener("touchcancel", (e) => {
+    console.log("Touch cancelled");
+});
+
+// Multi-touch
+element.addEventListener("touchstart", (e) => {
+    console.log(`Number of fingers: ${e.touches.length}`);
+    
+    // Pinch detection
+    if (e.touches.length === 2) {
+        const distance = getDistance(e.touches[0], e.touches[1]);
+        console.log("Initial pinch distance:", distance);
+    }
+});
+
+function getDistance(touch1, touch2) {
+    const dx = touch1.clientX - touch2.clientX;
+    const dy = touch1.clientY - touch2.clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+}
+
+// Swipe detection
+let startX, startY;
+
+element.addEventListener("touchstart", (e) => {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+});
+
+element.addEventListener("touchend", (e) => {
+    const endX = e.changedTouches[0].clientX;
+    const endY = e.changedTouches[0].clientY;
+    
+    const dx = endX - startX;
+    const dy = endY - startY;
+    
+    const threshold = 50;
+    
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > threshold) {
+        if (dx > 0) {
+            console.log("Swiped right");
+        } else {
+            console.log("Swiped left");
+        }
+    } else if (Math.abs(dy) > threshold) {
+        if (dy > 0) {
+            console.log("Swiped down");
+        } else {
+            console.log("Swiped up");
+        }
+    }
+});
+
+// Pointer events (work for both mouse AND touch)
+element.addEventListener("pointerdown", (e) => {
+    console.log("Pointer type:", e.pointerType); // "mouse", "touch", "pen"
+    console.log("Position:", e.clientX, e.clientY);
+});
+
+element.addEventListener("pointermove", (e) => {
+    // Works for mouse and touch
+});
+
+element.addEventListener("pointerup", (e) => {
+    // End of interaction
+});</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="summary">Summary</h2>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <h4>Mouse Events</h4>
+                            <p>click, dblclick, mouseenter/leave, mousemove</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Keyboard Events</h4>
+                            <p>keydown, keyup, modifier keys, shortcuts</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Form Events</h4>
+                            <p>submit, input, change, focus, blur</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Propagation</h4>
+                            <p>Capturing → Target → Bubbling</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Custom Events</h4>
+                            <p>CustomEvent with detail, dispatchEvent</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Window Events</h4>
+                            <p>load, resize, scroll, visibility</p>
+                        </div>
+                    </div>
+                
+
+                <nav class="topic-nav">
+                    <a href="12-dom-basics.html" class="topic-nav-link prev">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                        <div>
+                            <span class="nav-label">Previous</span>
+                            <span class="nav-title">DOM Basics</span>
+                        </div>
+                    </a>
+                    <a href="14-browser-apis.html" class="topic-nav-link next">
+                        <div>
+                            <span class="nav-label">Next</span>
+                            <span class="nav-title">Browser APIs</span>
+                        </div>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </a>
+                </nav>
+            
+        </main>
+
+        <!-- Sidebar: Table of Contents -->
+        <aside class="topic-sidebar">
+            <div class="toc">
+                <div class="toc-title">On This Page</div>
+                <ul class="toc-list">
+                    <li><a href="#mouse-events">Mouse Events</a></li>
+                    <li><a href="#keyboard-events">Keyboard Events</a></li>
+                    <li><a href="#form-events">Form Events</a></li>
+                    <li><a href="#event-propagation">Event Propagation</a></li>
+                    <li><a href="#custom-events">Custom Events</a></li>
+                    <li><a href="#window-events">Window Events</a></li>
+                    <li><a href="#touch-events">Touch Events</a></li>
+                    <li><a href="#summary">Summary</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <span>JavaScript Guide</span>
+                </div>
+                <p class="footer-text">A comprehensive learning resource for JavaScript developers.</p>
+            </div>
+            <div class="footer-bottom">
+                <p>Built for learning. Open source and free to use.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/prism.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

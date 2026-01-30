@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security - JavaScript Guide</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/prism-light.css">
+</head>
+<body class="topic-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                JS Guide
+            </a>
+            <div class="nav-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" placeholder="Search topics..." id="searchInput">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Topic Header -->
+    <header class="topic-header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <a href="../index.html#intermediate">Expert</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <span>JavaScript Security</span>
+            </nav>
+            <h1>JavaScript Security</h1>
+            <div class="topic-meta">
+                <span class="topic-time">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    20 min read
+                </span>
+                <span class="topic-level intermediate">Intermediate</span>
+            </div>
+            <p class="topic-description">Protect your applications from common vulnerabilities including XSS, CSRF, injection attacks, and learn secure coding practices.</p>
+        </div>
+    </header>
+
+    <!-- Topic Content -->
+    <div class="topic-content container">
+        <main class="topic-main">
+
+                
+                    <h2 id="xss">Cross-Site Scripting (XSS)</h2>
+                    <p>XSS occurs when attackers inject malicious scripts into web pages viewed by other users.</p>
+                    
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// VULNERABLE: Using innerHTML with user input
+const userInput = "&lt;script&gt;alert('XSS')&lt;/script&gt;";
+element.innerHTML = userInput; // Executes the script!
+
+// VULNERABLE: Using document.write
+document.write(userInput); // Dangerous!
+
+// SAFE: Use textContent instead
+element.textContent = userInput; // Displays as text
+
+// SAFE: Escape HTML entities
+function escapeHTML(str) {
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+}
+
+// Or manual escaping
+function escapeHTMLManual(str) {
+    return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+// SAFE: Create elements programmatically
+const link = document.createElement("a");
+link.href = sanitizeURL(userProvidedURL);
+link.textContent = userProvidedText;
+container.appendChild(link);
+
+// Sanitize URLs
+function sanitizeURL(url) {
+    try {
+        const parsed = new URL(url);
+        // Only allow http and https
+        if (!["http:", "https:"].includes(parsed.protocol)) {
+            return "";
+        }
+        return url;
+    } catch {
+        return "";
+    }
+}
+
+// DANGEROUS: javascript: URLs
+// &lt;a href="javascript:alert('XSS')"&gt;Click&lt;/a&gt;
+// Always validate URL protocols!</code></pre>
+                    </div>
+
+                    <div class="info-box info-box-warning">
+                        <div class="info-box-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                <line x1="12" y1="9" x2="12" y2="13"></line>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                            <span>Never Trust User Input</span>
+                        </div>
+                        <p>Any data from users (form inputs, URL parameters, cookies) should be treated as potentially malicious and properly sanitized before use.</p>
+                    </div>
+                
+
+                
+                    <h2 id="csrf">Cross-Site Request Forgery (CSRF)</h2>
+                    <p>CSRF tricks users into performing unwanted actions on sites where they're authenticated.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// CSRF Protection: Include token in requests
+
+// 1. Get CSRF token from meta tag or cookie
+function getCSRFToken() {
+    // From meta tag
+    const meta = document.querySelector('meta[name="csrf-token"]');
+    if (meta) return meta.content;
+    
+    // Or from cookie
+    const match = document.cookie.match(/csrf_token=([^;]+)/);
+    return match ? match[1] : null;
+}
+
+// 2. Include token in fetch requests
+async function secureRequest(url, options = {}) {
+    const token = getCSRFToken();
+    
+    return fetch(url, {
+        ...options,
+        headers: {
+            ...options.headers,
+            "X-CSRF-Token": token,
+            "Content-Type": "application/json"
+        },
+        credentials: "same-origin" // Include cookies
+    });
+}
+
+// 3. Verify token server-side
+// Server checks X-CSRF-Token header matches session token
+
+
+// SameSite Cookie attribute (set by server)
+// Set-Cookie: session=abc123; SameSite=Strict; Secure; HttpOnly
+
+// SameSite options:
+// Strict - Cookie never sent cross-site
+// Lax - Sent with top-level navigations
+// None - Sent always (requires Secure)
+
+
+// Avoid state-changing GET requests
+// BAD: GET /api/delete-account
+// GOOD: POST /api/delete-account with CSRF token</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="injection">Injection Attacks</h2>
+                    <p>Prevent code injection through proper input handling.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// NEVER use eval with user input
+// DANGEROUS:
+eval(userInput); // Can execute arbitrary code!
+
+// DANGEROUS: new Function with user input
+new Function(userInput)();
+
+// DANGEROUS: setTimeout/setInterval with strings
+setTimeout(userInput, 1000); // Can execute code!
+// SAFE: Use function reference
+setTimeout(() => safeFunction(), 1000);
+
+
+// JSON Parsing - use JSON.parse, not eval
+// DANGEROUS:
+const data = eval("(" + jsonString + ")");
+
+// SAFE:
+try {
+    const data = JSON.parse(jsonString);
+} catch (e) {
+    console.error("Invalid JSON");
+}
+
+
+// Template literals - be careful with user input
+// DANGEROUS if tag allows code execution:
+html`<div>${userInput}</div>`; // Depends on html implementation
+
+// SAFE: Escape first
+html`<div>${escapeHTML(userInput)}</div>`;
+
+
+// RegExp - escape user input
+function escapeRegExp(string) {
+    return string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+const userSearch = "hello (world)";
+const regex = new RegExp(escapeRegExp(userSearch), "i");
+
+
+// SQL Injection (for Node.js with databases)
+// NEVER concatenate user input into queries
+// BAD:
+`SELECT * FROM users WHERE id = ${userId}`
+
+// GOOD: Use parameterized queries
+db.query("SELECT * FROM users WHERE id = ?", [userId]);</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="data-security">Data Security</h2>
+                    <p>Protect sensitive data in transit and storage.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// ===== Sensitive Data Storage =====
+
+// NEVER store sensitive data in localStorage
+// localStorage is accessible to any script on the page
+localStorage.setItem("password", "secret"); // BAD!
+
+// Use httpOnly cookies for auth tokens (set by server)
+// These can't be accessed by JavaScript
+
+// For client-side encryption, use Web Crypto API
+async function generateKey() {
+    return crypto.subtle.generateKey(
+        { name: "AES-GCM", length: 256 },
+        true,
+        ["encrypt", "decrypt"]
+    );
+}
+
+async function encrypt(key, data) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const encoded = new TextEncoder().encode(data);
+    
+    const ciphertext = await crypto.subtle.encrypt(
+        { name: "AES-GCM", iv },
+        key,
+        encoded
+    );
+    
+    return { iv, ciphertext };
+}
+
+
+// ===== Secure Random Values =====
+// NEVER use Math.random() for security
+const insecure = Math.random(); // Predictable!
+
+// SAFE: Use crypto API
+const secureBytes = crypto.getRandomValues(new Uint8Array(32));
+
+// Generate secure token
+function generateToken(length = 32) {
+    const bytes = crypto.getRandomValues(new Uint8Array(length));
+    return Array.from(bytes)
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
+}
+
+
+// ===== Password Handling =====
+// Never store passwords in plain text
+// Always hash on the server with bcrypt/argon2
+
+// Client-side: Clear sensitive data after use
+function handleLogin(password) {
+    sendToServer(password);
+    password = null; // Clear reference
+}
+
+
+// ===== HTTPS =====
+// Always use HTTPS in production
+if (location.protocol !== "https:" && location.hostname !== "localhost") {
+    location.replace("https://" + location.host + location.pathname);
+}</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="csp">Content Security Policy</h2>
+                    <p>CSP helps prevent XSS by controlling which resources can be loaded.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>HTML</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-html">&lt;!-- CSP via meta tag --&gt;
+&lt;meta http-equiv="Content-Security-Policy" 
+      content="default-src 'self'; 
+               script-src 'self' https://cdn.example.com;
+               style-src 'self' 'unsafe-inline';
+               img-src 'self' data: https:;
+               connect-src 'self' https://api.example.com;"&gt;
+
+&lt;!-- Or via HTTP header (preferred) --&gt;
+&lt;!-- Content-Security-Policy: default-src 'self' --&gt;</code></pre>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// CSP Directives:
+// default-src - Fallback for other directives
+// script-src  - Valid sources for JavaScript
+// style-src   - Valid sources for CSS
+// img-src     - Valid sources for images
+// connect-src - Valid sources for fetch/XHR/WebSocket
+// font-src    - Valid sources for fonts
+// frame-src   - Valid sources for iframes
+
+// CSP values:
+// 'self'          - Same origin only
+// 'none'          - Block all
+// 'unsafe-inline' - Allow inline scripts/styles (avoid!)
+// 'unsafe-eval'   - Allow eval() (avoid!)
+// https:          - Any HTTPS URL
+// data:           - Data URIs
+// 'nonce-abc123'  - Scripts with matching nonce
+// 'sha256-...'    - Scripts matching hash
+
+// Using nonces for inline scripts
+// Server generates random nonce per request
+// &lt;script nonce="abc123"&gt;...&lt;/script&gt;
+// CSP: script-src 'nonce-abc123'
+
+// Report CSP violations
+// Content-Security-Policy-Report-Only: ...
+// report-uri /csp-violation-report</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="best-practices">Security Best Practices</h2>
+                    <p>General guidelines for writing secure JavaScript code.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// 1. Use strict mode
+"use strict";
+
+// 2. Validate all inputs
+function processUserData(data) {
+    if (!data || typeof data !== "object") {
+        throw new Error("Invalid data");
+    }
+    
+    if (!isValidEmail(data.email)) {
+        throw new Error("Invalid email");
+    }
+    
+    // Process validated data
+}
+
+// 3. Use Object.freeze for constants
+const CONFIG = Object.freeze({
+    API_URL: "https://api.example.com",
+    TIMEOUT: 5000
+});
+
+// 4. Avoid global variables
+(function() {
+    const privateVar = "secret";
+    // ...
+})();
+
+// 5. Use subresource integrity for CDN scripts
+// &lt;script src="https://cdn.example.com/lib.js"
+//         integrity="sha384-abc123..."
+//         crossorigin="anonymous"&gt;&lt;/script&gt;
+
+// 6. Set secure cookie options (server-side)
+// Set-Cookie: session=token; Secure; HttpOnly; SameSite=Strict
+
+// 7. Implement rate limiting
+// Prevent brute force attacks on login
+
+// 8. Log security events
+function logSecurityEvent(type, details) {
+    console.warn(`[Security] ${type}:`, details);
+    // Send to monitoring service
+}
+
+// 9. Keep dependencies updated
+// npm audit
+// npm update
+
+// 10. Use security headers (server-side)
+// X-Content-Type-Options: nosniff
+// X-Frame-Options: DENY
+// X-XSS-Protection: 1; mode=block
+// Strict-Transport-Security: max-age=31536000</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="summary">Summary</h2>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <h4>XSS Prevention</h4>
+                            <p>Escape output, use textContent</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>CSRF Protection</h4>
+                            <p>Tokens, SameSite cookies</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Avoid Injection</h4>
+                            <p>No eval, parameterized queries</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Data Security</h4>
+                            <p>HTTPS, crypto API, httpOnly cookies</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>CSP</h4>
+                            <p>Control resource loading</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Input Validation</h4>
+                            <p>Never trust user input</p>
+                        </div>
+                    </div>
+                
+
+                <nav class="topic-nav">
+                    <a href="22-design-patterns.html" class="topic-nav-link prev">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                        <div>
+                            <span class="nav-label">Previous</span>
+                            <span class="nav-title">Design Patterns</span>
+                        </div>
+                    </a>
+                    <a href="24-build-tools.html" class="topic-nav-link next">
+                        <div>
+                            <span class="nav-label">Next</span>
+                            <span class="nav-title">Build Tools</span>
+                        </div>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </a>
+                </nav>
+            
+        </main>
+
+        <!-- Sidebar: Table of Contents -->
+        <aside class="topic-sidebar">
+            <div class="toc">
+                <div class="toc-title">On This Page</div>
+                <ul class="toc-list">
+                    <li><a href="#xss">XSS</a></li>
+                    <li><a href="#csrf">CSRF</a></li>
+                    <li><a href="#injection">Injection Attacks</a></li>
+                    <li><a href="#data-security">Data Security</a></li>
+                    <li><a href="#csp">Content Security Policy</a></li>
+                    <li><a href="#best-practices">Best Practices</a></li>
+                    <li><a href="#summary">Summary</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <span>JavaScript Guide</span>
+                </div>
+                <p class="footer-text">A comprehensive learning resource for JavaScript developers.</p>
+            </div>
+            <div class="footer-bottom">
+                <p>Built for learning. Open source and free to use.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/prism.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

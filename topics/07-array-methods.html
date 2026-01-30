@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Methods - JavaScript Guide</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/prism-light.css">
+</head>
+<body class="topic-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                JS Guide
+            </a>
+            <div class="nav-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" placeholder="Search topics..." id="searchInput">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Topic Header -->
+    <header class="topic-header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <a href="../index.html#intermediate">Intermediate</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <span>Array Methods</span>
+            </nav>
+            <h1>Array Methods</h1>
+            <div class="topic-meta">
+                <span class="topic-time">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    20 min read
+                </span>
+                <span class="topic-level intermediate">Intermediate</span>
+            </div>
+            <p class="topic-description">Master the powerful array methods that make JavaScript so expressive: map, filter, reduce, and many more functional programming tools.</p>
+        </div>
+    </header>
+
+    <!-- Topic Content -->
+    <div class="topic-content container">
+        <main class="topic-main">
+
+                
+                    <h2 id="transforming-map">Transforming with map()</h2>
+                    <p>The <code>map()</code> method creates a new array by calling a function on every element. It transforms each element and returns a new array of the same length.</p>
+                    
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Basic map - double all numbers
+const numbers = [1, 2, 3, 4, 5];
+const doubled = numbers.map(num => num * 2);
+console.log(doubled); // [2, 4, 6, 8, 10]
+
+// Original array is unchanged
+console.log(numbers); // [1, 2, 3, 4, 5]
+
+// Map with objects
+const users = [
+    { name: "Alice", age: 25 },
+    { name: "Bob", age: 30 },
+    { name: "Charlie", age: 35 }
+];
+
+// Extract just names
+const names = users.map(user => user.name);
+console.log(names); // ["Alice", "Bob", "Charlie"]
+
+// Transform objects
+const userCards = users.map(user => ({
+    displayName: user.name.toUpperCase(),
+    isAdult: user.age >= 18,
+    birthYear: 2024 - user.age
+}));
+console.log(userCards);
+// [
+//   { displayName: "ALICE", isAdult: true, birthYear: 1999 },
+//   { displayName: "BOB", isAdult: true, birthYear: 1994 },
+//   { displayName: "CHARLIE", isAdult: true, birthYear: 1989 }
+// ]
+
+// Using index parameter
+const indexed = ["a", "b", "c"].map((item, index) => `${index}: ${item}`);
+console.log(indexed); // ["0: a", "1: b", "2: c"]
+
+// Chaining with other methods
+const prices = [10.5, 20.75, 30.25];
+const formattedPrices = prices
+    .map(price => price * 1.1)  // Add 10% tax
+    .map(price => price.toFixed(2))  // Format to 2 decimals
+    .map(price => `$${price}`);  // Add currency symbol
+console.log(formattedPrices); // ["$11.55", "$22.83", "$33.28"]</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="filtering-filter">Filtering with filter()</h2>
+                    <p>The <code>filter()</code> method creates a new array with elements that pass a test. Only elements for which the callback returns <code>true</code> are included.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Basic filter - keep even numbers
+const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const evens = numbers.filter(num => num % 2 === 0);
+console.log(evens); // [2, 4, 6, 8, 10]
+
+// Filter objects
+const products = [
+    { name: "Laptop", price: 999, inStock: true },
+    { name: "Phone", price: 699, inStock: false },
+    { name: "Tablet", price: 499, inStock: true },
+    { name: "Watch", price: 299, inStock: true }
+];
+
+// Products in stock
+const available = products.filter(p => p.inStock);
+console.log(available.map(p => p.name)); // ["Laptop", "Tablet", "Watch"]
+
+// Products under $500
+const affordable = products.filter(p => p.price < 500);
+console.log(affordable.map(p => p.name)); // ["Tablet", "Watch"]
+
+// Multiple conditions
+const goodDeals = products.filter(p => p.price < 500 && p.inStock);
+console.log(goodDeals); // [{ name: "Tablet"... }, { name: "Watch"... }]
+
+// Remove falsy values
+const mixed = [0, 1, "", "hello", null, undefined, false, true];
+const truthy = mixed.filter(Boolean);
+console.log(truthy); // [1, "hello", true]
+
+// Remove duplicates (works for primitives)
+const duplicates = [1, 2, 2, 3, 3, 3, 4];
+const unique = duplicates.filter((item, index, arr) => arr.indexOf(item) === index);
+console.log(unique); // [1, 2, 3, 4]
+
+// Better: use Set for unique values
+const uniqueSet = [...new Set(duplicates)];
+console.log(uniqueSet); // [1, 2, 3, 4]
+
+// Search/filter text
+const fruits = ["Apple", "Banana", "Apricot", "Orange", "Avocado"];
+const startsWithA = fruits.filter(f => f.startsWith("A"));
+console.log(startsWithA); // ["Apple", "Apricot", "Avocado"]
+
+const containsAn = fruits.filter(f => f.toLowerCase().includes("an"));
+console.log(containsAn); // ["Banana", "Orange"]</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="reducing-reduce">Reducing with reduce()</h2>
+                    <p>The <code>reduce()</code> method reduces an array to a single value by applying a function that accumulates results. It's the most versatile array method.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Sum of numbers
+const numbers = [1, 2, 3, 4, 5];
+const sum = numbers.reduce((accumulator, current) => {
+    return accumulator + current;
+}, 0);  // 0 is the initial value
+console.log(sum); // 15
+
+// Shorter syntax
+const total = numbers.reduce((acc, cur) => acc + cur, 0);
+console.log(total); // 15
+
+// Product of numbers
+const product = numbers.reduce((acc, cur) => acc * cur, 1);
+console.log(product); // 120
+
+// Find maximum
+const max = numbers.reduce((acc, cur) => cur > acc ? cur : acc);
+console.log(max); // 5
+
+// Count occurrences
+const fruits = ["apple", "banana", "apple", "orange", "banana", "apple"];
+const count = fruits.reduce((acc, fruit) => {
+    acc[fruit] = (acc[fruit] || 0) + 1;
+    return acc;
+}, {});
+console.log(count); // { apple: 3, banana: 2, orange: 1 }
+
+// Group by property
+const people = [
+    { name: "Alice", department: "Engineering" },
+    { name: "Bob", department: "Marketing" },
+    { name: "Charlie", department: "Engineering" },
+    { name: "Diana", department: "Marketing" }
+];
+
+const byDepartment = people.reduce((acc, person) => {
+    const dept = person.department;
+    if (!acc[dept]) acc[dept] = [];
+    acc[dept].push(person);
+    return acc;
+}, {});
+console.log(byDepartment);
+// {
+//   Engineering: [{ name: "Alice"... }, { name: "Charlie"... }],
+//   Marketing: [{ name: "Bob"... }, { name: "Diana"... }]
+// }
+
+// Flatten nested arrays
+const nested = [[1, 2], [3, 4], [5, 6]];
+const flat = nested.reduce((acc, arr) => acc.concat(arr), []);
+console.log(flat); // [1, 2, 3, 4, 5, 6]
+
+// Or use flat() method
+console.log(nested.flat()); // [1, 2, 3, 4, 5, 6]
+
+// Pipeline of functions
+const pipeline = [
+    (x) => x + 1,
+    (x) => x * 2,
+    (x) => x - 3
+];
+
+const result = pipeline.reduce((acc, fn) => fn(acc), 5);
+console.log(result); // ((5 + 1) * 2) - 3 = 9</code></pre>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-box-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            <span>Always Provide Initial Value</span>
+                        </div>
+                        <p>It's best practice to always provide an initial value to <code>reduce()</code>. Without it, the first element becomes the initial accumulator, which can cause errors with empty arrays.</p>
+                    </div>
+                
+
+                
+                    <h2 id="finding-elements">Finding Elements</h2>
+                    <p>Several methods help you find elements or check if elements exist in an array.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">const users = [
+    { id: 1, name: "Alice", age: 25, active: true },
+    { id: 2, name: "Bob", age: 30, active: false },
+    { id: 3, name: "Charlie", age: 35, active: true },
+    { id: 4, name: "Diana", age: 28, active: true }
+];
+
+// find() - returns first matching element
+const alice = users.find(user => user.name === "Alice");
+console.log(alice); // { id: 1, name: "Alice", age: 25, active: true }
+
+const over30 = users.find(user => user.age > 30);
+console.log(over30); // { id: 3, name: "Charlie"... }
+
+// Returns undefined if not found
+const notFound = users.find(user => user.name === "Eve");
+console.log(notFound); // undefined
+
+// findIndex() - returns index of first match
+const bobIndex = users.findIndex(user => user.name === "Bob");
+console.log(bobIndex); // 1
+
+// findLast() & findLastIndex() (ES2023)
+const numbers = [1, 5, 10, 15, 20, 25];
+console.log(numbers.findLast(n => n > 10));      // 25
+console.log(numbers.findLastIndex(n => n > 10)); // 5
+
+// some() - returns true if ANY element passes test
+const hasInactive = users.some(user => !user.active);
+console.log(hasInactive); // true
+
+const hasUnder18 = users.some(user => user.age < 18);
+console.log(hasUnder18); // false
+
+// every() - returns true if ALL elements pass test
+const allActive = users.every(user => user.active);
+console.log(allActive); // false
+
+const allAdults = users.every(user => user.age >= 18);
+console.log(allAdults); // true
+
+// includes() - check if primitive exists
+const fruits = ["apple", "banana", "orange"];
+console.log(fruits.includes("banana")); // true
+console.log(fruits.includes("grape"));  // false
+
+// indexOf() and lastIndexOf()
+const letters = ["a", "b", "c", "b", "d"];
+console.log(letters.indexOf("b"));     // 1
+console.log(letters.lastIndexOf("b")); // 3
+console.log(letters.indexOf("z"));     // -1 (not found)</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="sorting">Sorting Arrays</h2>
+                    <p>The <code>sort()</code> method sorts elements in place. Without a compare function, it converts elements to strings and sorts alphabetically.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// String sorting (default)
+const fruits = ["banana", "Apple", "cherry", "date"];
+fruits.sort();
+console.log(fruits); // ["Apple", "banana", "cherry", "date"]
+// Note: uppercase comes before lowercase!
+
+// Case-insensitive sorting
+fruits.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+console.log(fruits); // ["Apple", "banana", "cherry", "date"]
+
+// Number sorting - MUST use compare function!
+const numbers = [10, 2, 5, 1, 9, 23];
+
+// Wrong - sorts as strings!
+numbers.sort();
+console.log(numbers); // [1, 10, 2, 23, 5, 9]
+
+// Correct - ascending
+numbers.sort((a, b) => a - b);
+console.log(numbers); // [1, 2, 5, 9, 10, 23]
+
+// Descending
+numbers.sort((a, b) => b - a);
+console.log(numbers); // [23, 10, 9, 5, 2, 1]
+
+// Sorting objects
+const products = [
+    { name: "Laptop", price: 999 },
+    { name: "Phone", price: 699 },
+    { name: "Tablet", price: 499 }
+];
+
+// Sort by price ascending
+products.sort((a, b) => a.price - b.price);
+console.log(products.map(p => p.name)); // ["Tablet", "Phone", "Laptop"]
+
+// Sort by name
+products.sort((a, b) => a.name.localeCompare(b.name));
+console.log(products.map(p => p.name)); // ["Laptop", "Phone", "Tablet"]
+
+// Multiple sort criteria
+const people = [
+    { name: "Alice", age: 30 },
+    { name: "Bob", age: 25 },
+    { name: "Alice", age: 25 }
+];
+
+// Sort by name, then by age
+people.sort((a, b) => {
+    if (a.name !== b.name) {
+        return a.name.localeCompare(b.name);
+    }
+    return a.age - b.age;
+});
+console.log(people);
+// [{ name: "Alice", age: 25 }, { name: "Alice", age: 30 }, { name: "Bob", age: 25 }]
+
+// toSorted() - non-mutating sort (ES2023)
+const original = [3, 1, 4, 1, 5];
+const sorted = original.toSorted((a, b) => a - b);
+console.log(original); // [3, 1, 4, 1, 5] - unchanged
+console.log(sorted);   // [1, 1, 3, 4, 5]</code></pre>
+                    </div>
+
+                    <div class="info-box info-box-warning">
+                        <div class="info-box-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                <line x1="12" y1="9" x2="12" y2="13"></line>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                            <span>Sort Mutates!</span>
+                        </div>
+                        <p><code>sort()</code> modifies the original array. To avoid mutation, use <code>toSorted()</code> or create a copy first: <code>[...arr].sort()</code></p>
+                    </div>
+                
+
+                
+                    <h2 id="flattening">Flattening Arrays</h2>
+                    <p>Use <code>flat()</code> and <code>flatMap()</code> to work with nested arrays.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// flat() - flatten nested arrays
+const nested = [1, [2, 3], [4, [5, 6]]];
+
+console.log(nested.flat());   // [1, 2, 3, 4, [5, 6]] - depth 1
+console.log(nested.flat(2));  // [1, 2, 3, 4, 5, 6] - depth 2
+console.log(nested.flat(Infinity)); // Flatten all levels
+
+// flat() also removes empty slots
+const sparse = [1, , 3, , 5];
+console.log(sparse.flat()); // [1, 3, 5]
+
+// flatMap() - map + flat in one step
+const sentences = ["Hello World", "How are you"];
+const words = sentences.flatMap(s => s.split(" "));
+console.log(words); // ["Hello", "World", "How", "are", "you"]
+
+// Equivalent to:
+const wordsManual = sentences.map(s => s.split(" ")).flat();
+console.log(wordsManual); // ["Hello", "World", "How", "are", "you"]
+
+// Practical: expand items
+const items = [
+    { name: "A", tags: ["x", "y"] },
+    { name: "B", tags: ["z"] }
+];
+
+const expanded = items.flatMap(item => 
+    item.tags.map(tag => ({ name: item.name, tag }))
+);
+console.log(expanded);
+// [
+//   { name: "A", tag: "x" },
+//   { name: "A", tag: "y" },
+//   { name: "B", tag: "z" }
+// ]
+
+// Filter and map in one operation
+const numbers = [1, 2, 3, 4, 5];
+const doubledEvens = numbers.flatMap(n => 
+    n % 2 === 0 ? [n * 2] : []
+);
+console.log(doubledEvens); // [4, 8]</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="chaining">Method Chaining</h2>
+                    <p>Array methods that return arrays can be chained together for powerful data transformations.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">const products = [
+    { name: "Laptop", price: 999, category: "Electronics", rating: 4.5 },
+    { name: "Phone", price: 699, category: "Electronics", rating: 4.2 },
+    { name: "Desk", price: 199, category: "Furniture", rating: 4.0 },
+    { name: "Chair", price: 299, category: "Furniture", rating: 4.8 },
+    { name: "Tablet", price: 499, category: "Electronics", rating: 3.9 },
+    { name: "Lamp", price: 49, category: "Furniture", rating: 4.1 }
+];
+
+// Chain: filter → sort → map → slice
+const topElectronics = products
+    .filter(p => p.category === "Electronics") // Only electronics
+    .filter(p => p.rating >= 4.0)              // Rating 4+
+    .sort((a, b) => b.rating - a.rating)       // Sort by rating desc
+    .map(p => `${p.name} (${p.rating}★)`)      // Format as strings
+    .slice(0, 3);                              // Top 3
+
+console.log(topElectronics);
+// ["Laptop (4.5★)", "Phone (4.2★)"]
+
+// Calculate statistics
+const stats = products
+    .filter(p => p.category === "Electronics")
+    .reduce((acc, p) => ({
+        count: acc.count + 1,
+        total: acc.total + p.price,
+        avgRating: (acc.avgRating * acc.count + p.rating) / (acc.count + 1)
+    }), { count: 0, total: 0, avgRating: 0 });
+
+console.log(stats);
+// { count: 3, total: 2197, avgRating: 4.2 }
+
+// Transform and group
+const byCategory = products
+    .map(p => ({ ...p, priceRange: p.price > 500 ? "High" : "Low" }))
+    .reduce((acc, p) => {
+        const key = p.category;
+        acc[key] = acc[key] || [];
+        acc[key].push(p.name);
+        return acc;
+    }, {});
+
+console.log(byCategory);
+// { Electronics: ["Laptop", "Phone", "Tablet"], Furniture: ["Desk", "Chair", "Lamp"] }
+
+// Real-world example: process user data
+const users = [
+    { name: "Alice", email: "alice@test.com", orders: 5, totalSpent: 500 },
+    { name: "Bob", email: "bob@test.com", orders: 12, totalSpent: 1200 },
+    { name: "Charlie", email: "charlie@test.com", orders: 3, totalSpent: 150 },
+    { name: "Diana", email: "diana@test.com", orders: 8, totalSpent: 800 }
+];
+
+const vipReport = users
+    .filter(u => u.orders >= 5)
+    .map(u => ({
+        ...u,
+        averageOrder: (u.totalSpent / u.orders).toFixed(2),
+        tier: u.totalSpent >= 1000 ? "Gold" : "Silver"
+    }))
+    .sort((a, b) => b.totalSpent - a.totalSpent)
+    .map(u => `${u.name} (${u.tier}): $${u.totalSpent} across ${u.orders} orders`);
+
+console.log(vipReport);
+// [
+//   "Bob (Gold): $1200 across 12 orders",
+//   "Diana (Silver): $800 across 8 orders",
+//   "Alice (Silver): $500 across 5 orders"
+// ]</code></pre>
+                    </div>
+                
+
+                
+                    <h2>Other Useful Methods</h2>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// forEach() - execute function for each element (no return)
+const numbers = [1, 2, 3];
+numbers.forEach((num, index) => {
+    console.log(`Index ${index}: ${num}`);
+});
+
+// fill() - fill array with value
+const arr = new Array(5).fill(0);
+console.log(arr); // [0, 0, 0, 0, 0]
+
+const partial = [1, 2, 3, 4, 5];
+partial.fill(0, 2, 4); // Fill from index 2 to 4
+console.log(partial); // [1, 2, 0, 0, 5]
+
+// Array.from() - create array from iterable
+const str = "hello";
+console.log(Array.from(str)); // ["h", "e", "l", "l", "o"]
+
+// With mapping function
+console.log(Array.from({ length: 5 }, (_, i) => i * 2));
+// [0, 2, 4, 6, 8]
+
+// Array.of() - create array from arguments
+console.log(Array.of(1, 2, 3)); // [1, 2, 3]
+console.log(Array.of(7));       // [7] (not array of length 7)
+
+// at() - access by index (supports negative)
+const letters = ["a", "b", "c", "d", "e"];
+console.log(letters.at(0));   // "a"
+console.log(letters.at(-1));  // "e"
+console.log(letters.at(-2));  // "d"
+
+// with() - non-mutating index assignment (ES2023)
+const original = [1, 2, 3, 4, 5];
+const updated = original.with(2, 99);
+console.log(original); // [1, 2, 3, 4, 5]
+console.log(updated);  // [1, 2, 99, 4, 5]
+
+// toReversed() - non-mutating reverse (ES2023)
+const nums = [1, 2, 3];
+console.log(nums.toReversed()); // [3, 2, 1]
+console.log(nums);              // [1, 2, 3] unchanged
+
+// toSpliced() - non-mutating splice (ES2023)
+const items = ["a", "b", "c", "d"];
+const spliced = items.toSpliced(1, 2, "x", "y");
+console.log(items);   // ["a", "b", "c", "d"] unchanged
+console.log(spliced); // ["a", "x", "y", "d"]</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="summary">Summary</h2>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <h4>map()</h4>
+                            <p>Transform each element, returns new array of same length</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>filter()</h4>
+                            <p>Keep elements passing a test, returns subset</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>reduce()</h4>
+                            <p>Accumulate to single value (sum, object, etc.)</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>find() / findIndex()</h4>
+                            <p>Find first matching element or its index</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>some() / every()</h4>
+                            <p>Check if any/all elements pass a test</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>sort()</h4>
+                            <p>Sort in place (use compare fn for numbers!)</p>
+                        </div>
+                    </div>
+                
+
+                <nav class="topic-nav">
+                    <a href="06-advanced-functions.html" class="topic-nav-link prev">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                        <div>
+                            <span class="nav-label">Previous</span>
+                            <span class="nav-title">Advanced Functions</span>
+                        </div>
+                    </a>
+                    <a href="08-string-methods.html" class="topic-nav-link next">
+                        <div>
+                            <span class="nav-label">Next</span>
+                            <span class="nav-title">String Methods</span>
+                        </div>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </a>
+                </nav>
+            
+        </main>
+
+        <!-- Sidebar: Table of Contents -->
+        <aside class="topic-sidebar">
+            <div class="toc">
+                <div class="toc-title">On This Page</div>
+                <ul class="toc-list">
+                    <li><a href="#transforming-map">Transforming with map()</a></li>
+                    <li><a href="#filtering-filter">Filtering with filter()</a></li>
+                    <li><a href="#reducing-reduce">Reducing with reduce()</a></li>
+                    <li><a href="#finding-elements">Finding Elements</a></li>
+                    <li><a href="#sorting">Sorting Arrays</a></li>
+                    <li><a href="#flattening">Flattening Arrays</a></li>
+                    <li><a href="#chaining">Method Chaining</a></li>
+                    <li><a href="#other-methods">Other Methods</a></li>
+                    <li><a href="#summary">Summary</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <span>JavaScript Guide</span>
+                </div>
+                <p class="footer-text">A comprehensive learning resource for JavaScript developers.</p>
+            </div>
+            <div class="footer-bottom">
+                <p>Built for learning. Open source and free to use.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/prism.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

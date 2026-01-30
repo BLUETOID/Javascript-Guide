@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Patterns - JavaScript Guide</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/prism-light.css">
+</head>
+<body class="topic-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                JS Guide
+            </a>
+            <div class="nav-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" placeholder="Search topics..." id="searchInput">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Topic Header -->
+    <header class="topic-header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <a href="../index.html#intermediate">Expert</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <span>JavaScript Design Patterns</span>
+            </nav>
+            <h1>JavaScript Design Patterns</h1>
+            <div class="topic-meta">
+                <span class="topic-time">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    20 min read
+                </span>
+                <span class="topic-level intermediate">Intermediate</span>
+            </div>
+            <p class="topic-description">Learn proven solutions to common programming problems using creational, structural, and behavioral design patterns.</p>
+        </div>
+    </header>
+
+    <!-- Topic Content -->
+    <div class="topic-content container">
+        <main class="topic-main">
+
+                
+                    <h2 id="singleton">Singleton Pattern</h2>
+                    <p>Ensure a class has only one instance and provide global access to it.</p>
+                    
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Class-based Singleton
+class Database {
+    static #instance = null;
+    
+    constructor() {
+        if (Database.#instance) {
+            return Database.#instance;
+        }
+        
+        this.connection = null;
+        Database.#instance = this;
+    }
+    
+    connect(url) {
+        if (!this.connection) {
+            this.connection = `Connected to ${url}`;
+        }
+        return this.connection;
+    }
+    
+    static getInstance() {
+        if (!Database.#instance) {
+            Database.#instance = new Database();
+        }
+        return Database.#instance;
+    }
+}
+
+// Usage
+const db1 = new Database();
+const db2 = new Database();
+console.log(db1 === db2); // true
+
+const db3 = Database.getInstance();
+console.log(db1 === db3); // true
+
+
+// Module-based Singleton (simpler in ES modules)
+// database.js
+let connection = null;
+
+export function connect(url) {
+    if (!connection) {
+        connection = `Connected to ${url}`;
+    }
+    return connection;
+}
+
+export function getConnection() {
+    return connection;
+}
+
+// All imports share the same state</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="factory">Factory Pattern</h2>
+                    <p>Create objects without specifying their exact class.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Simple Factory
+class Car {
+    constructor(make, model) {
+        this.make = make;
+        this.model = model;
+    }
+}
+
+class Truck {
+    constructor(make, model, capacity) {
+        this.make = make;
+        this.model = model;
+        this.capacity = capacity;
+    }
+}
+
+class VehicleFactory {
+    static create(type, options) {
+        switch (type) {
+            case "car":
+                return new Car(options.make, options.model);
+            case "truck":
+                return new Truck(options.make, options.model, options.capacity);
+            default:
+                throw new Error(`Unknown vehicle type: ${type}`);
+        }
+    }
+}
+
+const car = VehicleFactory.create("car", { make: "Toyota", model: "Camry" });
+const truck = VehicleFactory.create("truck", { 
+    make: "Ford", 
+    model: "F-150", 
+    capacity: 1000 
+});
+
+
+// Factory with registration
+class NotificationFactory {
+    static #creators = new Map();
+    
+    static register(type, creator) {
+        this.#creators.set(type, creator);
+    }
+    
+    static create(type, options) {
+        const creator = this.#creators.get(type);
+        if (!creator) {
+            throw new Error(`No creator registered for: ${type}`);
+        }
+        return creator(options);
+    }
+}
+
+// Register creators
+NotificationFactory.register("email", (opts) => ({
+    type: "email",
+    send: () => console.log(`Email to ${opts.to}`)
+}));
+
+NotificationFactory.register("sms", (opts) => ({
+    type: "sms",
+    send: () => console.log(`SMS to ${opts.phone}`)
+}));
+
+// Use
+const email = NotificationFactory.create("email", { to: "user@example.com" });
+email.send();</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="observer">Observer Pattern</h2>
+                    <p>Define a subscription mechanism to notify multiple objects about events.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// EventEmitter implementation
+class EventEmitter {
+    #events = new Map();
+    
+    on(event, listener) {
+        if (!this.#events.has(event)) {
+            this.#events.set(event, []);
+        }
+        this.#events.get(event).push(listener);
+        
+        // Return unsubscribe function
+        return () => this.off(event, listener);
+    }
+    
+    off(event, listener) {
+        if (!this.#events.has(event)) return;
+        
+        const listeners = this.#events.get(event);
+        const index = listeners.indexOf(listener);
+        if (index > -1) {
+            listeners.splice(index, 1);
+        }
+    }
+    
+    emit(event, ...args) {
+        if (!this.#events.has(event)) return;
+        
+        this.#events.get(event).forEach(listener => {
+            listener(...args);
+        });
+    }
+    
+    once(event, listener) {
+        const wrapper = (...args) => {
+            listener(...args);
+            this.off(event, wrapper);
+        };
+        this.on(event, wrapper);
+    }
+}
+
+// Usage
+const store = new EventEmitter();
+
+const unsubscribe = store.on("userLoggedIn", (user) => {
+    console.log(`Welcome, ${user.name}!`);
+});
+
+store.on("userLoggedIn", (user) => {
+    console.log(`Updating UI for ${user.name}`);
+});
+
+store.emit("userLoggedIn", { name: "John" });
+// Welcome, John!
+// Updating UI for John
+
+unsubscribe(); // Remove first listener
+
+
+// Pub/Sub (more decoupled)
+class PubSub {
+    static #subscribers = new Map();
+    
+    static subscribe(topic, callback) {
+        if (!this.#subscribers.has(topic)) {
+            this.#subscribers.set(topic, new Set());
+        }
+        this.#subscribers.get(topic).add(callback);
+        
+        return () => this.unsubscribe(topic, callback);
+    }
+    
+    static unsubscribe(topic, callback) {
+        this.#subscribers.get(topic)?.delete(callback);
+    }
+    
+    static publish(topic, data) {
+        this.#subscribers.get(topic)?.forEach(cb => cb(data));
+    }
+}
+
+// Different modules can communicate without knowing each other
+PubSub.subscribe("cart:updated", (cart) => {
+    console.log("Cart badge:", cart.items.length);
+});
+
+PubSub.publish("cart:updated", { items: [1, 2, 3] });</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="module">Module Pattern</h2>
+                    <p>Encapsulate code into self-contained units with public/private members.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// IIFE Module Pattern (pre-ES6)
+const Calculator = (function() {
+    // Private
+    let result = 0;
+    
+    function validate(n) {
+        return typeof n === "number" && !isNaN(n);
+    }
+    
+    // Public API
+    return {
+        add(n) {
+            if (validate(n)) result += n;
+            return this;
+        },
+        subtract(n) {
+            if (validate(n)) result -= n;
+            return this;
+        },
+        getResult() {
+            return result;
+        },
+        reset() {
+            result = 0;
+            return this;
+        }
+    };
+})();
+
+Calculator.add(5).add(3).subtract(2);
+console.log(Calculator.getResult()); // 6
+
+
+// Revealing Module Pattern
+const UserService = (function() {
+    const users = [];
+    
+    function findById(id) {
+        return users.find(u => u.id === id);
+    }
+    
+    function add(user) {
+        users.push({ ...user, id: Date.now() });
+    }
+    
+    function remove(id) {
+        const index = users.findIndex(u => u.id === id);
+        if (index > -1) users.splice(index, 1);
+    }
+    
+    function getAll() {
+        return [...users];
+    }
+    
+    // Reveal only what's needed
+    return {
+        add,
+        remove,
+        getAll,
+        findById
+    };
+})();
+
+
+// ES6 Module equivalent
+// userService.js
+const users = [];
+
+export function add(user) {
+    users.push({ ...user, id: Date.now() });
+}
+
+export function getAll() {
+    return [...users];
+}</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="strategy">Strategy Pattern</h2>
+                    <p>Define a family of algorithms and make them interchangeable.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Validation strategies
+const validators = {
+    email: (value) => {
+        const pattern = /^[\w.-]+@[\w.-]+\.\w{2,}$/;
+        return pattern.test(value) ? null : "Invalid email";
+    },
+    
+    required: (value) => {
+        return value?.trim() ? null : "This field is required";
+    },
+    
+    minLength: (min) => (value) => {
+        return value.length >= min ? null : `Minimum ${min} characters`;
+    },
+    
+    password: (value) => {
+        const hasLetter = /[a-zA-Z]/.test(value);
+        const hasNumber = /\d/.test(value);
+        const hasMinLength = value.length >= 8;
+        
+        if (!hasMinLength) return "Password must be at least 8 characters";
+        if (!hasLetter) return "Password must contain a letter";
+        if (!hasNumber) return "Password must contain a number";
+        return null;
+    }
+};
+
+class FormValidator {
+    #rules = new Map();
+    
+    addRule(field, validator) {
+        if (!this.#rules.has(field)) {
+            this.#rules.set(field, []);
+        }
+        this.#rules.get(field).push(validator);
+        return this;
+    }
+    
+    validate(data) {
+        const errors = {};
+        
+        for (const [field, validators] of this.#rules) {
+            for (const validator of validators) {
+                const error = validator(data[field]);
+                if (error) {
+                    errors[field] = error;
+                    break;
+                }
+            }
+        }
+        
+        return {
+            valid: Object.keys(errors).length === 0,
+            errors
+        };
+    }
+}
+
+// Usage
+const validator = new FormValidator()
+    .addRule("email", validators.required)
+    .addRule("email", validators.email)
+    .addRule("password", validators.required)
+    .addRule("password", validators.password)
+    .addRule("name", validators.required)
+    .addRule("name", validators.minLength(2));
+
+const result = validator.validate({
+    email: "test@example.com",
+    password: "pass123",
+    name: "J"
+});
+// { valid: false, errors: { password: "...", name: "..." } }</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="decorator">Decorator Pattern</h2>
+                    <p>Add behavior to objects dynamically without affecting other objects.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Function decorators
+function withLogging(fn) {
+    return function(...args) {
+        console.log(`Calling ${fn.name} with:`, args);
+        const result = fn.apply(this, args);
+        console.log(`${fn.name} returned:`, result);
+        return result;
+    };
+}
+
+function withTiming(fn) {
+    return function(...args) {
+        const start = performance.now();
+        const result = fn.apply(this, args);
+        console.log(`${fn.name} took ${performance.now() - start}ms`);
+        return result;
+    };
+}
+
+function add(a, b) {
+    return a + b;
+}
+
+const enhancedAdd = withLogging(withTiming(add));
+enhancedAdd(2, 3);
+
+
+// Object decorator
+function withCache(obj, methodName) {
+    const original = obj[methodName];
+    const cache = new Map();
+    
+    obj[methodName] = function(...args) {
+        const key = JSON.stringify(args);
+        
+        if (cache.has(key)) {
+            console.log("Cache hit");
+            return cache.get(key);
+        }
+        
+        const result = original.apply(this, args);
+        cache.set(key, result);
+        return result;
+    };
+    
+    return obj;
+}
+
+const api = {
+    fetchUser(id) {
+        console.log("Fetching...");
+        return { id, name: "User " + id };
+    }
+};
+
+withCache(api, "fetchUser");
+api.fetchUser(1); // Fetching...
+api.fetchUser(1); // Cache hit
+
+
+// Class method decorator (TC39 proposal)
+function logged(target, name, descriptor) {
+    const original = descriptor.value;
+    
+    descriptor.value = function(...args) {
+        console.log(`Calling ${name}`);
+        return original.apply(this, args);
+    };
+    
+    return descriptor;
+}</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="summary">Summary</h2>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <h4>Singleton</h4>
+                            <p>Single instance, global access</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Factory</h4>
+                            <p>Create objects without specifying class</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Observer</h4>
+                            <p>Event subscription and notification</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Module</h4>
+                            <p>Encapsulation with public/private</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Strategy</h4>
+                            <p>Interchangeable algorithms</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Decorator</h4>
+                            <p>Add behavior dynamically</p>
+                        </div>
+                    </div>
+                
+
+                <nav class="topic-nav">
+                    <a href="21-performance.html" class="topic-nav-link prev">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                        <div>
+                            <span class="nav-label">Previous</span>
+                            <span class="nav-title">Performance</span>
+                        </div>
+                    </a>
+                    <a href="23-security.html" class="topic-nav-link next">
+                        <div>
+                            <span class="nav-label">Next</span>
+                            <span class="nav-title">Security</span>
+                        </div>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </a>
+                </nav>
+            
+        </main>
+
+        <!-- Sidebar: Table of Contents -->
+        <aside class="topic-sidebar">
+            <div class="toc">
+                <div class="toc-title">On This Page</div>
+                <ul class="toc-list">
+                    <li><a href="#singleton">Singleton</a></li>
+                    <li><a href="#factory">Factory</a></li>
+                    <li><a href="#observer">Observer</a></li>
+                    <li><a href="#module">Module</a></li>
+                    <li><a href="#strategy">Strategy</a></li>
+                    <li><a href="#decorator">Decorator</a></li>
+                    <li><a href="#summary">Summary</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <span>JavaScript Guide</span>
+                </div>
+                <p class="footer-text">A comprehensive learning resource for JavaScript developers.</p>
+            </div>
+            <div class="footer-bottom">
+                <p>Built for learning. Open source and free to use.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/prism.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

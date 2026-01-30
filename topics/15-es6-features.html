@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ES6+ Features - JavaScript Guide</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/prism-light.css">
+</head>
+<body class="topic-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                JS Guide
+            </a>
+            <div class="nav-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" placeholder="Search topics..." id="searchInput">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Topic Header -->
+    <header class="topic-header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <a href="../index.html#intermediate">Advanced</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <span>ES6+ Features</span>
+            </nav>
+            <h1>ES6+ Features</h1>
+            <div class="topic-meta">
+                <span class="topic-time">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    20 min read
+                </span>
+                <span class="topic-level intermediate">Intermediate</span>
+            </div>
+            <p class="topic-description">Master modern JavaScript features from ES6 (2015) through ES2023: destructuring, spread operator, optional chaining, modules, iterators, and more.</p>
+        </div>
+    </header>
+
+    <!-- Topic Content -->
+    <div class="topic-content container">
+        <main class="topic-main">
+
+                
+                    <h2 id="destructuring">Advanced Destructuring</h2>
+                    <p>Extract values from arrays and objects with powerful patterns.</p>
+                    
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Nested object destructuring
+const user = {
+    name: "John",
+    address: {
+        city: "New York",
+        country: "USA",
+        coords: { lat: 40.7, lng: -74.0 }
+    },
+    contacts: {
+        email: "john@example.com",
+        phone: "123-456-7890"
+    }
+};
+
+const {
+    name,
+    address: { city, coords: { lat, lng } },
+    contacts: { email }
+} = user;
+
+console.log(city, lat, lng, email);
+// "New York", 40.7, -74.0, "john@example.com"
+
+// Default values with renaming
+const { name: userName = "Anonymous", age = 25 } = user;
+
+// Array destructuring with skipping
+const colors = ["red", "green", "blue", "yellow"];
+const [primary, , tertiary] = colors;
+console.log(primary, tertiary); // "red", "blue"
+
+// Swapping variables
+let a = 1, b = 2;
+[a, b] = [b, a];
+console.log(a, b); // 2, 1
+
+// Rest in destructuring
+const [first, second, ...remaining] = colors;
+console.log(remaining); // ["blue", "yellow"]
+
+const { name: n, ...otherProps } = user;
+console.log(otherProps); // { address: {...}, contacts: {...} }
+
+// Function parameter destructuring
+function createUser({ name, email, role = "user" }) {
+    return { name, email, role, createdAt: Date.now() };
+}
+
+createUser({ name: "Jane", email: "jane@example.com" });
+
+// Complex destructuring in function
+function processOrder({ 
+    id,
+    items = [],
+    customer: { name, address: { city } = {} } = {}
+} = {}) {
+    console.log(id, name, city, items.length);
+}
+
+// Destructuring in loops
+const users = [
+    { id: 1, name: "Alice" },
+    { id: 2, name: "Bob" }
+];
+
+for (const { id, name } of users) {
+    console.log(`${id}: ${name}`);
+}</code></pre>
+                    </div>
+                
+
+                
+                    <h2>Spread and Rest Operators</h2>
+                    <p>Use <code>...</code> for spreading and collecting values.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Array spread
+const arr1 = [1, 2, 3];
+const arr2 = [4, 5, 6];
+const combined = [...arr1, ...arr2]; // [1, 2, 3, 4, 5, 6]
+
+// Clone array
+const clone = [...arr1];
+
+// Insert in middle
+const withInsert = [0, ...arr1, 4, 5]; // [0, 1, 2, 3, 4, 5]
+
+// Object spread
+const defaults = { theme: "light", language: "en" };
+const userPrefs = { theme: "dark" };
+const settings = { ...defaults, ...userPrefs };
+// { theme: "dark", language: "en" }
+
+// Clone with modifications
+const updatedUser = { ...user, name: "Jane", age: 26 };
+
+// Shallow clone (nested objects are references!)
+const original = { nested: { value: 1 } };
+const copy = { ...original };
+copy.nested.value = 2;
+console.log(original.nested.value); // 2 (modified!)
+
+// Deep clone
+const deepClone = JSON.parse(JSON.stringify(original));
+// Or: structuredClone(original) (modern browsers)
+
+// Rest parameters (collect remaining arguments)
+function sum(...numbers) {
+    return numbers.reduce((a, b) => a + b, 0);
+}
+console.log(sum(1, 2, 3, 4)); // 10
+
+function logFirst(first, ...rest) {
+    console.log("First:", first);
+    console.log("Rest:", rest);
+}
+logFirst(1, 2, 3, 4);
+// First: 1
+// Rest: [2, 3, 4]
+
+// Spread in function calls
+const numbers = [5, 10, 15];
+console.log(Math.max(...numbers)); // 15
+
+// Converting iterables
+const str = "hello";
+const chars = [...str]; // ["h", "e", "l", "l", "o"]
+
+const set = new Set([1, 2, 3]);
+const setArray = [...set]; // [1, 2, 3]
+
+// Practical: Merge arrays with deduplication
+const merged = [...new Set([...arr1, ...arr2])];</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="optional-chaining">Optional Chaining & Nullish Coalescing</h2>
+                    <p>Handle undefined/null values safely and elegantly.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Optional chaining (?.)
+const user = {
+    name: "John",
+    address: null
+};
+
+// Without optional chaining
+const city = user && user.address && user.address.city;
+
+// With optional chaining
+const cityOptional = user?.address?.city;
+console.log(cityOptional); // undefined (no error!)
+
+// With arrays
+const users = null;
+const firstUser = users?.[0];
+const firstName = users?.[0]?.name;
+
+// With methods
+const result = user.getName?.();
+const length = user.items?.length;
+
+// With function calls
+const callback = null;
+callback?.(); // Does nothing, no error
+
+// Nullish coalescing (??)
+// Returns right side only if left is null or undefined
+const value = null ?? "default";      // "default"
+const value2 = undefined ?? "default"; // "default"
+const value3 = 0 ?? "default";         // 0 (0 is NOT nullish!)
+const value4 = "" ?? "default";        // "" (empty string is NOT nullish!)
+const value5 = false ?? "default";     // false (false is NOT nullish!)
+
+// Compare with OR (||)
+// || returns right side for ANY falsy value
+const orValue = 0 || "default";        // "default" (0 is falsy)
+const orValue2 = "" || "default";      // "default" (empty string is falsy)
+
+// Practical example
+function getConfig(options = {}) {
+    return {
+        port: options.port ?? 3000,
+        host: options.host ?? "localhost",
+        debug: options.debug ?? false
+    };
+}
+
+getConfig({ port: 8080 });
+// { port: 8080, host: "localhost", debug: false }
+
+// Combining both
+const settings = user?.settings?.theme ?? "light";
+
+// Assignment operators (ES2021)
+let config = null;
+config ??= { default: true }; // Assign if null/undefined
+
+let count = 0;
+count ||= 10;  // Assign if falsy (count stays 0? No, becomes 10!)
+count &&= 5;   // Assign if truthy</code></pre>
+                    </div>
+
+                    <div class="info-box info-box-tip">
+                        <div class="info-box-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                <path d="M2 17l10 5 10-5"></path>
+                                <path d="M2 12l10 5 10-5"></path>
+                            </svg>
+                            <span>When to Use Which</span>
+                        </div>
+                        <p>Use <code>??</code> when you only want to check for null/undefined. Use <code>||</code> when you want to check for any falsy value (0, "", false, null, undefined).</p>
+                    </div>
+                
+
+                
+                    <h2 id="symbols-iterators">Symbols & Iterators</h2>
+                    <p>Create unique identifiers and custom iterable objects.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Symbols - unique identifiers
+const sym1 = Symbol("description");
+const sym2 = Symbol("description");
+console.log(sym1 === sym2); // false (always unique)
+
+// Use as object keys
+const ID = Symbol("id");
+const user = {
+    [ID]: 123,
+    name: "John"
+};
+
+console.log(user[ID]); // 123
+console.log(Object.keys(user)); // ["name"] - symbols are hidden
+
+// Well-known symbols
+class Collection {
+    constructor(items) {
+        this.items = items;
+    }
+    
+    // Make it iterable
+    [Symbol.iterator]() {
+        let index = 0;
+        const items = this.items;
+        
+        return {
+            next() {
+                if (index < items.length) {
+                    return { value: items[index++], done: false };
+                }
+                return { done: true };
+            }
+        };
+    }
+    
+    // Custom string representation
+    [Symbol.toStringTag] = "Collection";
+}
+
+const collection = new Collection([1, 2, 3]);
+for (const item of collection) {
+    console.log(item); // 1, 2, 3
+}
+
+console.log(collection.toString()); // "[object Collection]"
+
+// Generator functions (easier iterators)
+function* numberGenerator(start, end) {
+    for (let i = start; i <= end; i++) {
+        yield i;
+    }
+}
+
+const gen = numberGenerator(1, 5);
+console.log(gen.next()); // { value: 1, done: false }
+console.log([...gen]);   // [2, 3, 4, 5] (remaining values)
+
+// Infinite generator
+function* infiniteSequence() {
+    let n = 0;
+    while (true) {
+        yield n++;
+    }
+}
+
+const infinite = infiniteSequence();
+console.log(infinite.next().value); // 0
+console.log(infinite.next().value); // 1
+// ...
+
+// Practical: Paginated data
+function* paginate(items, pageSize) {
+    for (let i = 0; i < items.length; i += pageSize) {
+        yield items.slice(i, i + pageSize);
+    }
+}
+
+const data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+for (const page of paginate(data, 3)) {
+    console.log("Page:", page);
+}
+// Page: [1, 2, 3]
+// Page: [4, 5, 6]
+// Page: [7, 8, 9]
+// Page: [10]</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="map-set">Map and Set</h2>
+                    <p>Specialized collections for key-value pairs and unique values.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Map - key-value pairs with any key type
+const map = new Map();
+
+// Any value can be a key
+map.set("string", "value1");
+map.set(42, "value2");
+map.set({ id: 1 }, "value3");
+
+const objKey = { id: 2 };
+map.set(objKey, "value4");
+
+console.log(map.get("string")); // "value1"
+console.log(map.get(objKey));   // "value4"
+console.log(map.has(42));       // true
+console.log(map.size);          // 4
+
+map.delete("string");
+// map.clear() - remove all
+
+// Initialize with entries
+const userMap = new Map([
+    ["user1", { name: "Alice" }],
+    ["user2", { name: "Bob" }]
+]);
+
+// Iterating
+for (const [key, value] of map) {
+    console.log(key, value);
+}
+
+map.forEach((value, key) => {
+    console.log(key, value);
+});
+
+console.log([...map.keys()]);   // All keys
+console.log([...map.values()]); // All values
+console.log([...map.entries()]); // All [key, value] pairs
+
+// Set - unique values only
+const set = new Set([1, 2, 3, 3, 3]);
+console.log(set.size); // 3 (duplicates removed)
+
+set.add(4);
+set.add(1); // Already exists, ignored
+set.delete(2);
+set.has(3); // true
+
+// Array deduplication
+const arr = [1, 2, 2, 3, 3, 3];
+const unique = [...new Set(arr)]; // [1, 2, 3]
+
+// Set operations
+const setA = new Set([1, 2, 3, 4]);
+const setB = new Set([3, 4, 5, 6]);
+
+// Union
+const union = new Set([...setA, ...setB]);
+// {1, 2, 3, 4, 5, 6}
+
+// Intersection
+const intersection = new Set([...setA].filter(x => setB.has(x)));
+// {3, 4}
+
+// Difference
+const difference = new Set([...setA].filter(x => !setB.has(x)));
+// {1, 2}
+
+// WeakMap & WeakSet (garbage-collectible keys)
+const weakMap = new WeakMap();
+let obj = { data: "important" };
+weakMap.set(obj, "metadata");
+
+obj = null; // Object can be garbage collected
+// Entry in weakMap is also removed</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="new-features">Modern Features (ES2020-2023)</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// BigInt (ES2020) - arbitrary precision integers
+const bigNumber = 9007199254740991n; // Note the 'n'
+const bigNumber2 = BigInt("9007199254740991");
+console.log(bigNumber + 1n); // 9007199254740992n
+
+// globalThis (ES2020) - universal global object
+console.log(globalThis); // window in browser, global in Node
+
+// Promise.allSettled (ES2020)
+const promises = [
+    Promise.resolve(1),
+    Promise.reject("error"),
+    Promise.resolve(3)
+];
+
+const results = await Promise.allSettled(promises);
+// [
+//   { status: "fulfilled", value: 1 },
+//   { status: "rejected", reason: "error" },
+//   { status: "fulfilled", value: 3 }
+// ]
+
+// String replaceAll (ES2021)
+const text = "foo bar foo baz foo";
+console.log(text.replaceAll("foo", "qux"));
+// "qux bar qux baz qux"
+
+// Numeric separators (ES2021)
+const billion = 1_000_000_000;
+const bytes = 0xFF_FF_FF_FF;
+const bits = 0b1010_0001_1000_0101;
+
+// Array at() (ES2022) - negative indexing
+const arr = [1, 2, 3, 4, 5];
+console.log(arr.at(-1));  // 5 (last element)
+console.log(arr.at(-2));  // 4 (second to last)
+
+// Object.hasOwn (ES2022)
+const obj = { prop: "value" };
+console.log(Object.hasOwn(obj, "prop")); // true
+// Better than obj.hasOwnProperty("prop")
+
+// Error cause (ES2022)
+try {
+    throw new Error("High level error", {
+        cause: new Error("Root cause")
+    });
+} catch (e) {
+    console.log(e.cause); // Error: Root cause
+}
+
+// Top-level await (ES2022) - in modules
+const data = await fetch("/api/data").then(r => r.json());
+
+// Array findLast/findLastIndex (ES2023)
+const nums = [1, 2, 3, 4, 3, 2, 1];
+console.log(nums.findLast(n => n > 2));      // 3 (last match)
+console.log(nums.findLastIndex(n => n > 2)); // 4 (index of last match)
+
+// Array toSorted, toReversed, toSpliced, with (ES2023)
+// Non-mutating versions of array methods
+const original = [3, 1, 2];
+const sorted = original.toSorted();  // [1, 2, 3]
+console.log(original);               // [3, 1, 2] (unchanged!)
+
+const reversed = original.toReversed(); // [2, 1, 3]
+const withChange = original.with(0, 9); // [9, 1, 2]
+const spliced = original.toSpliced(1, 1, 5); // [3, 5, 2]</code></pre>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-box-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            <span>Browser Support</span>
+                        </div>
+                        <p>Modern features require modern browsers. Use tools like Babel to transpile for older browser support, or check compatibility on caniuse.com.</p>
+                    </div>
+                
+
+                
+                    <h2 id="summary">Summary</h2>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <h4>Destructuring</h4>
+                            <p>Extract values from objects and arrays</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Spread/Rest</h4>
+                            <p>... for expanding and collecting values</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Optional Chaining</h4>
+                            <p>?. for safe property access</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Nullish Coalescing</h4>
+                            <p>?? for null/undefined defaults</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Map/Set</h4>
+                            <p>Specialized collections</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Generators</h4>
+                            <p>function* for custom iterators</p>
+                        </div>
+                    </div>
+                
+
+                <nav class="topic-nav">
+                    <a href="14-browser-apis.html" class="topic-nav-link prev">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                        <div>
+                            <span class="nav-label">Previous</span>
+                            <span class="nav-title">Browser APIs</span>
+                        </div>
+                    </a>
+                    <a href="16-modules.html" class="topic-nav-link next">
+                        <div>
+                            <span class="nav-label">Next</span>
+                            <span class="nav-title">Modules</span>
+                        </div>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </a>
+                </nav>
+            
+        </main>
+
+        <!-- Sidebar: Table of Contents -->
+        <aside class="topic-sidebar">
+            <div class="toc">
+                <div class="toc-title">On This Page</div>
+                <ul class="toc-list">
+                    <li><a href="#destructuring">Destructuring</a></li>
+                    <li><a href="#spread-rest">Spread & Rest</a></li>
+                    <li><a href="#optional-chaining">Optional Chaining</a></li>
+                    <li><a href="#symbols-iterators">Symbols & Iterators</a></li>
+                    <li><a href="#map-set">Map and Set</a></li>
+                    <li><a href="#new-features">Modern Features</a></li>
+                    <li><a href="#summary">Summary</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <span>JavaScript Guide</span>
+                </div>
+                <p class="footer-text">A comprehensive learning resource for JavaScript developers.</p>
+            </div>
+            <div class="footer-bottom">
+                <p>Built for learning. Open source and free to use.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/prism.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

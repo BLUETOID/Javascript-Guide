@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error Handling - JavaScript Guide</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/prism-light.css">
+</head>
+<body class="topic-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                JS Guide
+            </a>
+            <div class="nav-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" placeholder="Search topics..." id="searchInput">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Topic Header -->
+    <header class="topic-header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <a href="../index.html#intermediate">Advanced</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <span>Error Handling</span>
+            </nav>
+            <h1>Error Handling</h1>
+            <div class="topic-meta">
+                <span class="topic-time">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    20 min read
+                </span>
+                <span class="topic-level intermediate">Intermediate</span>
+            </div>
+            <p class="topic-description">Learn to gracefully handle errors in your JavaScript applications using try/catch, custom errors, and best practices for robust code.</p>
+        </div>
+    </header>
+
+    <!-- Topic Content -->
+    <div class="topic-content container">
+        <main class="topic-main">
+
+                
+                    <h2 id="types-of-errors">Types of Errors</h2>
+                    <p>JavaScript has several built-in error types, each indicating a different kind of problem.</p>
+                    
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// SyntaxError - Code can't be parsed
+// const x = ; // SyntaxError: Unexpected token ';'
+
+// ReferenceError - Variable doesn't exist
+// console.log(undefinedVar); // ReferenceError
+
+// TypeError - Wrong type for operation
+// null.toString(); // TypeError: Cannot read properties of null
+
+// RangeError - Number out of valid range
+// new Array(-1); // RangeError: Invalid array length
+
+// URIError - Malformed URI
+// decodeURIComponent('%'); // URIError
+
+// Error object properties
+try {
+    throw new Error("Something went wrong");
+} catch (error) {
+    console.log(error.name);    // "Error"
+    console.log(error.message); // "Something went wrong"
+    console.log(error.stack);   // Stack trace (non-standard but widely supported)
+}</code></pre>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-box-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            <span>Error Hierarchy</span>
+                        </div>
+                        <p>All error types inherit from <code>Error</code>: <code>Error</code> → <code>TypeError</code>, <code>ReferenceError</code>, <code>SyntaxError</code>, <code>RangeError</code>, <code>URIError</code>, <code>EvalError</code></p>
+                    </div>
+                
+
+                
+                    <h2 id="try-catch">Try...Catch...Finally</h2>
+                    <p>The try/catch statement handles exceptions gracefully without crashing your program.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Basic try...catch
+try {
+    // Code that might throw an error
+    const data = JSON.parse("invalid json");
+} catch (error) {
+    // Handle the error
+    console.log("Parse error:", error.message);
+}
+// Program continues...
+
+// try...catch...finally
+function fetchData() {
+    console.log("Opening connection...");
+    try {
+        // Simulating an error
+        throw new Error("Network error");
+    } catch (error) {
+        console.log("Error:", error.message);
+    } finally {
+        // Always runs, even if there's an error
+        console.log("Closing connection...");
+    }
+}
+
+fetchData();
+// "Opening connection..."
+// "Error: Network error"
+// "Closing connection..."
+
+// finally runs even with return
+function getValue() {
+    try {
+        return 1;
+    } finally {
+        console.log("Cleanup"); // Still runs!
+    }
+}
+console.log(getValue());
+// "Cleanup"
+// 1
+
+// Catch without variable (ES2019)
+try {
+    JSON.parse("invalid");
+} catch {
+    console.log("Parse failed");
+}
+
+// Nested try...catch
+function processData(data) {
+    try {
+        try {
+            const parsed = JSON.parse(data);
+            return parsed.value.toUpperCase();
+        } catch (parseError) {
+            console.log("Inner catch:", parseError.message);
+            throw new Error("Data processing failed");
+        }
+    } catch (outerError) {
+        console.log("Outer catch:", outerError.message);
+        return null;
+    }
+}
+
+console.log(processData("invalid"));
+// "Inner catch: ..."
+// "Outer catch: Data processing failed"
+// null</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="throwing-errors">Throwing Errors</h2>
+                    <p>Use <code>throw</code> to create your own errors when something goes wrong.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Throwing an Error object
+function divide(a, b) {
+    if (b === 0) {
+        throw new Error("Cannot divide by zero");
+    }
+    return a / b;
+}
+
+try {
+    console.log(divide(10, 0));
+} catch (error) {
+    console.log(error.message); // "Cannot divide by zero"
+}
+
+// Throwing specific error types
+function setAge(age) {
+    if (typeof age !== "number") {
+        throw new TypeError("Age must be a number");
+    }
+    if (age < 0 || age > 150) {
+        throw new RangeError("Age must be between 0 and 150");
+    }
+    return age;
+}
+
+// Validation with errors
+function validateUser(user) {
+    if (!user) {
+        throw new Error("User is required");
+    }
+    if (!user.name) {
+        throw new Error("User name is required");
+    }
+    if (!user.email) {
+        throw new Error("User email is required");
+    }
+    if (!user.email.includes("@")) {
+        throw new Error("Invalid email format");
+    }
+    return true;
+}
+
+try {
+    validateUser({ name: "John" });
+} catch (error) {
+    console.log("Validation failed:", error.message);
+    // "Validation failed: User email is required"
+}
+
+// Re-throwing errors
+function processFile(filename) {
+    try {
+        // Simulate file operation
+        if (!filename.endsWith(".txt")) {
+            throw new Error("Only .txt files supported");
+        }
+        // Process file...
+    } catch (error) {
+        console.log(`Error processing ${filename}`);
+        throw error; // Re-throw for caller to handle
+    }
+}</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="custom-errors">Custom Error Classes</h2>
+                    <p>Create your own error types for more specific error handling.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Custom error class
+class ValidationError extends Error {
+    constructor(message, field) {
+        super(message);
+        this.name = "ValidationError";
+        this.field = field;
+    }
+}
+
+class NetworkError extends Error {
+    constructor(message, statusCode) {
+        super(message);
+        this.name = "NetworkError";
+        this.statusCode = statusCode;
+    }
+}
+
+class AuthenticationError extends Error {
+    constructor(message = "Authentication required") {
+        super(message);
+        this.name = "AuthenticationError";
+    }
+}
+
+// Using custom errors
+function validateEmail(email) {
+    if (!email) {
+        throw new ValidationError("Email is required", "email");
+    }
+    if (!email.includes("@")) {
+        throw new ValidationError("Invalid email format", "email");
+    }
+}
+
+// Handling different error types
+function handleRequest(user) {
+    try {
+        if (!user.token) {
+            throw new AuthenticationError();
+        }
+        validateEmail(user.email);
+        // Make request...
+    } catch (error) {
+        if (error instanceof AuthenticationError) {
+            console.log("Please log in first");
+            // Redirect to login...
+        } else if (error instanceof ValidationError) {
+            console.log(`Invalid ${error.field}: ${error.message}`);
+            // Show form error...
+        } else if (error instanceof NetworkError) {
+            console.log(`Network error (${error.statusCode}): ${error.message}`);
+            // Retry logic...
+        } else {
+            // Unknown error - re-throw or log
+            console.log("Unexpected error:", error);
+            throw error;
+        }
+    }
+}
+
+// HTTP-style errors
+class HttpError extends Error {
+    constructor(status, message) {
+        super(message);
+        this.name = "HttpError";
+        this.status = status;
+    }
+    
+    static badRequest(message = "Bad Request") {
+        return new HttpError(400, message);
+    }
+    
+    static unauthorized(message = "Unauthorized") {
+        return new HttpError(401, message);
+    }
+    
+    static notFound(message = "Not Found") {
+        return new HttpError(404, message);
+    }
+    
+    static internal(message = "Internal Server Error") {
+        return new HttpError(500, message);
+    }
+}
+
+// Usage
+throw HttpError.notFound("User not found");</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="error-patterns">Error Handling Patterns</h2>
+                    <p>Common patterns for handling errors effectively.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Pattern 1: Error-first callbacks (Node.js style)
+function readFileCallback(filename, callback) {
+    setTimeout(() => {
+        if (!filename) {
+            callback(new Error("Filename required"), null);
+        } else {
+            callback(null, "File contents here");
+        }
+    }, 100);
+}
+
+readFileCallback("test.txt", (error, data) => {
+    if (error) {
+        console.log("Error:", error.message);
+        return;
+    }
+    console.log("Data:", data);
+});
+
+// Pattern 2: Result objects (no exceptions)
+function safeDivide(a, b) {
+    if (b === 0) {
+        return { success: false, error: "Cannot divide by zero" };
+    }
+    return { success: true, value: a / b };
+}
+
+const result = safeDivide(10, 0);
+if (result.success) {
+    console.log("Result:", result.value);
+} else {
+    console.log("Error:", result.error);
+}
+
+// Pattern 3: Optional chaining for safe access
+const user = {
+    profile: null
+};
+
+// Old way
+const city = user && user.profile && user.profile.address && user.profile.address.city;
+
+// Modern way - no errors even if null
+const cityModern = user?.profile?.address?.city;
+console.log(cityModern); // undefined (not an error)
+
+// Pattern 4: Nullish coalescing for defaults
+const name = user?.name ?? "Anonymous";
+console.log(name); // "Anonymous"
+
+// Pattern 5: Wrapper functions for try/catch
+function tryCatch(fn) {
+    return function(...args) {
+        try {
+            return { success: true, value: fn(...args) };
+        } catch (error) {
+            return { success: false, error };
+        }
+    };
+}
+
+const safeParseJSON = tryCatch(JSON.parse);
+
+console.log(safeParseJSON('{"valid": true}'));
+// { success: true, value: { valid: true } }
+
+console.log(safeParseJSON('invalid'));
+// { success: false, error: SyntaxError }
+
+// Pattern 6: Async error boundary
+async function withErrorBoundary(fn) {
+    try {
+        return await fn();
+    } catch (error) {
+        console.error("Error caught:", error.message);
+        // Log to service, show notification, etc.
+        return null;
+    }
+}</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="debugging">Debugging Tips</h2>
+                    <p>Tools and techniques for finding and fixing errors.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Console methods for debugging
+console.log("Basic log");
+console.error("Error log");   // Red in console
+console.warn("Warning log");  // Yellow in console
+console.info("Info log");
+console.debug("Debug log");
+
+// Grouping logs
+console.group("User Details");
+console.log("Name: John");
+console.log("Age: 30");
+console.groupEnd();
+
+// Table format
+const users = [
+    { name: "Alice", age: 25 },
+    { name: "Bob", age: 30 }
+];
+console.table(users);
+
+// Timing
+console.time("operation");
+// ... some code ...
+console.timeEnd("operation"); // "operation: 123ms"
+
+// Stack trace
+console.trace("Trace point");
+
+// Assert (logs only if condition is false)
+console.assert(1 === 2, "Math is broken!");
+
+// Debugger statement - pauses execution
+function buggyFunction(x) {
+    debugger; // Opens browser dev tools here
+    return x * 2;
+}
+
+// Inspecting error stack
+function level3() {
+    throw new Error("Deep error");
+}
+function level2() { level3(); }
+function level1() { level2(); }
+
+try {
+    level1();
+} catch (error) {
+    console.log(error.stack);
+    // Error: Deep error
+    //   at level3 (...)
+    //   at level2 (...)
+    //   at level1 (...)
+}
+
+// Error cause (ES2022)
+try {
+    try {
+        throw new Error("Database connection failed");
+    } catch (dbError) {
+        throw new Error("User fetch failed", { cause: dbError });
+    }
+} catch (error) {
+    console.log(error.message); // "User fetch failed"
+    console.log(error.cause.message); // "Database connection failed"
+}</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="best-practices">Best Practices</h2>
+                    
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// 1. Be specific about what you catch
+// Bad - catches everything
+try {
+    doSomething();
+} catch (e) {
+    console.log("Something went wrong");
+}
+
+// Good - handle specific errors
+try {
+    doSomething();
+} catch (error) {
+    if (error instanceof NetworkError) {
+        // Handle network issues
+    } else if (error instanceof ValidationError) {
+        // Handle validation
+    } else {
+        throw error; // Re-throw unknown errors
+    }
+}
+
+// 2. Don't swallow errors silently
+// Bad
+try {
+    riskyOperation();
+} catch (e) {
+    // Empty catch - error disappears!
+}
+
+// Good - at minimum, log the error
+try {
+    riskyOperation();
+} catch (error) {
+    console.error("Operation failed:", error);
+    // Consider: report to error tracking service
+}
+
+// 3. Fail fast with validation
+function processOrder(order) {
+    // Validate early
+    if (!order) throw new Error("Order is required");
+    if (!order.items?.length) throw new Error("Order must have items");
+    if (order.total < 0) throw new Error("Invalid order total");
+    
+    // Now process with confidence
+    return processValidOrder(order);
+}
+
+// 4. Provide context in error messages
+// Bad
+throw new Error("Invalid input");
+
+// Good
+throw new Error(`Invalid user ID: ${userId}. Expected positive integer.`);
+
+// 5. Clean up resources in finally
+function processWithResource() {
+    const connection = openConnection();
+    try {
+        return doWork(connection);
+    } finally {
+        connection.close(); // Always runs
+    }
+}
+
+// 6. Use error boundaries in UI frameworks
+class ErrorBoundary {
+    constructor(fallback) {
+        this.fallback = fallback;
+        this.error = null;
+    }
+    
+    wrap(fn) {
+        try {
+            return fn();
+        } catch (error) {
+            this.error = error;
+            return this.fallback(error);
+        }
+    }
+}</code></pre>
+                    </div>
+
+                    <div class="info-box info-box-tip">
+                        <div class="info-box-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                <path d="M2 17l10 5 10-5"></path>
+                                <path d="M2 12l10 5 10-5"></path>
+                            </svg>
+                            <span>Error Handling Checklist</span>
+                        </div>
+                        <ul>
+                            <li>Validate inputs before processing</li>
+                            <li>Use descriptive error messages</li>
+                            <li>Log errors with context (user, request, timestamp)</li>
+                            <li>Don't expose sensitive info in production errors</li>
+                            <li>Have a global error handler as fallback</li>
+                            <li>Test error scenarios, not just happy paths</li>
+                        </ul>
+                    </div>
+                
+
+                
+                    <h2 id="summary">Summary</h2>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <h4>try...catch</h4>
+                            <p>Wrap risky code, handle errors gracefully</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>finally</h4>
+                            <p>Always runs for cleanup operations</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>throw</h4>
+                            <p>Create and throw your own errors</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Custom Errors</h4>
+                            <p>Extend Error for specific error types</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Error Properties</h4>
+                            <p>name, message, stack, cause</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Best Practice</h4>
+                            <p>Be specific, don't swallow, provide context</p>
+                        </div>
+                    </div>
+                
+
+                <nav class="topic-nav">
+                    <a href="09-oop-basics.html" class="topic-nav-link prev">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                        <div>
+                            <span class="nav-label">Previous</span>
+                            <span class="nav-title">OOP Basics</span>
+                        </div>
+                    </a>
+                    <a href="11-async-javascript.html" class="topic-nav-link next">
+                        <div>
+                            <span class="nav-label">Next</span>
+                            <span class="nav-title">Async JavaScript</span>
+                        </div>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </a>
+                </nav>
+            
+        </main>
+
+        <!-- Sidebar: Table of Contents -->
+        <aside class="topic-sidebar">
+            <div class="toc">
+                <div class="toc-title">On This Page</div>
+                <ul class="toc-list">
+                    <li><a href="#types-of-errors">Types of Errors</a></li>
+                    <li><a href="#try-catch">Try...Catch...Finally</a></li>
+                    <li><a href="#throwing-errors">Throwing Errors</a></li>
+                    <li><a href="#custom-errors">Custom Error Classes</a></li>
+                    <li><a href="#error-patterns">Error Handling Patterns</a></li>
+                    <li><a href="#debugging">Debugging Tips</a></li>
+                    <li><a href="#best-practices">Best Practices</a></li>
+                    <li><a href="#summary">Summary</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <span>JavaScript Guide</span>
+                </div>
+                <p class="footer-text">A comprehensive learning resource for JavaScript developers.</p>
+            </div>
+            <div class="footer-bottom">
+                <p>Built for learning. Open source and free to use.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/prism.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

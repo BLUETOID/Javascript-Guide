@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String Methods - JavaScript Guide</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/prism-light.css">
+</head>
+<body class="topic-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                JS Guide
+            </a>
+            <div class="nav-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" placeholder="Search topics..." id="searchInput">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Topic Header -->
+    <header class="topic-header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <a href="../index.html#intermediate">Intermediate</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <span>String Methods</span>
+            </nav>
+            <h1>String Methods</h1>
+            <div class="topic-meta">
+                <span class="topic-time">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    20 min read
+                </span>
+                <span class="topic-level intermediate">Intermediate</span>
+            </div>
+            <p class="topic-description">Learn to manipulate, search, and transform text with JavaScript's powerful string methods and template literals.</p>
+        </div>
+    </header>
+
+    <!-- Topic Content -->
+    <div class="topic-content container">
+        <main class="topic-main">
+
+                
+                    <h2 id="string-basics">String Basics</h2>
+                    <p>Strings are immutable sequences of characters. All string methods return new strings and never modify the original.</p>
+                    
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Creating strings
+const single = 'Hello';
+const double = "World";
+const backtick = `Hello World`;
+
+// String length
+console.log("Hello".length); // 5
+
+// Accessing characters
+const str = "JavaScript";
+console.log(str[0]);        // "J"
+console.log(str.charAt(0)); // "J"
+console.log(str.at(-1));    // "t" (supports negative index)
+
+// Strings are immutable
+let text = "Hello";
+text[0] = "J";  // Doesn't work!
+console.log(text); // "Hello" (unchanged)
+
+// Must create new string
+text = "J" + text.slice(1);
+console.log(text); // "Jello"
+
+// Comparing strings
+console.log("a" < "b");     // true
+console.log("Z" < "a");     // true (uppercase before lowercase)
+console.log("10" < "9");    // true (string comparison, not numeric!)
+console.log("abc" === "abc"); // true</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="template-literals">Template Literals</h2>
+                    <p>Template literals (backtick strings) offer powerful features for string creation, including interpolation and multi-line strings.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// String interpolation
+const name = "Alice";
+const age = 25;
+const message = `Hello, ${name}! You are ${age} years old.`;
+console.log(message); // "Hello, Alice! You are 25 years old."
+
+// Expressions in templates
+const a = 10;
+const b = 20;
+console.log(`Sum: ${a + b}`);        // "Sum: 30"
+console.log(`Is adult: ${age >= 18}`); // "Is adult: true"
+
+// Function calls
+const upper = (s) => s.toUpperCase();
+console.log(`Hello ${upper(name)}`); // "Hello ALICE"
+
+// Multi-line strings
+const html = `
+    <div class="card">
+        <h2>${name}</h2>
+        <p>Age: ${age}</p>
+    </div>
+`;
+console.log(html);
+
+// Nested templates
+const items = ["Apple", "Banana", "Orange"];
+const list = `
+    <ul>
+        ${items.map(item => `<li>${item}</li>`).join('\n        ')}
+    </ul>
+`;
+console.log(list);
+
+// Tagged templates (advanced)
+function highlight(strings, ...values) {
+    return strings.reduce((result, str, i) => {
+        const value = values[i] ? `<mark>${values[i]}</mark>` : '';
+        return result + str + value;
+    }, '');
+}
+
+const highlighted = highlight`Hello ${name}, you are ${age} years old.`;
+console.log(highlighted);
+// "Hello <mark>Alice</mark>, you are <mark>25</mark> years old."</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="searching">Searching Strings</h2>
+                    <p>JavaScript provides several methods to search within strings.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">const text = "Hello World, Hello JavaScript!";
+
+// indexOf() - first occurrence (-1 if not found)
+console.log(text.indexOf("Hello"));   // 0
+console.log(text.indexOf("Hello", 5)); // 13 (start from index 5)
+console.log(text.indexOf("Python"));  // -1
+
+// lastIndexOf() - last occurrence
+console.log(text.lastIndexOf("Hello")); // 13
+
+// includes() - boolean check
+console.log(text.includes("World"));    // true
+console.log(text.includes("world"));    // false (case-sensitive)
+console.log(text.includes("World", 10)); // false (start from 10)
+
+// startsWith() and endsWith()
+console.log(text.startsWith("Hello")); // true
+console.log(text.startsWith("World")); // false
+console.log(text.endsWith("!"));       // true
+console.log(text.endsWith("World", 11)); // true (check first 11 chars)
+
+// search() - returns index (works with regex)
+console.log(text.search("World"));     // 6
+console.log(text.search(/world/i));    // 6 (case-insensitive regex)
+
+// match() - find matches (works with regex)
+const matches = text.match(/Hello/g);
+console.log(matches); // ["Hello", "Hello"]
+
+// matchAll() - iterator of all matches with details
+const regex = /Hello/g;
+for (const match of text.matchAll(regex)) {
+    console.log(`Found "${match[0]}" at index ${match.index}`);
+}
+// Found "Hello" at index 0
+// Found "Hello" at index 13</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="extracting">Extracting Substrings</h2>
+                    <p>Extract portions of strings using these methods.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">const str = "JavaScript";
+
+// slice(start, end) - recommended method
+console.log(str.slice(0, 4));   // "Java"
+console.log(str.slice(4));      // "Script"
+console.log(str.slice(-6));     // "Script" (from end)
+console.log(str.slice(-6, -1)); // "Scrip"
+console.log(str.slice(4, 0));   // "" (no swap)
+
+// substring(start, end) - similar but no negative indices
+console.log(str.substring(0, 4)); // "Java"
+console.log(str.substring(4, 0)); // "Java" (swaps if start > end)
+
+// substr(start, length) - deprecated, avoid
+console.log(str.substr(4, 3)); // "Scr" (3 characters from index 4)
+
+// Practical examples
+const email = "user@example.com";
+const username = email.slice(0, email.indexOf("@"));
+const domain = email.slice(email.indexOf("@") + 1);
+console.log(username); // "user"
+console.log(domain);   // "example.com"
+
+// Get file extension
+const filename = "document.pdf";
+const ext = filename.slice(filename.lastIndexOf(".") + 1);
+console.log(ext); // "pdf"
+
+// Extract with split()
+const url = "https://example.com/path/to/page";
+const parts = url.split("/");
+console.log(parts); // ["https:", "", "example.com", "path", "to", "page"]
+console.log(parts[2]); // "example.com"</code></pre>
+                    </div>
+
+                    <div class="info-box info-box-tip">
+                        <div class="info-box-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                <path d="M2 17l10 5 10-5"></path>
+                                <path d="M2 12l10 5 10-5"></path>
+                            </svg>
+                            <span>Use slice()</span>
+                        </div>
+                        <p>Prefer <code>slice()</code> over <code>substring()</code> or <code>substr()</code>. It has cleaner behavior with negative indices and is consistent with array's <code>slice()</code>.</p>
+                    </div>
+                
+
+                
+                    <h2 id="transforming">Transforming Strings</h2>
+                    <p>Methods for changing the case and content of strings.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Case conversion
+const text = "Hello World";
+console.log(text.toUpperCase()); // "HELLO WORLD"
+console.log(text.toLowerCase()); // "hello world"
+
+// Capitalize first letter
+function capitalize(str) {
+    return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+}
+console.log(capitalize("jAVASCRIPT")); // "Javascript"
+
+// Title case
+function titleCase(str) {
+    return str
+        .split(' ')
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+        .join(' ');
+}
+console.log(titleCase("hello world")); // "Hello World"
+
+// replace() - replace first occurrence
+const msg = "Hello World World";
+console.log(msg.replace("World", "JavaScript"));
+// "Hello JavaScript World"
+
+// replaceAll() - replace all occurrences
+console.log(msg.replaceAll("World", "JS"));
+// "Hello JS JS"
+
+// Using regex with replace
+console.log(msg.replace(/World/g, "JS")); // Same as replaceAll
+console.log("Hello 123 World 456".replace(/\d+/g, "X"));
+// "Hello X World X"
+
+// Replace with function
+const prices = "Item costs $10 or $20";
+const updated = prices.replace(/\$(\d+)/g, (match, num) => {
+    return `$${parseInt(num) * 2}`;
+});
+console.log(updated); // "Item costs $20 or $40"
+
+// Repeat string
+console.log("ab".repeat(3));  // "ababab"
+console.log("-".repeat(10));  // "----------"
+
+// Concatenation
+const s1 = "Hello";
+const s2 = "World";
+console.log(s1.concat(" ", s2)); // "Hello World"
+console.log(s1 + " " + s2);      // "Hello World" (preferred)</code></pre>
+                    </div>
+                
+
+                
+                    <h2>Trimming and Padding</h2>
+                    <p>Clean up whitespace or add padding to strings.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Trimming whitespace
+const messy = "   Hello World   \n";
+console.log(messy.trim());      // "Hello World"
+console.log(messy.trimStart()); // "Hello World   \n"
+console.log(messy.trimEnd());   // "   Hello World"
+
+// Padding
+const num = "5";
+console.log(num.padStart(3, "0")); // "005"
+console.log(num.padEnd(3, "0"));   // "500"
+
+const price = "42";
+console.log(price.padStart(6, " ")); // "    42"
+console.log(price.padStart(6, "$")); // "$$$$42"
+
+// Practical: format numbers
+function formatNumber(n, digits = 2) {
+    return String(n).padStart(digits, "0");
+}
+console.log(formatNumber(5));    // "05"
+console.log(formatNumber(123));  // "123"
+
+// Format time
+const hours = 9;
+const minutes = 5;
+const time = `${formatNumber(hours)}:${formatNumber(minutes)}`;
+console.log(time); // "09:05"
+
+// Format currency
+function formatPrice(amount) {
+    return "$" + amount.toFixed(2).padStart(8, " ");
+}
+console.log(formatPrice(9.99));   // "$    9.99"
+console.log(formatPrice(129.99)); // "$  129.99"</code></pre>
+                    </div>
+                
+
+                
+                    <h2>Splitting and Joining</h2>
+                    <p>Convert between strings and arrays.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// split() - string to array
+const sentence = "Hello World JavaScript";
+console.log(sentence.split(" "));  // ["Hello", "World", "JavaScript"]
+console.log(sentence.split(""));   // ["H", "e", "l", "l", "o", ...]
+console.log(sentence.split());     // ["Hello World JavaScript"]
+
+// Limit results
+console.log(sentence.split(" ", 2)); // ["Hello", "World"]
+
+// Split with regex
+const data = "apple,banana;orange|grape";
+console.log(data.split(/[,;|]/)); // ["apple", "banana", "orange", "grape"]
+
+// join() - array to string
+const words = ["Hello", "World"];
+console.log(words.join(" "));  // "Hello World"
+console.log(words.join("-"));  // "Hello-World"
+console.log(words.join(""));   // "HelloWorld"
+console.log(words.join());     // "Hello,World" (default: comma)
+
+// Practical examples
+// Reverse a string
+const str = "JavaScript";
+const reversed = str.split("").reverse().join("");
+console.log(reversed); // "tpircSavaJ"
+
+// Slug from title
+const title = "Hello World: A JavaScript Guide!";
+const slug = title
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-");
+console.log(slug); // "hello-world-a-javascript-guide"
+
+// Parse CSV line
+const csv = "John,Doe,john@example.com,30";
+const [firstName, lastName, email, age] = csv.split(",");
+console.log({ firstName, lastName, email, age });
+
+// Build query string
+const params = { name: "Alice", age: 25, city: "NYC" };
+const queryString = Object.entries(params)
+    .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
+    .join("&");
+console.log(queryString); // "name=Alice&age=25&city=NYC"</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="comparing">Comparing Strings</h2>
+                    <p>Methods for comparing and sorting strings properly.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// localeCompare() - locale-aware comparison
+console.log("a".localeCompare("b")); // -1 (a comes before b)
+console.log("b".localeCompare("a")); // 1 (b comes after a)
+console.log("a".localeCompare("a")); // 0 (equal)
+
+// Case-insensitive comparison
+const s1 = "Hello";
+const s2 = "hello";
+console.log(s1 === s2); // false
+console.log(s1.toLowerCase() === s2.toLowerCase()); // true
+console.log(s1.localeCompare(s2, undefined, { sensitivity: "base" })); // 0
+
+// Sorting strings properly
+const words = ["Banana", "apple", "Cherry"];
+
+// Default sort (uppercase first)
+console.log([...words].sort());
+// ["Banana", "Cherry", "apple"]
+
+// Case-insensitive sort
+console.log([...words].sort((a, b) => a.localeCompare(b)));
+// ["apple", "Banana", "Cherry"]
+
+// Sorting with numbers
+const items = ["item2", "item10", "item1"];
+console.log([...items].sort()); // ["item1", "item10", "item2"]
+
+// Natural sort with localeCompare
+console.log([...items].sort((a, b) => 
+    a.localeCompare(b, undefined, { numeric: true })
+)); // ["item1", "item2", "item10"]
+
+// Locale-specific sorting
+const german = ["ä", "z", "a"];
+console.log([...german].sort((a, b) => a.localeCompare(b, "de")));
+// ["a", "ä", "z"] (German sorting)
+
+console.log([...german].sort((a, b) => a.localeCompare(b, "sv")));
+// ["a", "z", "ä"] (Swedish sorting - ä comes last)</code></pre>
+                    </div>
+                
+
+                
+                    <h2>Unicode and Special Characters</h2>
+                    <p>Working with Unicode, emojis, and special characters.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Character codes
+console.log("A".charCodeAt(0)); // 65
+console.log(String.fromCharCode(65)); // "A"
+
+// Unicode code points (supports emojis)
+console.log("😀".codePointAt(0)); // 128512
+console.log(String.fromCodePoint(128512)); // "😀"
+
+// Escape sequences
+const escaped = "Hello\tWorld\nNew Line";
+console.log(escaped);
+// Hello   World
+// New Line
+
+// Unicode escape
+console.log("\u0041"); // "A"
+console.log("\u{1F600}"); // "😀" (ES6 syntax)
+
+// Handling emojis correctly
+const emoji = "👨‍👩‍👧‍👦";
+console.log(emoji.length); // 11 (wrong!)
+
+// Use spread to handle properly
+console.log([...emoji].length); // 7 (grapheme clusters)
+
+// For accurate count, use Intl.Segmenter
+const segmenter = new Intl.Segmenter("en", { granularity: "grapheme" });
+const segments = [...segmenter.segment(emoji)];
+console.log(segments.length); // 1 (correct!)
+
+// Normalize Unicode
+const e1 = "café"; // 'e' + combining accent
+const e2 = "café"; // single 'é' character
+console.log(e1 === e2); // might be false!
+console.log(e1.normalize() === e2.normalize()); // true
+
+// Check if string contains only ASCII
+const isAscii = (str) => /^[\x00-\x7F]*$/.test(str);
+console.log(isAscii("Hello")); // true
+console.log(isAscii("Héllo")); // false</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="practical-examples">Practical Examples</h2>
+                    <p>Common string manipulation tasks.</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" aria-label="Copy code">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Truncate text with ellipsis
+function truncate(str, maxLength) {
+    if (str.length <= maxLength) return str;
+    return str.slice(0, maxLength - 3) + "...";
+}
+console.log(truncate("Hello World", 8)); // "Hello..."
+
+// Count words
+function wordCount(str) {
+    return str.trim().split(/\s+/).filter(Boolean).length;
+}
+console.log(wordCount("Hello   World  ")); // 2
+
+// Validate email (basic)
+function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+console.log(isValidEmail("test@example.com")); // true
+
+// Mask sensitive data
+function maskEmail(email) {
+    const [user, domain] = email.split("@");
+    const masked = user[0] + "*".repeat(user.length - 2) + user.slice(-1);
+    return `${masked}@${domain}`;
+}
+console.log(maskEmail("john.doe@example.com")); // "j******e@example.com"
+
+// camelCase to kebab-case
+function camelToKebab(str) {
+    return str.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase();
+}
+console.log(camelToKebab("backgroundColor")); // "background-color"
+
+// kebab-case to camelCase
+function kebabToCamel(str) {
+    return str.replace(/-([a-z])/g, (_, char) => char.toUpperCase());
+}
+console.log(kebabToCamel("background-color")); // "backgroundColor"
+
+// Extract initials
+function getInitials(name) {
+    return name
+        .split(" ")
+        .map(word => word[0])
+        .join("")
+        .toUpperCase();
+}
+console.log(getInitials("John Doe")); // "JD"
+
+// Remove HTML tags
+function stripTags(html) {
+    return html.replace(/<[^>]*>/g, "");
+}
+console.log(stripTags("<p>Hello <b>World</b></p>")); // "Hello World"
+
+// Highlight search term
+function highlight(text, term) {
+    const regex = new RegExp(`(${term})`, "gi");
+    return text.replace(regex, "<mark>$1</mark>");
+}
+console.log(highlight("Hello World", "world"));
+// "Hello <mark>World</mark>"</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="summary">Summary</h2>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <h4>Template Literals</h4>
+                            <p>Use backticks for interpolation: <code>`Hello ${name}`</code></p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Searching</h4>
+                            <p><code>includes()</code>, <code>startsWith()</code>, <code>indexOf()</code></p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Extracting</h4>
+                            <p>Use <code>slice(start, end)</code> for substrings</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Transforming</h4>
+                            <p><code>replace()</code>, <code>toUpperCase()</code>, <code>toLowerCase()</code></p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Split/Join</h4>
+                            <p><code>split()</code> to array, <code>join()</code> to string</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Trim/Pad</h4>
+                            <p><code>trim()</code>, <code>padStart()</code>, <code>padEnd()</code></p>
+                        </div>
+                    </div>
+                
+
+                <nav class="topic-nav">
+                    <a href="07-array-methods.html" class="topic-nav-link prev">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                        <div>
+                            <span class="nav-label">Previous</span>
+                            <span class="nav-title">Array Methods</span>
+                        </div>
+                    </a>
+                    <a href="09-oop-basics.html" class="topic-nav-link next">
+                        <div>
+                            <span class="nav-label">Next</span>
+                            <span class="nav-title">OOP Basics</span>
+                        </div>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </a>
+                </nav>
+            
+        </main>
+
+        <!-- Sidebar: Table of Contents -->
+        <aside class="topic-sidebar">
+            <div class="toc">
+                <div class="toc-title">On This Page</div>
+                <ul class="toc-list">
+                    <li><a href="#string-basics">String Basics</a></li>
+                    <li><a href="#template-literals">Template Literals</a></li>
+                    <li><a href="#searching">Searching Strings</a></li>
+                    <li><a href="#extracting">Extracting Substrings</a></li>
+                    <li><a href="#transforming">Transforming Strings</a></li>
+                    <li><a href="#trimming-padding">Trimming & Padding</a></li>
+                    <li><a href="#splitting-joining">Splitting & Joining</a></li>
+                    <li><a href="#comparing">Comparing Strings</a></li>
+                    <li><a href="#unicode">Unicode & Special Chars</a></li>
+                    <li><a href="#practical-examples">Practical Examples</a></li>
+                    <li><a href="#summary">Summary</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <span>JavaScript Guide</span>
+                </div>
+                <p class="footer-text">A comprehensive learning resource for JavaScript developers.</p>
+            </div>
+            <div class="footer-bottom">
+                <p>Built for learning. Open source and free to use.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/prism.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Guide - Complete Beginner to Advanced</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/prism-light.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                <span>JS Guide</span>
+            </a>
+            <div class="nav-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" id="search-input" placeholder="Search topics...">
+            </div>
+            <div class="nav-links">
+                <a href="#foundations" class="nav-link">Foundations</a>
+                <a href="#intermediate" class="nav-link">Intermediate</a>
+                <a href="#advanced" class="nav-link">Advanced</a>
+                <a href="#expert" class="nav-link">Expert</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Complete Learning Path</div>
+            <h1>Master JavaScript</h1>
+            <p class="hero-subtitle">A comprehensive guide from beginner fundamentals to advanced concepts. Learn modern JavaScript with detailed explanations, practical examples, and hands-on exercises.</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">24</span>
+                    <span class="stat-label">Topics</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">200+</span>
+                    <span class="stat-label">Examples</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">4</span>
+                    <span class="stat-label">Skill Levels</span>
+                </div>
+            </div>
+            <a href="#foundations" class="hero-cta">
+                Start Learning
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                </svg>
+            </a>
+        </div>
+        <div class="hero-code">
+            <div class="code-window">
+                <div class="code-header">
+                    <span class="code-dot"></span>
+                    <span class="code-dot"></span>
+                    <span class="code-dot"></span>
+                    <span class="code-title">welcome.js</span>
+                </div>
+                <pre><code class="language-javascript">// Welcome to JavaScript!
+const greeting = "Hello, Developer!";
+
+function startLearning(topic) {
+    console.log(`Let's master ${topic}`);
+    return {
+        progress: 0,
+        status: "ready"
+    };
+}
+
+const journey = startLearning("JavaScript");
+console.log(greeting);</code></pre>
+            </div>
+        </div>
+    </header>
+
+    <!-- Learning Path Overview -->
+    <section class="path-overview">
+        <div class="container">
+            <h2 class="section-title">Learning Path</h2>
+            <p class="section-subtitle">Progress through four carefully structured phases, each building upon the previous</p>
+            
+            <div class="path-cards">
+                <div class="path-card" data-phase="1">
+                    <div class="path-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                        </svg>
+                    </div>
+                    <div class="path-phase">Phase 1</div>
+                    <h3>Foundations</h3>
+                    <p>Core syntax, variables, data types, control flow, and basic functions</p>
+                    <span class="path-topics">5 Topics</span>
+                </div>
+
+                <div class="path-card" data-phase="2">
+                    <div class="path-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                        </svg>
+                    </div>
+                    <div class="path-phase">Phase 2</div>
+                    <h3>Intermediate</h3>
+                    <p>Advanced functions, array methods, OOP, async programming, and DOM</p>
+                    <span class="path-topics">5 Topics</span>
+                </div>
+
+                <div class="path-card" data-phase="3">
+                    <div class="path-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    </div>
+                    <div class="path-phase">Phase 3</div>
+                    <h3>Advanced</h3>
+                    <p>ES6+ features, functional programming, design patterns, and performance</p>
+                    <span class="path-topics">6 Topics</span>
+                </div>
+
+                <div class="path-card" data-phase="4">
+                    <div class="path-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2v4"></path>
+                            <path d="m6.8 14-3.5 2"></path>
+                            <path d="m20.7 16-3.5-2"></path>
+                            <path d="M6.8 10 3.3 8"></path>
+                            <path d="m20.7 8-3.5 2"></path>
+                            <circle cx="12" cy="12" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div class="path-phase">Phase 4</div>
+                    <h3>Expert</h3>
+                    <p>Engine internals, metaprogramming, testing, security, and build tools</p>
+                    <span class="path-topics">8 Topics</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Phase 1: Foundations -->
+    <section id="foundations" class="topics-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge phase-1">Phase 1</div>
+                <h2 class="section-title">Foundations</h2>
+                <p class="section-subtitle">Build a solid understanding of JavaScript fundamentals</p>
+            </div>
+
+            <div class="topics-grid">
+                <a href="topics/01-introduction.html" class="topic-card">
+                    <div class="topic-number">01</div>
+                    <div class="topic-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 16v-4"></path>
+                            <path d="M12 8h.01"></path>
+                        </svg>
+                    </div>
+                    <h3>Introduction & Setup</h3>
+                    <p>What is JavaScript, setting up your environment, and running your first code</p>
+                    <div class="topic-meta">
+                        <span class="topic-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            15 min
+                        </span>
+                        <span class="topic-level beginner">Beginner</span>
+                    </div>
+                </a>
+
+                <a href="topics/02-basic-syntax.html" class="topic-card">
+                    <div class="topic-number">02</div>
+                    <div class="topic-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="4 17 10 11 4 5"></polyline>
+                            <line x1="12" y1="19" x2="20" y2="19"></line>
+                        </svg>
+                    </div>
+                    <h3>Basic Syntax & Fundamentals</h3>
+                    <p>Variables, data types, operators, and the building blocks of JavaScript</p>
+                    <div class="topic-meta">
+                        <span class="topic-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            30 min
+                        </span>
+                        <span class="topic-level beginner">Beginner</span>
+                    </div>
+                </a>
+
+                <a href="topics/03-control-flow.html" class="topic-card">
+                    <div class="topic-number">03</div>
+                    <div class="topic-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Control Flow</h3>
+                    <p>Conditionals, loops, and controlling the execution of your code</p>
+                    <div class="topic-meta">
+                        <span class="topic-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            25 min
+                        </span>
+                        <span class="topic-level beginner">Beginner</span>
+                    </div>
+                </a>
+
+                <a href="topics/04-functions-basics.html" class="topic-card">
+                    <div class="topic-number">04</div>
+                    <div class="topic-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                            <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                            <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                        </svg>
+                    </div>
+                    <h3>Functions Basics</h3>
+                    <p>Declaring functions, parameters, return values, and scope fundamentals</p>
+                    <div class="topic-meta">
+                        <span class="topic-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            30 min
+                        </span>
+                        <span class="topic-level beginner">Beginner</span>
+                    </div>
+                </a>
+
+                <a href="topics/05-data-structures.html" class="topic-card">
+                    <div class="topic-number">05</div>
+                    <div class="topic-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        </svg>
+                    </div>
+                    <h3>Data Structures</h3>
+                    <p>Arrays, objects, and organizing your data effectively</p>
+                    <div class="topic-meta">
+                        <span class="topic-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            35 min
+                        </span>
+                        <span class="topic-level beginner">Beginner</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Phase 2: Intermediate -->
+    <section id="intermediate" class="topics-section alt-bg">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge phase-2">Phase 2</div>
+                <h2 class="section-title">Intermediate</h2>
+                <p class="section-subtitle">Deepen your skills with more complex concepts</p>
+            </div>
+
+            <div class="topics-grid">
+                <a href="topics/06-advanced-functions.html" class="topic-card">
+                    <div class="topic-number">06</div>
+                    <div class="topic-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"></path>
+                        </svg>
+                    </div>
+                    <h3>Advanced Functions</h3>
+                    <p>Closures, callbacks, higher-order functions, and IIFE patterns</p>
+                    <div class="topic-meta">
+                        <span class="topic-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            45 min
+                        </span>
+                        <span class="topic-level intermediate">Intermediate</span>
+                    </div>
+                </a>
+
+                <a href="topics/07-array-methods.html" class="topic-card">
+                    <div class="topic-number">07</div>
+                    <div class="topic-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="8" y1="6" x2="21" y2="6"></line>
+                            <line x1="8" y1="12" x2="21" y2="12"></line>
+                            <line x1="8" y1="18" x2="21" y2="18"></line>
+                            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                        </svg>
+                    </div>
+                    <h3>Array Methods</h3>
+                    <p>map, filter, reduce, and powerful array transformations</p>
+                    <div class="topic-meta">
+                        <span class="topic-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            40 min
+                        </span>
+                        <span class="topic-level intermediate">Intermediate</span>
+                    </div>
+                </a>
+
+                <a href="topics/08-string-methods.html" class="topic-card">
+                    <div class="topic-number">08</div>
+                    <div class="topic-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="4 17 10 11 4 5"></polyline>
+                            <line x1="12" y1="19" x2="20" y2="19"></line>
+                        </svg>
+                    </div>
+                    <h3>String Methods</h3>
+                    <p>String manipulation, template literals, and useful string methods</p>
+                    <div class="topic-meta">
+                        <span class="topic-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            50 min
+                        </span>
+                        <span class="topic-level intermediate">Intermediate</span>
+                    </div>
+                </a>
+
+                <a href="topics/09-oop-basics.html" class="topic-card">
+                    <div class="topic-number">09</div>
+                    <div class="topic-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                    </div>
+                    <h3>Object-Oriented Programming</h3>
+                    <p>Classes, prototypes, inheritance, and OOP basics in JavaScript</p>
+                    <div class="topic-meta">
+                        <span class="topic-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            55 min
+                        </span>
+                        <span class="topic-level intermediate">Intermediate</span>
+                    </div>
+                </a>
+
+                <a href="topics/10-error-handling.html" class="topic-card">
+                    <div class="topic-number">10</div>
+                    <div class="topic-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </div>
+                    <h3>Error Handling</h3>
+                    <p>Try-catch, custom errors, and handling errors gracefully</p>
+                    <div class="topic-meta">
+                        <span class="topic-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            45 min
+                        </span>
+                        <span class="topic-level intermediate">Intermediate</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Phase 3: Advanced -->
+    <section id="advanced" class="topics-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge phase-3">Phase 3</div>
+                <h2 class="section-title">Advanced</h2>
+                <p class="section-subtitle">Master complex patterns and modern JavaScript features</p>
+            </div>
+
+            <div class="topics-grid">
+                <a href="topics/11-async-javascript.html" class="topic-card">
+                    <div class="topic-number">11</div>
+                    <div class="topic-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <polyline points="1 20 1 14 7 14"></polyline>
+                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                        </svg>
+                    </div>
+                    <h3>Asynchronous JavaScript</h3>
+                    <p>Callbacks, Promises, async/await, and handling async operations</p>
+                    <div class="topic-meta">
+                        <span class="topic-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            50 min
+                        </span>
+                        <span class="topic-level advanced">Advanced</span>
+                    </div>
+                </a>
+
+                <a href="topics/12-dom-basics.html" class="topic-card">
+                    <div class="topic-number">12</div>
+                    <div class="topic-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="3" y1="9" x2="21" y2="9"></line>
+                            <line x1="9" y1="21" x2="9" y2="9"></line>
+                        </svg>
+                    </div>
+                    <h3>DOM Basics</h3>
+                    <p>Selecting elements, modifying content, and creating interactive pages</p>
+                    <div class="topic-meta">
+                        <span class="topic-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            55 min
+                        </span>
+                        <span class="topic-level advanced">Advanced</span>
+                    </div>
+                </a>
+
+                <a href="topics/13-events-deep-dive.html" class="topic-card">
+                    <div class="topic-number">13</div>
+                    <div class="topic-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+                            <path d="M9 18h6"></path>
+                            <path d="M10 22h4"></path>
+                        </svg>
+                    </div>
+                    <h3>Events Deep Dive</h3>
+                    <p>Event handling, bubbling, capturing, delegation, and custom events</p>
+                    <div class="topic-meta">
+                        <span class="topic-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            45 min
+                        </span>
+                        <span class="topic-level advanced">Advanced</span>
+                    </div>
+                </a>
+
+                <a href="topics/14-browser-apis.html" class="topic-card">
+                    <div class="topic-number">14</div>
+                    <div class="topic-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                    </div>
+                    <h3>Browser APIs</h3>
+                    <p>Storage, geolocation, notifications, and browser capabilities</p>
+                    <div class="topic-meta">
+                        <span class="topic-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            50 min
+                        </span>
+                        <span class="topic-level advanced">Advanced</span>
+                    </div>
+                </a>
+
+                <a href="topics/15-es6-features.html" class="topic-card">
+                    <div class="topic-number">15</div>
+                    <div class="topic-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                    </div>
+                    <h3>ES6+ Features</h3>
+                    <p>Modern JavaScript features including destructuring, modules, and more</p>
+                    <div class="topic-meta">
+                        <span class="topic-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            40 min
+                        </span>
+                        <span class="topic-level advanced">Advanced</span>
+                    </div>
+                </a>
+
+                <a href="topics/16-modules.html" class="topic-card">
+                    <div class="topic-number">16</div>
+                    <div class="topic-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        </svg>
+                    </div>
+                    <h3>Modules</h3>
+                    <p>ES6 modules, import/export, and organizing your codebase</p>
+                    <div class="topic-meta">
+                        <span class="topic-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            45 min
+                        </span>
+                        <span class="topic-level advanced">Advanced</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Phase 4: Expert -->
+    <section id="expert" class="topics-section alt-bg">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge phase-4">Phase 4</div>
+                <h2 class="section-title">Expert</h2>
+                <p class="section-subtitle">Deep dive into JavaScript internals and professional practices</p>
+            </div>
+
+            <div class="topics-grid">
+                <a href="topics/17-json-api.html" class="topic-card">
+                    <div class="topic-number">17</div>
+                    <div class="topic-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                    </div>
+                    <h3>JSON & APIs</h3>
+                    <p>Working with JSON data, Fetch API, and making HTTP requests</p>
+                    <div class="topic-meta">
+                        <span class="topic-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            60 min
+                        </span>
+                        <span class="topic-level expert">Expert</span>
+                    </div>
+                </a>
+
+                <a href="topics/18-regex.html" class="topic-card">
+                    <div class="topic-number">18</div>
+                    <div class="topic-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Regular Expressions</h3>
+                    <p>Pattern matching, groups, and practical regex in JavaScript</p>
+                    <div class="topic-meta">
+                        <span class="topic-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            55 min
+                        </span>
+                        <span class="topic-level expert">Expert</span>
+                    </div>
+                </a>
+
+                <a href="topics/19-debugging.html" class="topic-card">
+                    <div class="topic-number">19</div>
+                    <div class="topic-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <h3>Debugging</h3>
+                    <p>Debugging techniques, DevTools, breakpoints, and troubleshooting</p>
+                    <div class="topic-meta">
+                        <span class="topic-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            50 min
+                        </span>
+                        <span class="topic-level expert">Expert</span>
+                    </div>
+                </a>
+
+                <a href="topics/20-testing.html" class="topic-card">
+                    <div class="topic-number">20</div>
+                    <div class="topic-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Testing</h3>
+                    <p>Unit testing, TDD, Jest, and ensuring code quality</p>
+                    <div class="topic-meta">
+                        <span class="topic-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            45 min
+                        </span>
+                        <span class="topic-level expert">Expert</span>
+                    </div>
+                </a>
+
+                <a href="topics/21-performance.html" class="topic-card">
+                    <div class="topic-number">21</div>
+                    <div class="topic-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                        </svg>
+                    </div>
+                    <h3>Performance Optimization</h3>
+                    <p>Memory management, debouncing, throttling, and performance tips</p>
+                    <div class="topic-meta">
+                        <span class="topic-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            55 min
+                        </span>
+                        <span class="topic-level expert">Expert</span>
+                    </div>
+                </a>
+
+                <a href="topics/22-design-patterns.html" class="topic-card">
+                    <div class="topic-number">22</div>
+                    <div class="topic-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                    </div>
+                    <h3>Design Patterns</h3>
+                    <p>Module, factory, observer, singleton, and common JS patterns</p>
+                    <div class="topic-meta">
+                        <span class="topic-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            50 min
+                        </span>
+                        <span class="topic-level expert">Expert</span>
+                    </div>
+                </a>
+
+                <a href="topics/23-security.html" class="topic-card">
+                    <div class="topic-number">23</div>
+                    <div class="topic-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </div>
+                    <h3>Security</h3>
+                    <p>XSS, CSRF, input validation, and secure coding practices</p>
+                    <div class="topic-meta">
+                        <span class="topic-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            45 min
+                        </span>
+                        <span class="topic-level expert">Expert</span>
+                    </div>
+                </a>
+
+                <a href="topics/24-build-tools.html" class="topic-card">
+                    <div class="topic-number">24</div>
+                    <div class="topic-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        </svg>
+                    </div>
+                    <h3>Build Tools</h3>
+                    <p>NPM, Webpack, Vite, bundling, and modern build systems</p>
+                    <div class="topic-meta">
+                        <span class="topic-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            50 min
+                        </span>
+                        <span class="topic-level expert">Expert</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <span>JavaScript Guide</span>
+                </div>
+                <p class="footer-text">A comprehensive learning resource for JavaScript developers.</p>
+                <div class="footer-links">
+                    <a href="#foundations">Foundations</a>
+                    <a href="#intermediate">Intermediate</a>
+                    <a href="#advanced">Advanced</a>
+                    <a href="#expert">Expert</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Built for learning. Open source and free to use.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/prism.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
