@@ -63,7 +63,7 @@
                         <circle cx="12" cy="12" r="10"></circle>
                         <polyline points="12 6 12 12 16 14"></polyline>
                     </svg>
-                    25 min read
+                    40 min read
                 </span>
                 <span class="topic-level beginner">Beginner</span>
             </div>
@@ -248,6 +248,79 @@ const greeting = user ? `Hello, ${user.name}` : "Hello, guest";
 const discount = isPremium ? 0.2 : 0;</code></pre>
             </div>
 
+            <h3 id="ternary-patterns">Advanced Ternary Patterns</h3>
+
+            <p>The ternary operator is powerful for inline conditionals, but use it wisely to maintain readability.</p>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">Ternary Patterns</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// Pattern 1: Default values with ternary
+const name = inputName ? inputName : "Anonymous";
+// Better with nullish coalescing:
+const name = inputName ?? "Anonymous";
+
+// Pattern 2: Conditional function calls
+const result = isAsync ? await fetchData() : getData();
+
+// Pattern 3: Conditional object properties
+const config = {
+    mode: isDev ? "development" : "production",
+    debug: isDev ? true : false,
+    apiUrl: isDev 
+        ? "http://localhost:3000" 
+        : "https://api.example.com"
+};
+
+// Pattern 4: Conditional array methods
+const items = shouldSort 
+    ? data.sort((a, b) => a.name.localeCompare(b.name))
+    : data;
+
+// Pattern 5: Conditional class names (common in React)
+const className = `button ${isActive ? "active" : ""} ${isDisabled ? "disabled" : ""}`.trim();
+
+// Pattern 6: Conditional JSX/template rendering
+const message = count === 0 
+    ? "No items"
+    : count === 1 
+        ? "1 item" 
+        : `${count} items`;
+
+// ❌ Avoid: Over-nested ternaries (hard to read)
+const result = a ? b ? c ? "abc" : "ab" : "a" : "none";
+
+// ✅ Better: Use if-else or switch for complex logic
+function getResult(a, b, c) {
+    if (!a) return "none";
+    if (!b) return "a";
+    if (!c) return "ab";
+    return "abc";
+}</code></pre>
+            </div>
+
+            <div class="info-box info">
+                <div class="info-box-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 16v-4"></path>
+                        <path d="M12 8h.01"></path>
+                    </svg>
+                </div>
+                <div class="info-box-content">
+                    <h4>When to Use Ternary</h4>
+                    <p>Use ternary for simple, inline conditionals. If you're nesting more than 2 levels or the logic is complex, switch to if-else for better readability.</p>
+                </div>
+            </div>
+
             <h3 id="switch-statement">switch Statement</h3>
             
             <p>Use <code>switch</code> when comparing one value against many possible matches. Cleaner than many else-if chains.</p>
@@ -317,6 +390,86 @@ console.log(`A ${fruit} is ${color}`); // "A apple is red"</code></pre>
                 <div class="info-box-content">
                     <h4>Don't Forget break!</h4>
                     <p>Without <code>break</code>, execution "falls through" to the next case. This is sometimes useful, but usually a bug if unintentional.</p>
+                </div>
+            </div>
+
+            <h3 id="switch-vs-if">switch vs if-else: When to Use Which</h3>
+
+            <p>Both constructs can handle multiple conditions, but they have different strengths:</p>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">Comparison</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// ✅ Use switch when:
+// - Comparing ONE variable against MULTIPLE exact values
+// - Cases are discrete values (not ranges)
+// - You need fall-through behavior
+
+switch (action) {
+    case "create":
+    case "add":  // Fall-through for similar actions
+        return handleCreate();
+    case "update":
+    case "edit":
+        return handleUpdate();
+    case "delete":
+    case "remove":
+        return handleDelete();
+    default:
+        return handleUnknown();
+}
+
+// ✅ Use if-else when:
+// - Comparing ranges or complex conditions
+// - Conditions involve multiple variables
+// - Using operators like >, <, >=, <=
+
+if (age < 13) {
+    return "child";
+} else if (age < 20) {
+    return "teenager";  
+} else if (age < 65) {
+    return "adult";
+} else {
+    return "senior";
+}
+
+// ❌ switch can't easily do range checks:
+// switch (age) { case < 13: ... }  // INVALID!
+
+// ✅ Modern alternative: Object lookup (often fastest)
+const actions = {
+    create: handleCreate,
+    add: handleCreate,
+    update: handleUpdate,
+    edit: handleUpdate,
+    delete: handleDelete,
+    remove: handleDelete
+};
+
+const handler = actions[action] || handleUnknown;
+handler();</code></pre>
+            </div>
+
+            <div class="info-box info">
+                <div class="info-box-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 16v-4"></path>
+                        <path d="M12 8h.01"></path>
+                    </svg>
+                </div>
+                <div class="info-box-content">
+                    <h4>Performance Note</h4>
+                    <p>For most cases, performance difference is negligible. Object lookups are O(1) and often fastest for string/number keys. Choose based on <strong>readability</strong> first, then optimize if profiling shows a bottleneck.</p>
                 </div>
             </div>
 
@@ -631,6 +784,190 @@ for (let i = 0; i < 3; i++) {
 }</code></pre>
             </div>
 
+            <!-- Section: Loop Optimization -->
+            <h2 id="loop-optimization">Loop Optimization Tips</h2>
+
+            <p>For most code, loop performance isn't a concern. But when processing large datasets, these optimizations can make a significant difference:</p>
+
+            <h3>Cache Array Length</h3>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">Length Caching</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">const largeArray = new Array(1000000).fill(0);
+
+// ❌ Recalculates length each iteration
+for (let i = 0; i < largeArray.length; i++) {
+    // process
+}
+
+// ✅ Cache length (minor but measurable improvement)
+for (let i = 0, len = largeArray.length; i < len; i++) {
+    // process
+}
+
+// ✅ Or use for...of (handles it internally)
+for (const item of largeArray) {
+    // process
+}</code></pre>
+            </div>
+
+            <h3>Avoid Work Inside Loops</h3>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">Loop Work Optimization</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// ❌ Repeatedly accessing DOM
+for (let i = 0; i < items.length; i++) {
+    document.getElementById("container").appendChild(
+        createItem(items[i])
+    );
+}
+
+// ✅ Cache DOM reference outside loop
+const container = document.getElementById("container");
+for (let i = 0; i < items.length; i++) {
+    container.appendChild(createItem(items[i]));
+}
+
+// ✅ Even better: Build fragment, insert once
+const fragment = document.createDocumentFragment();
+for (const item of items) {
+    fragment.appendChild(createItem(item));
+}
+container.appendChild(fragment);
+
+// ❌ Unnecessary calculations inside loop
+for (let i = 0; i < arr.length; i++) {
+    const factor = Math.sqrt(baseValue) * coefficient;
+    result[i] = arr[i] * factor;
+}
+
+// ✅ Calculate constants outside
+const factor = Math.sqrt(baseValue) * coefficient;
+for (let i = 0; i < arr.length; i++) {
+    result[i] = arr[i] * factor;
+}</code></pre>
+            </div>
+
+            <h3>Choose the Right Loop</h3>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">Loop Selection</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">const arr = [1, 2, 3, 4, 5];
+
+// Performance ranking (generally):
+// 1. Traditional for loop - fastest
+// 2. for...of - very close, more readable
+// 3. forEach - slightly slower, functional style
+// 4. for...in - slowest, not for arrays!
+
+// ✅ Use traditional for when you need index manipulation
+for (let i = arr.length - 1; i >= 0; i--) {
+    // Reverse iteration
+}
+
+// ✅ Use for...of for clean iteration
+for (const item of arr) {
+    // Most readable for simple iteration
+}
+
+// ✅ Use forEach for side effects
+arr.forEach((item, index) => {
+    console.log(`${index}: ${item}`);
+});
+
+// ✅ Use map/filter/reduce for transformations
+const doubled = arr.map(x => x * 2);
+const evens = arr.filter(x => x % 2 === 0);
+const sum = arr.reduce((acc, x) => acc + x, 0);
+
+// ❌ Don't use for...in with arrays
+for (const i in arr) {
+    // i is a string, not a number!
+    // Also iterates inherited properties
+}</code></pre>
+            </div>
+
+            <h3>Early Exit Strategies</h3>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">Early Exit</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// ✅ Use break to exit early when found
+function findUser(users, id) {
+    for (const user of users) {
+        if (user.id === id) {
+            return user; // Exit immediately
+        }
+    }
+    return null;
+}
+
+// ✅ Use array methods with early exit
+const found = users.find(user => user.id === id);
+const exists = users.some(user => user.id === id);
+
+// ✅ For validation, exit on first failure
+function validateAll(items) {
+    for (const item of items) {
+        if (!isValid(item)) {
+            return false; // Don't check rest
+        }
+    }
+    return true;
+}
+
+// Same with every()
+const allValid = items.every(isValid);</code></pre>
+            </div>
+
+            <div class="info-box success">
+                <div class="info-box-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                </div>
+                <div class="info-box-content">
+                    <h4>The Golden Rule</h4>
+                    <p>Write readable code first. Only optimize loops when profiling shows they're a bottleneck. Premature optimization is the root of all evil! 99% of the time, <code>for...of</code> or array methods are the right choice.</p>
+                </div>
+            </div>
+
             <!-- Section: Summary -->
             <h2 id="summary">Summary</h2>
 
@@ -638,14 +975,17 @@ for (let i = 0; i < 3; i++) {
 
             <ul>
                 <li><strong>if/else:</strong> Make decisions based on conditions</li>
-                <li><strong>Ternary operator:</strong> Concise conditional expressions</li>
-                <li><strong>switch:</strong> Compare one value against many possibilities</li>
-                <li><strong>for loop:</strong> Repeat a known number of times</li>
+                <li><strong>Ternary operator:</strong> Concise conditional expressions; avoid deep nesting</li>
+                <li><strong>switch:</strong> Compare one value against many exact matches</li>
+                <li><strong>switch vs if-else:</strong> Use switch for exact values, if-else for ranges/complex conditions</li>
+                <li><strong>for loop:</strong> Repeat a known number of times with full control</li>
                 <li><strong>while loop:</strong> Repeat while a condition is true</li>
                 <li><strong>do...while:</strong> Run at least once, then check condition</li>
-                <li><strong>for...of:</strong> Modern way to iterate over arrays</li>
-                <li><strong>for...in:</strong> Iterate over object keys</li>
+                <li><strong>for...of:</strong> Modern way to iterate over arrays (recommended)</li>
+                <li><strong>for...in:</strong> Iterate over object keys (not for arrays)</li>
                 <li><strong>break/continue:</strong> Exit loops or skip iterations</li>
+                <li><strong>Labeled statements:</strong> Control nested loops with precision</li>
+                <li><strong>Loop optimization:</strong> Cache length, avoid work inside loops, exit early</li>
             </ul>
 
             <div class="info-box success">
@@ -697,7 +1037,9 @@ for (let i = 0; i < 3; i++) {
                     <li><a href="#if-else">if...else</a></li>
                     <li><a href="#else-if">else if</a></li>
                     <li><a href="#ternary-operator">Ternary Operator</a></li>
+                    <li><a href="#ternary-patterns">Ternary Patterns</a></li>
                     <li><a href="#switch-statement">switch Statement</a></li>
+                    <li><a href="#switch-vs-if">switch vs if-else</a></li>
                     <li><a href="#loops">Loops</a></li>
                     <li><a href="#for-loop">for Loop</a></li>
                     <li><a href="#while-loop">while Loop</a></li>
@@ -706,6 +1048,7 @@ for (let i = 0; i < 3; i++) {
                     <li><a href="#for-in-loop">for...in Loop</a></li>
                     <li><a href="#break-continue">break & continue</a></li>
                     <li><a href="#labeled-statements">Labeled Statements</a></li>
+                    <li><a href="#loop-optimization">Loop Optimization</a></li>
                     <li><a href="#summary">Summary</a></li>
                 </ul>
             </div>

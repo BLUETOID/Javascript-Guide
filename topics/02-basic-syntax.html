@@ -63,7 +63,7 @@
                         <circle cx="12" cy="12" r="10"></circle>
                         <polyline points="12 6 12 12 16 14"></polyline>
                     </svg>
-                    30 min read
+                    45 min read
                 </span>
                 <span class="topic-level beginner">Beginner</span>
             </div>
@@ -250,6 +250,301 @@ let π = 3.14159;             // Unicode symbols work too
 const MAX_SIZE = 100;        // UPPER_SNAKE_CASE for constants
 let userAge = 25;            // camelCase for variables
 let isActive = true;         // prefix booleans with is/has/can</code></pre>
+            </div>
+
+            <h3 id="naming-best-practices">Naming Best Practices</h3>
+
+            <p>Good variable names make your code self-documenting. Follow these conventions used by professional developers:</p>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">Naming Conventions by Type</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// 1. Variables and Functions: camelCase
+let userName = "john_doe";
+let totalPrice = 99.99;
+function calculateTax(amount) { /* ... */ }
+function getUserById(id) { /* ... */ }
+
+// 2. Constants: UPPER_SNAKE_CASE
+const API_BASE_URL = "https://api.example.com";
+const MAX_RETRY_ATTEMPTS = 3;
+const DEFAULT_TIMEOUT_MS = 5000;
+
+// 3. Classes: PascalCase
+class UserAccount { /* ... */ }
+class ShoppingCart { /* ... */ }
+class PaymentProcessor { /* ... */ }
+
+// 4. Boolean variables: is/has/can/should prefix
+let isLoggedIn = true;
+let hasPermission = false;
+let canEdit = true;
+let shouldUpdate = false;
+
+// 5. Arrays: plural nouns
+let users = [];
+let productItems = [];
+let selectedColors = [];
+
+// 6. Functions: verb + noun (action-oriented)
+function fetchUserData() { /* ... */ }
+function validateEmail(email) { /* ... */ }
+function sendNotification(message) { /* ... */ }
+
+// 7. Event handlers: handle + EventName
+function handleClick(event) { /* ... */ }
+function handleFormSubmit(event) { /* ... */ }
+function handleMouseEnter(event) { /* ... */ }
+
+// 8. Private members (convention): underscore prefix
+class User {
+    _password = "";  // Indicates "private" (convention only)
+    #reallyPrivate;  // Actually private (ES2022)
+}</code></pre>
+            </div>
+
+            <h3 id="reserved-words">Reserved Words</h3>
+
+            <p>JavaScript has reserved keywords that cannot be used as variable names. These words have special meaning in the language:</p>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">Reserved Keywords</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// ❌ These will cause errors if used as variable names:
+
+// Control flow
+// break, case, catch, continue, default, do, else, finally,
+// for, if, return, switch, throw, try, while
+
+// Declaration
+// class, const, function, let, var
+
+// Values
+// false, null, true
+
+// Operators
+// delete, in, instanceof, new, typeof, void
+
+// Other
+// debugger, export, extends, import, super, this, with
+
+// ❌ Also reserved for future use:
+// await, enum, implements, interface, package, private,
+// protected, public, static, yield
+
+// ✅ These are NOT reserved and can be used (but avoid them):
+let undefined = 5;  // Works but terrible idea!
+let NaN = "hello";  // Works but confusing!
+let Infinity = 42;  // Works but please don't!</code></pre>
+            </div>
+
+            <div class="info-box warning">
+                <div class="info-box-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                </div>
+                <div class="info-box-content">
+                    <h4>Avoid Shadowing Built-ins</h4>
+                    <p>While you technically CAN use names like <code>name</code>, <code>length</code>, or <code>status</code>, they may conflict with browser properties. Be specific: use <code>userName</code> instead of <code>name</code>.</p>
+                </div>
+            </div>
+
+            <!-- Section: Semicolons -->
+            <h2 id="semicolons">The Semicolon Debate</h2>
+
+            <p>In JavaScript, semicolons are technically optional in many cases due to Automatic Semicolon Insertion (ASI). However, this feature can cause unexpected bugs.</p>
+
+            <h3>How ASI Works</h3>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">Automatic Semicolon Insertion</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// JavaScript automatically inserts semicolons in these cases:
+
+// 1. At the end of lines before a line terminator
+let a = 1
+let b = 2
+// Becomes: let a = 1; let b = 2;
+
+// 2. After return, throw, break, continue with line break
+function getName() {
+    return
+    "John"  // ASI inserts semicolon after return!
+}
+console.log(getName()); // undefined (not "John"!)
+
+// 3. Before closing braces
+function test() {
+    return true
+}  // ASI inserts semicolon before }</code></pre>
+            </div>
+
+            <h3>ASI Gotchas</h3>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">Common ASI Problems</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// ❌ Problem 1: Return statement with line break
+function getUser() {
+    return
+    {
+        name: "John",
+        age: 30
+    }
+}
+console.log(getUser()); // undefined!
+
+// ✅ Solution: Keep opening brace on same line
+function getUser() {
+    return {
+        name: "John",
+        age: 30
+    };
+}
+
+// ❌ Problem 2: IIFE after another statement
+const message = "Hello"
+(function() {
+    console.log("IIFE");
+})()
+// Error: "Hello" is not a function!
+
+// ✅ Solution: Use semicolons
+const message = "Hello";
+(function() {
+    console.log("IIFE");
+})();
+
+// ❌ Problem 3: Array after statement
+const a = 1
+[1, 2, 3].forEach(n => console.log(n))
+// Error: Cannot read property 'forEach' of undefined
+
+// ✅ Solution: Prefix with semicolon when needed
+const a = 1
+;[1, 2, 3].forEach(n => console.log(n))</code></pre>
+            </div>
+
+            <div class="info-box info">
+                <div class="info-box-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 16v-4"></path>
+                        <path d="M12 8h.01"></path>
+                    </svg>
+                </div>
+                <div class="info-box-content">
+                    <h4>Team Decision</h4>
+                    <p>Whether to use semicolons is a team/project decision. Many projects use tools like <strong>Prettier</strong> or <strong>ESLint</strong> to enforce a consistent style automatically. The most important thing is consistency within your codebase.</p>
+                </div>
+            </div>
+
+            <!-- Section: Code Style Guides -->
+            <h2 id="style-guides">Code Style Guides</h2>
+
+            <p>Professional teams follow code style guides to ensure consistent, readable code. Here are the most popular ones:</p>
+
+            <h3>Popular JavaScript Style Guides</h3>
+
+            <ul>
+                <li><strong><a href="https://github.com/airbnb/javascript" target="_blank" rel="noopener">Airbnb JavaScript Style Guide</a></strong> - The most popular, very comprehensive</li>
+                <li><strong><a href="https://google.github.io/styleguide/jsguide.html" target="_blank" rel="noopener">Google JavaScript Style Guide</a></strong> - Used at Google</li>
+                <li><strong><a href="https://standardjs.com/" target="_blank" rel="noopener">JavaScript Standard Style</a></strong> - No semicolons, minimal config</li>
+                <li><strong><a href="https://prettier.io/" target="_blank" rel="noopener">Prettier</a></strong> - Opinionated formatter (not a style guide, but enforces one)</li>
+            </ul>
+
+            <h3>Key Style Recommendations</h3>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">Common Style Rules</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// 1. Indentation: 2 spaces (common) or 4 spaces
+function example() {
+  const name = "John"; // 2-space indent
+}
+
+// 2. Quotes: Be consistent (single or double)
+const single = 'Hello';  // Airbnb prefers single
+const double = "Hello";  // Google allows both
+const template = `Hello ${name}`; // Template literals for interpolation
+
+// 3. Trailing commas: Help with cleaner git diffs
+const user = {
+  name: "John",
+  age: 30,  // Trailing comma
+};
+
+const colors = [
+  "red",
+  "green",
+  "blue",  // Trailing comma
+];
+
+// 4. Spacing around operators
+const sum = a + b;  // ✅ Spaces around operators
+const sum = a+b;    // ❌ Hard to read
+
+// 5. Spacing in objects
+const obj = { name: "John", age: 30 };  // ✅ Spaces after { and before }
+const obj = {name:"John",age:30};       // ❌ Cramped
+
+// 6. Function declarations
+// Named function
+function greet(name) {
+  return `Hello, ${name}!`;
+}
+
+// Arrow function for callbacks
+const numbers = [1, 2, 3];
+const doubled = numbers.map(n => n * 2);
+
+// 7. Max line length: 80-120 characters
+// Break long lines for readability
+const longString = "This is a very long string that " +
+  "spans multiple lines for better readability.";</code></pre>
             </div>
 
             <!-- Section: Data Types -->
@@ -730,6 +1025,185 @@ console.log("5" * "2");   // 10  (multiplication converts)
 console.log(true + true); // 2   (booleans become 1)</code></pre>
             </div>
 
+            <!-- Section: Type Coercion Deep Dive -->
+            <h2 id="type-coercion">Type Coercion Deep Dive</h2>
+
+            <p>Type coercion is JavaScript's automatic conversion of values from one type to another. Understanding it helps you avoid subtle bugs.</p>
+
+            <h3>String Coercion</h3>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">String Coercion Examples</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// The + operator with a string converts other operand to string
+console.log("Hello " + 42);        // "Hello 42"
+console.log("Value: " + true);     // "Value: true"
+console.log("Items: " + null);     // "Items: null"
+console.log("Count: " + undefined); // "Count: undefined"
+console.log("" + 123);             // "123"
+
+// Template literals also trigger string coercion
+const num = 42;
+console.log(`Number: ${num}`);     // "Number: 42"
+console.log(`Bool: ${true}`);      // "Bool: true"
+
+// Array to string
+console.log([1, 2, 3] + "");       // "1,2,3"
+console.log("Items: " + [1, 2]);   // "Items: 1,2"
+
+// Object to string (uses toString method)
+console.log({} + "");              // "[object Object]"
+console.log({name: "John"} + "");  // "[object Object]"</code></pre>
+            </div>
+
+            <h3>Number Coercion</h3>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">Number Coercion Examples</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// Math operators (except +) convert to numbers
+console.log("10" - 5);     // 5
+console.log("10" * "2");   // 20
+console.log("10" / 2);     // 5
+console.log("10" % 3);     // 1
+
+// Comparison operators
+console.log("10" > 5);     // true (string converted to number)
+console.log("10" > "5");   // false! (string comparison, "1" < "5")
+
+// Unary + operator converts to number
+console.log(+"42");        // 42
+console.log(+true);        // 1
+console.log(+false);       // 0
+console.log(+"");          // 0
+console.log(+null);        // 0
+console.log(+undefined);   // NaN
+console.log(+"hello");     // NaN
+
+// Boolean to number
+console.log(true * 10);    // 10
+console.log(false * 10);   // 0
+
+// null and undefined
+console.log(null * 10);    // 0 (null becomes 0)
+console.log(undefined * 10); // NaN (undefined becomes NaN)</code></pre>
+            </div>
+
+            <h3>Boolean Coercion</h3>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">Boolean Coercion (Truthy/Falsy)</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// FALSY values (convert to false):
+if (false) {}      // false
+if (0) {}          // false
+if (-0) {}         // false
+if (0n) {}         // false (BigInt zero)
+if ("") {}         // false (empty string)
+if (null) {}       // false
+if (undefined) {}  // false
+if (NaN) {}        // false
+
+// TRUTHY values (everything else converts to true):
+if (true) {}       // true
+if (1) {}          // true
+if (-1) {}         // true (any non-zero number)
+if ("hello") {}    // true (any non-empty string)
+if ("0") {}        // true! (string "0" is truthy)
+if ("false") {}    // true! (string "false" is truthy)
+if ([]) {}         // true! (empty array is truthy)
+if ({}) {}         // true! (empty object is truthy)
+if (function(){}) {} // true (functions are truthy)
+
+// Double NOT for explicit boolean conversion
+console.log(!!"hello");  // true
+console.log(!!"");       // false
+console.log(!!0);        // false
+console.log(!!1);        // true</code></pre>
+            </div>
+
+            <h3>Equality Coercion Gotchas</h3>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">== vs === Examples</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// Surprising == comparisons (all true!)
+console.log(0 == false);        // true
+console.log("" == false);       // true
+console.log(null == undefined); // true
+console.log("0" == false);      // true
+console.log([] == false);       // true
+console.log([[]] == 0);         // true
+console.log([1] == 1);          // true
+
+// Even more confusing
+console.log([] == ![]);         // true! (wat?)
+console.log([] == 0);           // true
+console.log([] == "");          // true
+
+// === avoids all this confusion
+console.log(0 === false);       // false
+console.log("" === false);      // false
+console.log(null === undefined); // false
+console.log([] === false);      // false
+
+// When to use == (rarely)
+// Only for null/undefined check:
+if (value == null) {
+    // Catches both null and undefined
+}
+// Same as:
+if (value === null || value === undefined) {
+    // More explicit but longer
+}</code></pre>
+            </div>
+
+            <div class="info-box warning">
+                <div class="info-box-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                </div>
+                <div class="info-box-content">
+                    <h4>The Golden Rule</h4>
+                    <p>Always use <code>===</code> and <code>!==</code> unless you have a specific reason to use <code>==</code>. Type coercion in comparisons is one of the most common sources of bugs in JavaScript.</p>
+                </div>
+            </div>
+
             <!-- Section: Comments -->
             <h2 id="comments">Comments</h2>
 
@@ -775,9 +1249,13 @@ let x = 5; // This comment explains the variable
 
             <ul>
                 <li><strong>Variables:</strong> Use <code>const</code> by default, <code>let</code> when values change, avoid <code>var</code></li>
+                <li><strong>Naming Conventions:</strong> camelCase for variables, UPPER_SNAKE_CASE for constants, PascalCase for classes</li>
+                <li><strong>Reserved Words:</strong> Keywords like <code>let</code>, <code>const</code>, <code>class</code>, <code>function</code> cannot be variable names</li>
+                <li><strong>Semicolons:</strong> Optional but recommended; be aware of ASI gotchas</li>
+                <li><strong>Style Guides:</strong> Follow team conventions (Airbnb, Google, StandardJS) for consistent code</li>
                 <li><strong>Data Types:</strong> String, Number, Boolean, undefined, null, Symbol, BigInt, and Object</li>
                 <li><strong>Operators:</strong> Arithmetic, comparison, logical, and assignment operators</li>
-                <li><strong>Type Conversion:</strong> How to convert between types explicitly and beware of implicit coercion</li>
+                <li><strong>Type Coercion:</strong> JavaScript automatically converts types; use <code>===</code> to avoid surprises</li>
                 <li><strong>Comments:</strong> Document your code with single-line and multi-line comments</li>
             </ul>
 
@@ -829,7 +1307,11 @@ let x = 5; // This comment explains the variable
                     <li><a href="#let-keyword">let Keyword</a></li>
                     <li><a href="#const-keyword">const Keyword</a></li>
                     <li><a href="#var-keyword">var Keyword</a></li>
-                    <li><a href="#naming-conventions">Naming Conventions</a></li>
+                    <li><a href="#naming-conventions">Naming Rules</a></li>
+                    <li><a href="#naming-best-practices">Naming Best Practices</a></li>
+                    <li><a href="#reserved-words">Reserved Words</a></li>
+                    <li><a href="#semicolons">Semicolons</a></li>
+                    <li><a href="#style-guides">Code Style Guides</a></li>
                     <li><a href="#data-types">Data Types</a></li>
                     <li><a href="#primitive-types">Primitive Types</a></li>
                     <li><a href="#typeof-operator">typeof Operator</a></li>
@@ -839,6 +1321,7 @@ let x = 5; // This comment explains the variable
                     <li><a href="#logical-operators">Logical</a></li>
                     <li><a href="#assignment-operators">Assignment</a></li>
                     <li><a href="#type-conversion">Type Conversion</a></li>
+                    <li><a href="#type-coercion">Type Coercion Deep Dive</a></li>
                     <li><a href="#comments">Comments</a></li>
                     <li><a href="#summary">Summary</a></li>
                 </ul>

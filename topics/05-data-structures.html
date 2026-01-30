@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -16,17 +16,22 @@
                     <polyline points="2 17 12 22 22 17"></polyline>
                     <polyline points="2 12 12 17 22 12"></polyline>
                 </svg>
-                JS Guide
+                <span>JS Guide</span>
             </a>
             <div class="nav-search">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="8"></circle>
                     <path d="m21 21-4.35-4.35"></path>
                 </svg>
-                <input type="text" placeholder="Search topics..." id="searchInput">
-                <div class="search-results" id="searchResults"></div>
+                <input type="text" id="search-input" placeholder="Search topics...">
             </div>
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+            <div class="nav-links">
+                <a href="../index.html#foundations" class="nav-link">Foundations</a>
+                <a href="../index.html#intermediate" class="nav-link">Intermediate</a>
+                <a href="../index.html#advanced" class="nav-link">Advanced</a>
+                <a href="../index.html#expert" class="nav-link">Expert</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="3" y1="12" x2="21" y2="12"></line>
                     <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -57,7 +62,7 @@
                         <circle cx="12" cy="12" r="10"></circle>
                         <polyline points="12 6 12 12 16 14"></polyline>
                     </svg>
-                    35 min read
+                    55 min read
                 </span>
                 <span class="topic-level beginner">Beginner</span>
             </div>
@@ -73,13 +78,14 @@
             <p>Arrays are ordered collections of values. They can hold any data type and are one of the most commonly used data structures in JavaScript.</p>
             
             <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Creating arrays
@@ -98,17 +104,18 @@ console.log(numbers); // Output: [1, 2, 3, 4, 5]</code></pre>
                 
 
                 
-                    <h2>Accessing Array Elements</h2>
+                    <h2 id="accessing-arrays">Accessing Array Elements</h2>
                     <p>Array elements are accessed using zero-based indices. The first element is at index 0, the second at index 1, and so on.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">const colors = ["red", "green", "blue", "yellow"];
@@ -139,18 +146,19 @@ console.log(colors); // Output: ["crimson", "green", "blue", "yellow"]</code></p
                 
 
                 
-                    <h2>Basic Array Methods</h2>
+                    <h2 id="array-methods-basic">Basic Array Methods</h2>
                     <p>JavaScript arrays come with many built-in methods for adding, removing, and manipulating elements.</p>
 
                     <h3>Adding Elements</h3>
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">const fruits = ["apple", "banana"];
@@ -175,13 +183,14 @@ console.log(colors); // ["red", "green", "blue"]</code></pre>
 
                     <h3>Removing Elements</h3>
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">const fruits = ["apple", "banana", "orange", "grape", "mango"];
@@ -210,13 +219,14 @@ console.log(numbers); // [1, 5]</code></pre>
 
                     <h3>Finding Elements</h3>
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">const fruits = ["apple", "banana", "orange", "banana", "grape"];
@@ -248,13 +258,14 @@ console.log(lastLarge); // 20</code></pre>
 
                     <h3>Other Useful Methods</h3>
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// slice() - Extract a portion (doesn't modify original)
@@ -296,17 +307,18 @@ console.log(numbers); // [10, 9, 5, 2, 1]</code></pre>
                 
 
                 
-                    <h2>Introduction to Objects</h2>
+                    <h2 id="objects-intro">Introduction to Objects</h2>
                     <p>Objects are collections of key-value pairs. They're used to store structured data and represent real-world entities with properties and behaviors.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Creating objects with object literal syntax
@@ -345,17 +357,18 @@ console.log(calculator.subtract(10, 4)); // 6</code></pre>
                 
 
                 
-                    <h2>Accessing Object Properties</h2>
+                    <h2 id="accessing-objects">Accessing Object Properties</h2>
                     <p>There are two ways to access object properties: dot notation and bracket notation.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">const person = {
@@ -400,17 +413,18 @@ console.log(data.user.name);  // Error: Cannot read property 'name' of null</cod
                 
 
                 
-                    <h2>Modifying Objects</h2>
+                    <h2 id="modifying-objects">Modifying Objects</h2>
                     <p>You can add, update, and delete properties from objects after they're created.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">const person = {
@@ -444,17 +458,18 @@ console.log(person.hasOwnProperty("name")); // true</code></pre>
                 
 
                 
-                    <h2>Object Methods</h2>
+                    <h2 id="object-methods">Object Methods</h2>
                     <p>JavaScript provides several useful methods for working with objects.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">const person = {
@@ -507,18 +522,19 @@ console.log(sealed); // { a: 100, b: 2 }</code></pre>
                 
 
                 
-                    <h2>Iterating Over Data Structures</h2>
+                    <h2 id="iterating">Iterating Over Data Structures</h2>
                     <p>There are multiple ways to iterate over arrays and objects in JavaScript.</p>
 
                     <h3>Iterating Arrays</h3>
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">const fruits = ["apple", "banana", "orange"];
@@ -549,13 +565,14 @@ for (const [index, fruit] of fruits.entries()) {
 
                     <h3>Iterating Objects</h3>
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">const person = {
@@ -596,18 +613,19 @@ Object.entries(person).forEach(([key, value]) => {
                 
 
                 
-                    <h2>Destructuring</h2>
+                    <h2 id="destructuring">Destructuring</h2>
                     <p>Destructuring is a convenient way to extract values from arrays and objects into separate variables.</p>
 
                     <h3>Array Destructuring</h3>
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">const colors = ["red", "green", "blue", "yellow"];
@@ -646,13 +664,14 @@ console.log(xCoord, yCoord); // 10 20</code></pre>
 
                     <h3>Object Destructuring</h3>
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">const person = {
@@ -704,17 +723,18 @@ greet(person); // "Hello John, you are 30 years old"</code></pre>
                 
 
                 
-                    <h2>Spread Operator</h2>
+                    <h2 id="spread-operator">Spread Operator</h2>
                     <p>The spread operator (<code>...</code>) expands arrays and objects into individual elements.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Spreading arrays
@@ -771,25 +791,517 @@ console.log(updated);
 // { name: "Widget", price: 15, inStock: true }</code></pre>
                     </div>
 
-                    <div class="info-box info-box-warning">
-                        <div class="info-box-header">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <div class="info-box warning">
+                        <div class="info-box-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
                                 <line x1="12" y1="9" x2="12" y2="13"></line>
                                 <line x1="12" y1="17" x2="12.01" y2="17"></line>
                             </svg>
-                            <span>Shallow Copy Warning</span>
                         </div>
-                        <p>Spread creates a shallow copy. Nested objects/arrays are still referenced, not copied:</p>
-                        <pre><code class="language-javascript">const original = { user: { name: "John" } };
+                        <div class="info-box-content">
+                            <h4>Spread Creates Shallow Copies</h4>
+                            <p>The spread operator creates a shallow copy. Nested objects/arrays are still referenced, not copied:</p>
+                            <pre><code class="language-javascript">const original = { user: { name: "John" } };
 const copy = { ...original };
 copy.user.name = "Jane";
 console.log(original.user.name); // "Jane" - original also changed!</code></pre>
+                        </div>
                     </div>
-                
 
-                
-                    <h2>Summary</h2>
+                    <h2 id="map-set">Map and Set Data Structures</h2>
+                    <p>ES6 introduced <code>Map</code> and <code>Set</code> as new collection types that complement arrays and objects with unique capabilities.</p>
+                    
+                    <h3>Map - Key-Value Pairs with Any Key Type</h3>
+                    <p>Unlike objects, Maps can use any value as keys (including objects, functions, and primitives) and maintain insertion order.</p>
+
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Creating a Map
+const userRoles = new Map();
+
+// Adding entries with set()
+userRoles.set("john", "admin");
+userRoles.set("jane", "editor");
+userRoles.set("bob", "viewer");
+
+// Using any type as key
+const objKey = { id: 1 };
+const funcKey = () => {};
+userRoles.set(objKey, "object-based role");
+userRoles.set(funcKey, "function-based role");
+
+// Getting values
+console.log(userRoles.get("john"));    // "admin"
+console.log(userRoles.get(objKey));    // "object-based role"
+
+// Checking existence
+console.log(userRoles.has("jane"));    // true
+console.log(userRoles.size);           // 5
+
+// Deleting entries
+userRoles.delete("bob");
+console.log(userRoles.has("bob"));     // false
+
+// Initialize with array of pairs
+const settings = new Map([
+    ["theme", "dark"],
+    ["language", "en"],
+    ["notifications", true]
+]);
+
+// Iterating over Map
+for (const [key, value] of settings) {
+    console.log(`${key}: ${value}`);
+}
+
+// Convert to array
+const entries = [...settings];          // Array of [key, value] pairs
+const keys = [...settings.keys()];      // ["theme", "language", "notifications"]
+const values = [...settings.values()];  // ["dark", "en", true]
+
+// Clear all entries
+settings.clear();
+console.log(settings.size);             // 0</code></pre>
+                    </div>
+
+                    <h3>Set - Unique Values Collection</h3>
+                    <p>Sets store unique values of any type. They're perfect for removing duplicates and checking membership efficiently.</p>
+
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Creating a Set
+const uniqueNumbers = new Set();
+
+// Adding values
+uniqueNumbers.add(1);
+uniqueNumbers.add(2);
+uniqueNumbers.add(3);
+uniqueNumbers.add(1);  // Duplicate - ignored
+uniqueNumbers.add(2);  // Duplicate - ignored
+
+console.log(uniqueNumbers.size);  // 3 (not 5!)
+console.log([...uniqueNumbers]);  // [1, 2, 3]
+
+// Initialize with array (removes duplicates!)
+const tags = new Set(["javascript", "python", "javascript", "ruby"]);
+console.log([...tags]);  // ["javascript", "python", "ruby"]
+
+// Checking membership (O(1) - very fast!)
+console.log(tags.has("javascript"));  // true
+console.log(tags.has("go"));          // false
+
+// Deleting values
+tags.delete("python");
+console.log(tags.has("python"));      // false
+
+// Perfect for removing duplicates from array
+const numbers = [1, 2, 2, 3, 3, 3, 4, 4, 4, 4];
+const uniqueArray = [...new Set(numbers)];
+console.log(uniqueArray);  // [1, 2, 3, 4]
+
+// Set operations (manual implementation)
+const setA = new Set([1, 2, 3, 4]);
+const setB = new Set([3, 4, 5, 6]);
+
+// Union
+const union = new Set([...setA, ...setB]);
+console.log([...union]);  // [1, 2, 3, 4, 5, 6]
+
+// Intersection
+const intersection = new Set([...setA].filter(x => setB.has(x)));
+console.log([...intersection]);  // [3, 4]
+
+// Difference (A - B)
+const difference = new Set([...setA].filter(x => !setB.has(x)));
+console.log([...difference]);  // [1, 2]
+
+// Iterating
+for (const value of tags) {
+    console.log(value);
+}</code></pre>
+                    </div>
+
+                    <div class="info-box info">
+                        <div class="info-box-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 16v-4"></path>
+                                <path d="M12 8h.01"></path>
+                            </svg>
+                        </div>
+                        <div class="info-box-content">
+                            <h4>When to Use Map vs Object</h4>
+                            <p><strong>Use Map when:</strong> Keys are unknown at runtime, all keys are same type, you need key-value pairs with non-string keys, you need to iterate frequently, or you need to track size easily.</p>
+                            <p><strong>Use Object when:</strong> Keys are strings, you need JSON serialization, you have a fixed schema, or you're working with records/entities.</p>
+                        </div>
+                    </div>
+
+                    <h2 id="weakmap-weakset">WeakMap and WeakSet</h2>
+                    <p>WeakMap and WeakSet are variants that hold "weak" references to objects, allowing garbage collection when objects are no longer needed elsewhere.</p>
+
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// WeakMap - keys MUST be objects
+const privateData = new WeakMap();
+
+// Using WeakMap for private data
+class Person {
+    constructor(name, age) {
+        privateData.set(this, { name, age });
+    }
+    
+    getName() {
+        return privateData.get(this).name;
+    }
+    
+    getAge() {
+        return privateData.get(this).age;
+    }
+}
+
+let person = new Person("John", 30);
+console.log(person.getName());  // "John"
+console.log(person.getAge());   // 30
+
+// When person is dereferenced, WeakMap entry is automatically garbage collected
+person = null;  // Data in WeakMap becomes eligible for GC
+
+// WeakMap for caching expensive computations
+const cache = new WeakMap();
+
+function expensiveOperation(obj) {
+    if (cache.has(obj)) {
+        console.log("Cache hit!");
+        return cache.get(obj);
+    }
+    
+    console.log("Computing...");
+    const result = /* expensive computation */ obj.value * 2;
+    cache.set(obj, result);
+    return result;
+}
+
+let data = { value: 21 };
+console.log(expensiveOperation(data));  // "Computing..." -> 42
+console.log(expensiveOperation(data));  // "Cache hit!" -> 42
+data = null;  // Cache entry automatically cleaned up!
+
+// WeakSet - stores unique object references
+const visitedNodes = new WeakSet();
+
+function processNode(node) {
+    if (visitedNodes.has(node)) {
+        console.log("Already processed");
+        return;
+    }
+    
+    visitedNodes.add(node);
+    // Process the node...
+    console.log("Processing:", node.id);
+}
+
+let node1 = { id: 1 };
+let node2 = { id: 2 };
+
+processNode(node1);  // "Processing: 1"
+processNode(node2);  // "Processing: 2"
+processNode(node1);  // "Already processed"
+
+node1 = null;  // WeakSet entry automatically garbage collected</code></pre>
+                    </div>
+
+                    <div class="info-box warning">
+                        <div class="info-box-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                <line x1="12" y1="9" x2="12" y2="13"></line>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                        </div>
+                        <div class="info-box-content">
+                            <h4>WeakMap/WeakSet Limitations</h4>
+                            <p>Due to their weak reference nature:</p>
+                            <ul>
+                                <li>Keys must be objects (not primitives)</li>
+                                <li>Not iterable (no <code>for...of</code>, no <code>keys()</code>, <code>values()</code>)</li>
+                                <li>No <code>size</code> property or <code>clear()</code> method</li>
+                                <li>Cannot determine when entries are garbage collected</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h2 id="array-like">Array-Like Objects</h2>
+                    <p>Array-like objects have numbered indices and a <code>length</code> property but don't inherit Array methods. Common examples include <code>arguments</code>, NodeLists, and strings.</p>
+
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// The 'arguments' object (in regular functions)
+function sum() {
+    console.log(arguments);        // { 0: 1, 1: 2, 2: 3, length: 3 }
+    console.log(arguments.length); // 3
+    console.log(arguments[0]);     // 1
+    
+    // arguments.map() would fail - not a real array!
+    // arguments.map(x => x * 2);  // TypeError!
+    
+    // Convert to array first
+    const args = Array.from(arguments);
+    // or: const args = [...arguments];
+    
+    return args.reduce((a, b) => a + b, 0);
+}
+
+console.log(sum(1, 2, 3));  // 6
+
+// Better: Use rest parameters (creates real array)
+function betterSum(...numbers) {
+    return numbers.reduce((a, b) => a + b, 0);
+}
+
+// DOM NodeList is array-like
+const divs = document.querySelectorAll('div');
+console.log(divs.length);    // Works
+console.log(divs[0]);        // Works
+// divs.map(...);            // May fail in older browsers!
+
+// Convert NodeList to array
+const divArray = Array.from(divs);
+// or: const divArray = [...divs];
+divArray.forEach(div => console.log(div));
+
+// Strings are array-like
+const str = "Hello";
+console.log(str.length);     // 5
+console.log(str[0]);         // "H"
+console.log([...str]);       // ["H", "e", "l", "l", "o"]
+
+// Creating array-like objects
+const arrayLike = {
+    0: "a",
+    1: "b", 
+    2: "c",
+    length: 3
+};
+
+console.log(arrayLike[1]);          // "b"
+console.log(Array.from(arrayLike)); // ["a", "b", "c"]
+
+// Array.from with mapping function
+const arrayLikeNumbers = { 0: 1, 1: 2, 2: 3, length: 3 };
+const doubled = Array.from(arrayLikeNumbers, x => x * 2);
+console.log(doubled);  // [2, 4, 6]
+
+// Checking if something is a real array
+console.log(Array.isArray([1, 2, 3]));      // true
+console.log(Array.isArray(arrayLike));       // false
+console.log(Array.isArray("string"));        // false
+console.log(Array.isArray(new Set([1,2]))); // false</code></pre>
+                    </div>
+
+                    <h2 id="typed-arrays">Typed Arrays Introduction</h2>
+                    <p>Typed Arrays provide a mechanism for accessing raw binary data buffers. They're essential for WebGL, file processing, WebSockets, and performance-critical applications.</p>
+
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Typed Array Types:
+// Int8Array, Uint8Array, Uint8ClampedArray
+// Int16Array, Uint16Array
+// Int32Array, Uint32Array
+// Float32Array, Float64Array
+// BigInt64Array, BigUint64Array
+
+// Creating typed arrays
+const int8 = new Int8Array(4);        // 4 signed bytes
+const uint8 = new Uint8Array(4);      // 4 unsigned bytes
+const float32 = new Float32Array(4);  // 4 floats
+
+// Initialize with values
+const scores = new Uint8Array([85, 92, 78, 95]);
+console.log(scores[0]);      // 85
+console.log(scores.length);  // 4
+
+// Typed arrays enforce their type!
+const bytes = new Uint8Array([255, 256, -1]);
+console.log([...bytes]);  // [255, 0, 255]
+// 256 overflows to 0, -1 wraps to 255
+
+// Uint8ClampedArray clamps values instead
+const clamped = new Uint8ClampedArray([255, 300, -10]);
+console.log([...clamped]);  // [255, 255, 0]
+// Values clamped to 0-255 range
+
+// Working with ArrayBuffer (raw binary data)
+const buffer = new ArrayBuffer(16);  // 16 bytes of memory
+console.log(buffer.byteLength);      // 16
+
+// View the same buffer as different types
+const view32 = new Int32Array(buffer);   // 4 x 32-bit integers
+const view8 = new Uint8Array(buffer);    // 16 x 8-bit integers
+
+view32[0] = 0x12345678;
+console.log(view8[0].toString(16));  // "78" (little-endian)
+console.log(view8[1].toString(16));  // "56"
+console.log(view8[2].toString(16));  // "34"
+console.log(view8[3].toString(16));  // "12"
+
+// DataView for more control
+const dataView = new DataView(buffer);
+dataView.setInt32(0, 0x12345678, false);  // big-endian
+dataView.setInt32(4, 0x12345678, true);   // little-endian
+console.log(dataView.getInt32(0, false)); // 305419896
+
+// Common use case: processing binary file
+async function processImage(blob) {
+    const arrayBuffer = await blob.arrayBuffer();
+    const bytes = new Uint8Array(arrayBuffer);
+    
+    // Check PNG signature
+    const pngSignature = [137, 80, 78, 71, 13, 10, 26, 10];
+    const isPng = pngSignature.every((byte, i) => bytes[i] === byte);
+    console.log("Is PNG:", isPng);
+}
+
+// Performance comparison
+const regularArray = new Array(1000000).fill(0);
+const typedArray = new Float64Array(1000000);
+
+console.time("Regular array");
+for (let i = 0; i < regularArray.length; i++) {
+    regularArray[i] = Math.sqrt(i);
+}
+console.timeEnd("Regular array");  // ~20ms
+
+console.time("Typed array");
+for (let i = 0; i < typedArray.length; i++) {
+    typedArray[i] = Math.sqrt(i);
+}
+console.timeEnd("Typed array");    // ~5ms (much faster!)</code></pre>
+                    </div>
+
+                    <div class="info-box success">
+                        <div class="info-box-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                        </div>
+                        <div class="info-box-content">
+                            <h4>When to Use Typed Arrays</h4>
+                            <ul>
+                                <li><strong>WebGL/Canvas:</strong> For graphics and image manipulation</li>
+                                <li><strong>Audio/Video:</strong> Processing media streams</li>
+                                <li><strong>File I/O:</strong> Reading/writing binary files</li>
+                                <li><strong>WebSockets:</strong> Sending binary data</li>
+                                <li><strong>Scientific computing:</strong> When performance matters</li>
+                                <li><strong>Cryptography:</strong> Working with raw bytes</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h2 id="choosing-structure">Choosing the Right Data Structure</h2>
+                    <p>Selecting the appropriate data structure is crucial for code clarity and performance.</p>
+
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Decision Guide:
+
+// ARRAY: Ordered list, numeric indices, duplicates OK
+const todoList = ["Buy milk", "Walk dog", "Buy milk"]; // Order matters, duplicates OK
+const queue = []; queue.push("a"); queue.shift();      // FIFO queue
+const stack = []; stack.push("a"); stack.pop();        // LIFO stack
+
+// OBJECT: Record with known string keys
+const user = { id: 1, name: "John", email: "john@example.com" };
+const config = { theme: "dark", language: "en" };
+
+// MAP: Dynamic keys, any key type, ordered
+const userSessions = new Map();
+userSessions.set(userObject, sessionData);             // Object as key
+const metadata = new Map();
+metadata.set(Symbol("id"), 123);                       // Symbol as key
+
+// SET: Unique values, fast membership testing
+const visitedUrls = new Set();
+visitedUrls.add("/home");
+if (!visitedUrls.has("/about")) { /* navigate */ }
+
+// WEAKMAP: Object keys with automatic cleanup
+const domMetadata = new WeakMap();
+domMetadata.set(element, { clicks: 0 });               // Auto-cleanup when element removed
+
+// TYPED ARRAY: Binary data, numeric performance
+const audioSamples = new Float32Array(44100);          // Audio processing
+const imageData = new Uint8ClampedArray(width * height * 4); // RGBA pixels
+
+// Performance characteristics (Big O):
+// ┌─────────────────┬───────────┬───────────┬───────────┐
+// │ Operation       │ Array     │ Object    │ Map/Set   │
+// ├─────────────────┼───────────┼───────────┼───────────┤
+// │ Access by index │ O(1)      │ N/A       │ N/A       │
+// │ Access by key   │ O(n)      │ O(1)      │ O(1)      │
+// │ Insert/Delete   │ O(n)*     │ O(1)      │ O(1)      │
+// │ Search          │ O(n)      │ O(1)      │ O(1)      │
+// │ Iteration       │ O(n)      │ O(n)      │ O(n)      │
+// └─────────────────┴───────────┴───────────┴───────────┘
+// * push/pop are O(1), shift/unshift are O(n)</code></pre>
+                    </div>
+
+                    <h2 id="summary">Summary</h2>
                     <div class="summary-grid">
                         <div class="summary-item">
                             <h4>Arrays</h4>
@@ -858,6 +1370,11 @@ console.log(original.user.name); // "Jane" - original also changed!</code></pre>
                     <li><a href="#iterating">Iterating Over Data</a></li>
                     <li><a href="#destructuring">Destructuring</a></li>
                     <li><a href="#spread-operator">Spread Operator</a></li>
+                    <li><a href="#map-set">Map and Set</a></li>
+                    <li><a href="#weakmap-weakset">WeakMap and WeakSet</a></li>
+                    <li><a href="#array-like">Array-Like Objects</a></li>
+                    <li><a href="#typed-arrays">Typed Arrays</a></li>
+                    <li><a href="#choosing-structure">Choosing Data Structures</a></li>
                     <li><a href="#summary">Summary</a></li>
                 </ul>
             </div>

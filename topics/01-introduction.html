@@ -63,7 +63,7 @@
                         <circle cx="12" cy="12" r="10"></circle>
                         <polyline points="12 6 12 12 16 14"></polyline>
                     </svg>
-                    15 min read
+                    30 min read
                 </span>
                 <span class="topic-level beginner">Beginner</span>
             </div>
@@ -110,14 +110,56 @@
             <h3>Key Milestones</h3>
             
             <ul>
-                <li><strong>1995</strong> - JavaScript created for Netscape Navigator</li>
-                <li><strong>1997</strong> - ECMAScript standardization begins</li>
-                <li><strong>2009</strong> - Node.js brings JavaScript to servers</li>
-                <li><strong>2015</strong> - ES6 (ECMAScript 2015) revolutionizes the language</li>
-                <li><strong>Present</strong> - Annual updates with new features (ES2020, ES2021, etc.)</li>
+                <li><strong>1995</strong> - JavaScript created for Netscape Navigator by Brendan Eich in 10 days</li>
+                <li><strong>1996</strong> - Microsoft creates JScript for Internet Explorer, beginning the "browser wars"</li>
+                <li><strong>1997</strong> - ECMAScript standardization begins (ECMA-262)</li>
+                <li><strong>1999</strong> - ES3 released, forming the basis of JavaScript for the next decade</li>
+                <li><strong>2005</strong> - Ajax revolution begins (Gmail, Google Maps demonstrate JS capabilities)</li>
+                <li><strong>2006</strong> - jQuery released, simplifying DOM manipulation</li>
+                <li><strong>2009</strong> - Node.js brings JavaScript to servers; ES5 adds strict mode</li>
+                <li><strong>2010</strong> - AngularJS (by Google) and Backbone.js emerge</li>
+                <li><strong>2013</strong> - React.js released by Facebook</li>
+                <li><strong>2014</strong> - Vue.js created by Evan You</li>
+                <li><strong>2015</strong> - ES6 (ECMAScript 2015) revolutionizes the language with classes, modules, arrow functions</li>
+                <li><strong>2016-Present</strong> - Annual ECMAScript releases (ES2016, ES2017, etc.)</li>
             </ul>
 
             <p>Today, JavaScript runs in every web browser, on servers via Node.js, in mobile apps through React Native, and even in desktop applications with Electron.</p>
+
+            <h3>The Name "JavaScript"</h3>
+            <p>JavaScript was originally named <strong>Mocha</strong>, then briefly <strong>LiveScript</strong>, before Netscape partnered with Sun Microsystems and renamed it <strong>JavaScript</strong> as a marketing strategy. This was because Java was extremely popular at the time. Despite the similar names, JavaScript and Java are completely different languages with different use cases, syntax, and type systems.</p>
+
+            <h3>ECMAScript: The Standard</h3>
+            <p>ECMAScript is the official specification that JavaScript implements. When you hear "ES6" or "ES2015," it refers to a specific version of this specification. Modern JavaScript engines in browsers implement ECMAScript, ensuring code works consistently across different platforms.</p>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">ECMAScript Versions Overview</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// ES5 (2009) - The foundation
+var name = "JavaScript";
+
+// ES6/ES2015 - The revolution
+const name = "JavaScript";
+let counter = 0;
+const greet = () => console.log("Hello!");
+
+// ES2020 - Modern features
+const value = obj?.property?.nested; // Optional chaining
+const result = null ?? "default";    // Nullish coalescing
+
+// ES2022 - Latest additions
+class MyClass {
+    #privateField = "secret";  // Private class fields
+}</code></pre>
+            </div>
 
             <!-- Section: Setting Up -->
             <h2 id="setting-up">Setting Up Your Environment</h2>
@@ -166,6 +208,245 @@
                 <li><strong>Live Server</strong> - Launches a local development server</li>
                 <li><strong>JavaScript (ES6) code snippets</strong> - Helpful code shortcuts</li>
             </ul>
+
+            <h3>VS Code Extensions Deep Dive</h3>
+            
+            <p>Let's explore the most important extensions in more detail:</p>
+
+            <h4>ESLint</h4>
+            <p>ESLint is a static code analysis tool that identifies problematic patterns in your JavaScript code. It helps you catch bugs early and maintain consistent code style across your project.</p>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">.eslintrc.json (Basic Configuration)</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-json">{
+    "env": {
+        "browser": true,
+        "es2021": true
+    },
+    "extends": "eslint:recommended",
+    "rules": {
+        "no-unused-vars": "warn",
+        "no-console": "off",
+        "semi": ["error", "always"]
+    }
+}</code></pre>
+            </div>
+
+            <h4>Prettier</h4>
+            <p>Prettier is an opinionated code formatter that ensures your code looks consistent. It removes debates about code style by automatically formatting on save.</p>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">.prettierrc (Basic Configuration)</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-json">{
+    "semi": true,
+    "singleQuote": true,
+    "tabWidth": 2,
+    "trailingComma": "es5",
+    "printWidth": 80
+}</code></pre>
+            </div>
+
+            <h4>Live Server</h4>
+            <p>Live Server launches a local development server with live reload capability. Every time you save a file, your browser automatically refreshes to show the changes.</p>
+
+            <div class="info-box info">
+                <div class="info-box-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 16v-4"></path>
+                        <path d="M12 8h.01"></path>
+                    </svg>
+                </div>
+                <div class="info-box-content">
+                    <h4>Pro Tip: Enable Format on Save</h4>
+                    <p>In VS Code settings, enable "Format on Save" to automatically format your code with Prettier every time you save. Go to Settings → search "format on save" → check the box.</p>
+                </div>
+            </div>
+
+            <h3>Additional Useful Extensions</h3>
+            <ul>
+                <li><strong>Auto Rename Tag</strong> - Automatically renames paired HTML tags</li>
+                <li><strong>Bracket Pair Colorizer</strong> - Colors matching brackets for better readability</li>
+                <li><strong>GitLens</strong> - Supercharges Git capabilities in VS Code</li>
+                <li><strong>Path Intellisense</strong> - Autocompletes file paths in your code</li>
+                <li><strong>Error Lens</strong> - Shows errors and warnings inline in your code</li>
+                <li><strong>Console Ninja</strong> - Shows console.log output directly in your editor</li>
+            </ul>
+
+            <!-- Section: Node.js Setup -->
+            <h2 id="nodejs-setup">Setting Up Node.js</h2>
+
+            <p>While JavaScript started in browsers, <strong>Node.js</strong> allows you to run JavaScript on your computer outside the browser. This is essential for modern JavaScript development, enabling you to use build tools, package managers, and server-side JavaScript.</p>
+
+            <h3>Installing Node.js</h3>
+            
+            <p><strong>Download Node.js:</strong> <a href="https://nodejs.org/" target="_blank" rel="noopener">https://nodejs.org/</a></p>
+            
+            <p>Choose the <strong>LTS (Long Term Support)</strong> version for stability. The installer includes:</p>
+            <ul>
+                <li><strong>Node.js runtime</strong> - Execute JavaScript outside the browser</li>
+                <li><strong>npm (Node Package Manager)</strong> - Install and manage JavaScript packages</li>
+                <li><strong>npx</strong> - Run packages without installing them globally</li>
+            </ul>
+
+            <h3>Verify Installation</h3>
+            <p>Open your terminal (Command Prompt on Windows, Terminal on Mac/Linux) and run:</p>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">Terminal</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-bash">node --version
+# Should output something like: v18.17.0
+
+npm --version
+# Should output something like: 9.6.7</code></pre>
+            </div>
+
+            <h3>Running JavaScript with Node.js</h3>
+            <p>Create a file called <code>hello.js</code> and run it directly:</p>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">hello.js</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">console.log("Hello from Node.js!");
+
+// Node.js can access the file system (unlike browser JS)
+const os = require('os');
+console.log(`Your computer has ${os.cpus().length} CPU cores`);
+console.log(`Platform: ${os.platform()}`);
+console.log(`Home directory: ${os.homedir()}`);</code></pre>
+            </div>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">Terminal</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-bash">node hello.js</code></pre>
+            </div>
+
+            <div class="info-box success">
+                <div class="info-box-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                </div>
+                <div class="info-box-content">
+                    <h4>Browser vs Node.js</h4>
+                    <p>In browsers, JavaScript has access to the DOM (<code>document</code>) and browser APIs (<code>window</code>, <code>fetch</code>). In Node.js, you instead have access to system resources like the file system (<code>fs</code>), networking, and operating system info.</p>
+                </div>
+            </div>
+
+            <!-- Section: Browser Compatibility -->
+            <h2 id="browser-compatibility">Browser Compatibility</h2>
+
+            <p>Different browsers implement JavaScript features at different speeds. Understanding browser compatibility is crucial for writing code that works everywhere.</p>
+
+            <h3>JavaScript Engines</h3>
+            <p>Each browser uses a different JavaScript engine to execute code:</p>
+
+            <ul>
+                <li><strong>V8</strong> - Chrome, Edge, Node.js, Deno</li>
+                <li><strong>SpiderMonkey</strong> - Firefox</li>
+                <li><strong>JavaScriptCore (Nitro)</strong> - Safari</li>
+            </ul>
+
+            <h3>Checking Compatibility</h3>
+            <p>Before using newer JavaScript features, check their browser support:</p>
+
+            <ul>
+                <li><strong><a href="https://caniuse.com/" target="_blank" rel="noopener">Can I Use</a></strong> - Check browser support for any feature</li>
+                <li><strong><a href="https://developer.mozilla.org/" target="_blank" rel="noopener">MDN Web Docs</a></strong> - Comprehensive docs with compatibility tables</li>
+                <li><strong><a href="https://kangax.github.io/compat-table/es6/" target="_blank" rel="noopener">ECMAScript Compatibility Table</a></strong> - ES feature support by browser</li>
+            </ul>
+
+            <h3>Handling Compatibility Issues</h3>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">Feature Detection Example</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// Check if a feature exists before using it
+if ('IntersectionObserver' in window) {
+    // Modern browsers - use IntersectionObserver
+    const observer = new IntersectionObserver(callback);
+} else {
+    // Fallback for older browsers
+    window.addEventListener('scroll', handleScroll);
+}
+
+// Check for optional chaining support
+const supportsOptionalChaining = (() => {
+    try {
+        eval('const obj = {}; obj?.prop');
+        return true;
+    } catch {
+        return false;
+    }
+})();</code></pre>
+            </div>
+
+            <div class="info-box info">
+                <div class="info-box-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 16v-4"></path>
+                        <path d="M12 8h.01"></path>
+                    </svg>
+                </div>
+                <div class="info-box-content">
+                    <h4>Babel & Transpilation</h4>
+                    <p>Tools like <strong>Babel</strong> can convert modern JavaScript (ES6+) into older versions that work in legacy browsers. This is called "transpilation" and is commonly used in professional projects. You'll learn more about this in the Build Tools topic.</p>
+                </div>
+            </div>
 
             <!-- Section: Your First JavaScript File -->
             <h2 id="first-file">Your First JavaScript File</h2>
@@ -369,6 +650,165 @@ console.timeEnd("Loop"); // Outputs: Loop: Xms
 console.clear();</code></pre>
             </div>
 
+            <!-- Section: Common Beginner Mistakes -->
+            <h2 id="common-mistakes">Common Beginner Mistakes to Avoid</h2>
+
+            <p>Learning JavaScript is exciting, but there are some common pitfalls that trip up beginners. Let's address them early so you can avoid frustration!</p>
+
+            <h3>1. Forgetting Semicolons in Critical Places</h3>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">JavaScript</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// ❌ Problem: This can cause issues
+const getName = () => {
+    return
+        "John"  // JavaScript inserts semicolon after "return"!
+}
+console.log(getName()); // undefined
+
+// ✅ Solution: Keep return value on same line
+const getName = () => {
+    return "John";
+}
+// Or use parentheses for multi-line
+const getUser = () => {
+    return {
+        name: "John",
+        age: 30
+    };
+}</code></pre>
+            </div>
+
+            <h3>2. Using = Instead of === for Comparison</h3>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">JavaScript</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">let score = 10;
+
+// ❌ Wrong: This ASSIGNS the value, not compares!
+if (score = 5) {  // Always true! score is now 5
+    console.log("Score is 5");
+}
+
+// ✅ Correct: Use === for comparison
+if (score === 5) {
+    console.log("Score is 5");
+}
+
+// Also be careful with == vs ===
+console.log("5" == 5);   // true (type coercion)
+console.log("5" === 5);  // false (strict equality)</code></pre>
+            </div>
+
+            <h3>3. Forgetting That Arrays Are Zero-Indexed</h3>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">JavaScript</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">const fruits = ["Apple", "Banana", "Cherry"];
+
+// ❌ Common mistake
+console.log(fruits[3]);  // undefined (no 4th item!)
+
+// ✅ Remember: First item is at index 0
+console.log(fruits[0]);  // "Apple"
+console.log(fruits[2]);  // "Cherry" (3rd item)
+console.log(fruits[fruits.length - 1]);  // Last item</code></pre>
+            </div>
+
+            <h3>4. Case Sensitivity Matters</h3>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">JavaScript</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// ❌ These are all DIFFERENT variables
+let myVariable = 1;
+let myvariable = 2;
+let MYVARIABLE = 3;
+
+// ❌ Common typos that cause errors
+document.getElementById("demo");  // ✅ Correct
+document.getElementByID("demo");  // ❌ Error! (ID not ID)
+Document.getElementById("demo");  // ❌ Error! (lowercase d)</code></pre>
+            </div>
+
+            <h3>5. Trying to Access DOM Before It's Ready</h3>
+
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="code-block-title">JavaScript</span>
+                    <button class="code-block-copy">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre><code class="language-javascript">// ❌ If this script is in &lt;head&gt;, elements don't exist yet!
+const button = document.getElementById("myButton");
+button.addEventListener("click", handleClick);  // Error!
+
+// ✅ Solution 1: Put script at end of body
+
+// ✅ Solution 2: Wait for DOM to be ready
+document.addEventListener("DOMContentLoaded", function() {
+    const button = document.getElementById("myButton");
+    button.addEventListener("click", handleClick);
+});
+
+// ✅ Solution 3: Use defer attribute
+// &lt;script src="script.js" defer&gt;&lt;/script&gt;</code></pre>
+            </div>
+
+            <div class="info-box warning">
+                <div class="info-box-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                </div>
+                <div class="info-box-content">
+                    <h4>Debugging Tip</h4>
+                    <p>When something doesn't work, always check the browser console (F12) for error messages. JavaScript errors are usually descriptive and tell you exactly which line caused the problem!</p>
+                </div>
+            </div>
+
             <!-- Section: Summary -->
             <h2 id="summary">Summary</h2>
 
@@ -376,11 +816,15 @@ console.clear();</code></pre>
 
             <ul>
                 <li>JavaScript is a versatile programming language for web development and beyond</li>
-                <li>It was created in 1995 and has evolved significantly, especially with ES6 in 2015</li>
+                <li>It was created by Brendan Eich in 1995 and standardized as ECMAScript</li>
+                <li>Major milestones include ES6 (2015), Node.js (2009), and the rise of modern frameworks</li>
                 <li>You can run JavaScript in the browser console for quick experiments</li>
-                <li>VS Code is the recommended editor with helpful extensions</li>
+                <li>VS Code is the recommended editor with essential extensions like ESLint and Prettier</li>
+                <li>Node.js allows you to run JavaScript outside the browser and use npm packages</li>
+                <li>Browser compatibility is important - use tools like "Can I Use" to check feature support</li>
                 <li>External JavaScript files are the preferred way to organize your code</li>
                 <li>The <code>console</code> object provides powerful debugging tools</li>
+                <li>Common mistakes include semicolon issues, comparison operators, and DOM timing</li>
             </ul>
 
             <div class="info-box success">
@@ -432,9 +876,12 @@ console.clear();</code></pre>
                     <li><a href="#setting-up">Setting Up Your Environment</a></li>
                     <li><a href="#browser-console">Browser Console</a></li>
                     <li><a href="#code-editor">Code Editor</a></li>
+                    <li><a href="#nodejs-setup">Setting Up Node.js</a></li>
+                    <li><a href="#browser-compatibility">Browser Compatibility</a></li>
                     <li><a href="#first-file">Your First JavaScript File</a></li>
                     <li><a href="#including-javascript">Including JavaScript</a></li>
                     <li><a href="#console-methods">Console Methods</a></li>
+                    <li><a href="#common-mistakes">Common Mistakes</a></li>
                     <li><a href="#summary">Summary</a></li>
                 </ul>
             </div>

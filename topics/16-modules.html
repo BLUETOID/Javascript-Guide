@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -19,7 +19,7 @@
                 JS Guide
             </a>
             <div class="nav-search">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="8"></circle>
                     <path d="m21 21-4.35-4.35"></path>
                 </svg>
@@ -32,7 +32,8 @@
                     <line x1="3" y1="6" x2="21" y2="6"></line>
                     <line x1="3" y1="18" x2="21" y2="18"></line>
                 </svg>
-            </button>
+                                Copy
+                            </button>
         </div>
     </nav>
 
@@ -57,7 +58,7 @@
                         <circle cx="12" cy="12" r="10"></circle>
                         <polyline points="12 6 12 12 16 14"></polyline>
                     </svg>
-                    20 min read
+                    45 min read
                 </span>
                 <span class="topic-level intermediate">Intermediate</span>
             </div>
@@ -74,13 +75,14 @@
                     <p>Modules help organize code into separate files, avoid naming conflicts, and make code reusable and maintainable.</p>
                     
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Without modules - global scope pollution
@@ -126,13 +128,14 @@ import { userName, greet } from "./user.js";
                     <p>Export variables, functions, and classes to make them available to other modules.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// ===== Named Exports =====
@@ -211,13 +214,14 @@ export default class Utils {
                     <p>Import modules to use their exports in your code.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// ===== Named Imports =====
@@ -288,13 +292,14 @@ import { func } from "lodash";           // node_modules</code></pre>
                     <p>Load modules on demand for code splitting and lazy loading.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Dynamic import returns a Promise
@@ -364,13 +369,14 @@ preloadModule("./heavy-feature.js");</code></pre>
                     <p>Create barrel files to simplify imports from multiple modules.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// utils/index.js - Barrel file
@@ -433,13 +439,14 @@ api.login();</code></pre>
                     <p>Use ES modules directly in modern browsers.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>HTML</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">HTML</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-html">&lt;!-- Use type="module" to enable ES modules --&gt;
@@ -457,13 +464,14 @@ api.login();</code></pre>
                     </div>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Module behavior differences
@@ -497,13 +505,14 @@ import "./init.js"; // Uses cached version
                     <p>Node.js traditionally uses CommonJS modules. Understanding both systems is important.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// ===== CommonJS (Node.js traditional) =====
@@ -560,7 +569,337 @@ const { namedExport } = pkg;
 // (requires async context)
 const module = await import("./es-module.mjs");</code></pre>
                     </div>
+
+
+                <!-- Dynamic Imports Deep Dive -->
+                <h2 id="dynamic-imports-deep">Dynamic Imports Deep Dive</h2>
+                <p>Dynamic imports enable code splitting and lazy loading, improving initial load times by loading code only when needed.</p>
+
+                <h3>Route-Based Code Splitting</h3>
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span>JavaScript - Route-Based Loading</span>
+                        <button class="code-block-copy">Copy</button>
+                    </div>
+                    <pre><code class="language-javascript">// Router with dynamic imports
+class Router {
+    constructor(routes) {
+        this.routes = routes;
+        this.cache = new Map();
+        
+        window.addEventListener('popstate', () => this.navigate());
+        this.navigate();
+    }
+    
+    async navigate(path = window.location.pathname) {
+        const route = this.routes[path] || this.routes['/404'];
+        
+        try {
+            let module;
+            
+            // Cache loaded modules
+            if (this.cache.has(route)) {
+                module = this.cache.get(route);
+            } else {
+                // Show loading state
+                this.showLoader();
                 
+                // Dynamic import with webpackChunkName (for webpack)
+                module = await import(/* webpackChunkName: "[request]" */ route);
+                this.cache.set(route, module);
+            }
+            
+            // Render the page component
+            const content = await module.default();
+            document.getElementById('app').innerHTML = content;
+            
+        } catch (error) {
+            console.error('Route loading failed:', error);
+            this.showError();
+        } finally {
+            this.hideLoader();
+        }
+    }
+    
+    showLoader() { /* ... */ }
+    hideLoader() { /* ... */ }
+    showError() { /* ... */ }
+}
+
+// Usage
+const router = new Router({
+    '/': './pages/Home.js',
+    '/about': './pages/About.js',
+    '/products': './pages/Products.js',
+    '/404': './pages/NotFound.js'
+});</code></pre>
+                </div>
+
+                <h3>Feature-Based Loading</h3>
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span>JavaScript - Load Features on Demand</span>
+                        <button class="code-block-copy">Copy</button>
+                    </div>
+                    <pre><code class="language-javascript">// Load heavy features only when needed
+class App {
+    async showChart(data) {
+        // Load chart library only when user needs charts
+        const { Chart } = await import('chart.js');
+        
+        const chart = new Chart(this.canvas, {
+            type: 'bar',
+            data: data
+        });
+        return chart;
+    }
+    
+    async enableRichTextEditor() {
+        // Load editor on demand
+        const Quill = (await import('quill')).default;
+        
+        this.editor = new Quill('#editor', {
+            theme: 'snow'
+        });
+    }
+    
+    async loadPolyfillsIfNeeded() {
+        // Conditional polyfill loading
+        if (!('IntersectionObserver' in window)) {
+            await import('intersection-observer');
+        }
+        
+        if (!('ResizeObserver' in window)) {
+            const { ResizeObserver } = await import('@juggle/resize-observer');
+            window.ResizeObserver = ResizeObserver;
+        }
+    }
+}
+
+// Prefetch for anticipated navigation
+function prefetchModule(path) {
+    const link = document.createElement('link');
+    link.rel = 'modulepreload';
+    link.href = path;
+    document.head.appendChild(link);
+}
+
+// Prefetch likely next pages
+document.querySelectorAll('a').forEach(link => {
+    link.addEventListener('mouseenter', () => {
+        prefetchModule(getModulePathForLink(link));
+    }, { once: true });
+});</code></pre>
+                </div>
+
+
+                <!-- Tree Shaking -->
+                <h2 id="tree-shaking">Tree Shaking</h2>
+                <p>Tree shaking eliminates dead code (unused exports) from your bundles. It relies on ES module static analysis to determine what code is actually used.</p>
+
+                <h3>Writing Tree-Shakeable Code</h3>
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span>JavaScript - Tree Shaking Best Practices</span>
+                        <button class="code-block-copy">Copy</button>
+                    </div>
+                    <pre><code class="language-javascript">// ✅ Good: Named exports are tree-shakeable
+// utils.js
+export function formatDate(date) { /* ... */ }
+export function formatCurrency(amount) { /* ... */ }
+export function formatPhone(phone) { /* ... */ }
+
+// Only formatDate is included in bundle
+import { formatDate } from './utils.js';
+
+// ❌ Bad: Default export of object
+// utils.js
+export default {
+    formatDate: () => { /* ... */ },
+    formatCurrency: () => { /* ... */ },
+    formatPhone: () => { /* ... */ }
+};
+
+// Entire object is included
+import utils from './utils.js';
+utils.formatDate();
+
+// ✅ Good: Named + default for flexibility
+// Button.js
+export function Button(props) { /* ... */ }
+export function IconButton(props) { /* ... */ }
+export default Button;
+
+// ✅ Good: Re-export pattern for libraries
+// index.js (package entry point)
+export { Button, IconButton } from './Button.js';
+export { Modal } from './Modal.js';
+export { Tooltip } from './Tooltip.js';
+
+// Consumers can import only what they need
+import { Button } from 'my-ui-library';
+
+// ❌ Bad: Side effects prevent tree shaking
+// If module has side effects, bundler can't remove it
+let initialized = false;
+export function init() {
+    initialized = true;  // Side effect!
+}
+export function getData() {
+    if (!initialized) throw new Error('Not initialized');
+    return data;
+}
+
+// ✅ Good: Mark side-effect-free in package.json
+{
+    "name": "my-library",
+    "sideEffects": false,
+    // Or list specific files with side effects:
+    "sideEffects": ["./src/polyfills.js", "*.css"]
+}</code></pre>
+                </div>
+
+
+                <!-- Circular Dependencies -->
+                <h2 id="circular-deps">Circular Dependencies</h2>
+                <p>Circular dependencies occur when two or more modules import each other. While sometimes unavoidable, they can cause subtle bugs and should generally be avoided.</p>
+
+                <h3>Understanding the Problem</h3>
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span>JavaScript - Circular Dependency Issues</span>
+                        <button class="code-block-copy">Copy</button>
+                    </div>
+                    <pre><code class="language-javascript">// ❌ Circular dependency problem
+
+// a.js
+import { b } from './b.js';
+export const a = 'Module A';
+console.log('A sees b as:', b);
+
+// b.js
+import { a } from './a.js';
+export const b = 'Module B';
+console.log('B sees a as:', a);  // undefined! (a.js hasn't finished executing)
+
+// When you run: node a.js
+// Output:
+// "B sees a as: undefined"  <- Problem!
+// "A sees b as: Module B"
+
+// ✅ Solution 1: Lazy access (access at runtime, not module load)
+// a.js
+import * as bModule from './b.js';
+export const a = 'Module A';
+export function getB() {
+    return bModule.b;  // Access when called, not when module loads
+}
+
+// b.js
+import * as aModule from './a.js';
+export const b = 'Module B';
+export function getA() {
+    return aModule.a;  // Now works!
+}</code></pre>
+                </div>
+
+                <h3>Breaking Circular Dependencies</h3>
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span>JavaScript - Solutions to Circular Dependencies</span>
+                        <button class="code-block-copy">Copy</button>
+                    </div>
+                    <pre><code class="language-javascript">// ✅ Solution 2: Extract shared code to third module
+
+// Before (circular):
+// user.js imports post.js, post.js imports user.js
+
+// After:
+// shared.js - common types/interfaces
+export class Entity { /* ... */ }
+
+// user.js
+import { Entity } from './shared.js';
+export class User extends Entity { /* ... */ }
+
+// post.js  
+import { Entity } from './shared.js';
+export class Post extends Entity { /* ... */ }
+
+
+// ✅ Solution 3: Dependency injection
+
+// Before (circular)
+// logger.js
+import { config } from './config.js';
+export class Logger { /* uses config */ }
+
+// config.js
+import { Logger } from './logger.js';
+export const config = { /* uses Logger */ };
+
+// After (no circular)
+// logger.js - no imports from config
+export class Logger {
+    constructor(config) {
+        this.config = config;  // Injected!
+    }
+}
+
+// config.js
+import { Logger } from './logger.js';
+export const config = { level: 'info' };
+export const logger = new Logger(config);  // Inject config
+
+
+// ✅ Solution 4: Factory pattern
+
+// registry.js - central registry
+const registry = new Map();
+
+export function register(name, factory) {
+    registry.set(name, factory);
+}
+
+export function get(name) {
+    const factory = registry.get(name);
+    return factory ? factory() : null;
+}
+
+// moduleA.js
+import { register, get } from './registry.js';
+register('A', () => ({
+    doSomething() {
+        const B = get('B');  // Get B lazily
+        return B.doSomethingElse();
+    }
+}));
+
+// moduleB.js
+import { register, get } from './registry.js';
+register('B', () => ({
+    doSomethingElse() {
+        return 'Hello from B';
+    }
+}));</code></pre>
+                </div>
+
+                <div class="info-box info-box-warning">
+                    <div class="info-box-header">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                        <span>Detecting Circular Dependencies</span>
+                    </div>
+                    <ul>
+                        <li><strong>ESLint:</strong> Use <code>eslint-plugin-import</code> with <code>import/no-cycle</code> rule</li>
+                        <li><strong>Webpack:</strong> Use <code>circular-dependency-plugin</code></li>
+                        <li><strong>Madge:</strong> Visualize dependencies with <code>npx madge --circular src/</code></li>
+                        <li><strong>Signs:</strong> Undefined imports at runtime, unexpected initialization order</li>
+                    </ul>
+                </div>
 
                 
                     <h2 id="summary">Summary</h2>
@@ -627,6 +966,9 @@ const module = await import("./es-module.mjs");</code></pre>
                     <li><a href="#re-export">Re-exporting</a></li>
                     <li><a href="#browser-modules">Browser Modules</a></li>
                     <li><a href="#commonjs">CommonJS</a></li>
+                    <li><a href="#dynamic-imports-deep">Dynamic Imports Deep</a></li>
+                    <li><a href="#tree-shaking">Tree Shaking</a></li>
+                    <li><a href="#circular-deps">Circular Dependencies</a></li>
                     <li><a href="#summary">Summary</a></li>
                 </ul>
             </div>

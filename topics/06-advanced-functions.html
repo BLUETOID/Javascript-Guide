@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -16,17 +16,22 @@
                     <polyline points="2 17 12 22 22 17"></polyline>
                     <polyline points="2 12 12 17 22 12"></polyline>
                 </svg>
-                JS Guide
+                <span>JS Guide</span>
             </a>
             <div class="nav-search">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="8"></circle>
                     <path d="m21 21-4.35-4.35"></path>
                 </svg>
-                <input type="text" placeholder="Search topics..." id="searchInput">
-                <div class="search-results" id="searchResults"></div>
+                <input type="text" id="search-input" placeholder="Search topics...">
             </div>
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+            <div class="nav-links">
+                <a href="../index.html#foundations" class="nav-link">Foundations</a>
+                <a href="../index.html#intermediate" class="nav-link">Intermediate</a>
+                <a href="../index.html#advanced" class="nav-link">Advanced</a>
+                <a href="../index.html#expert" class="nav-link">Expert</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="3" y1="12" x2="21" y2="12"></line>
                     <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -57,7 +62,7 @@
                         <circle cx="12" cy="12" r="10"></circle>
                         <polyline points="12 6 12 12 16 14"></polyline>
                     </svg>
-                    45 min read
+                    60 min read
                 </span>
                 <span class="topic-level intermediate">Intermediate</span>
             </div>
@@ -73,13 +78,14 @@
                     <p>A closure is a function that has access to variables from its outer (enclosing) scope, even after that outer function has returned. This is one of JavaScript's most powerful features.</p>
                     
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Basic closure example
@@ -129,13 +135,14 @@ console.log(counter.getCount());  // 1
 
                     <h3>Practical Closure Examples</h3>
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Function factory - create specialized functions
@@ -200,31 +207,34 @@ function createRateLimiter(limit, interval) {
 }</code></pre>
                     </div>
 
-                    <div class="info-box">
-                        <div class="info-box-header">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <div class="info-box info">
+                        <div class="info-box-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="10"></circle>
-                                <line x1="12" y1="16" x2="12" y2="12"></line>
-                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                                <path d="M12 16v-4"></path>
+                                <path d="M12 8h.01"></path>
                             </svg>
-                            <span>Closure Memory</span>
                         </div>
-                        <p>Closures keep references to variables, not copies. They can access the current value of enclosed variables, and those variables persist in memory as long as the closure exists.</p>
+                        <div class="info-box-content">
+                            <h4>Closure Memory</h4>
+                            <p>Closures keep references to variables, not copies. They can access the current value of enclosed variables, and those variables persist in memory as long as the closure exists.</p>
+                        </div>
                     </div>
                 
 
                 
-                    <h2>Higher-Order Functions</h2>
+                    <h2 id="higher-order-functions">Higher-Order Functions</h2>
                     <p>A higher-order function is a function that takes one or more functions as arguments, returns a function, or both. They enable powerful abstraction patterns.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Function that takes a function as argument
@@ -296,17 +306,18 @@ console.log(piped(3)); // ((3 + 1) * 2)² = 64</code></pre>
                 
 
                 
-                    <h2>Callbacks</h2>
+                    <h2 id="callbacks">Callbacks</h2>
                     <p>A callback is a function passed as an argument to another function, to be executed later. Callbacks are fundamental to asynchronous programming in JavaScript.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Simple callback example
@@ -370,31 +381,34 @@ const doubled = numbers.map((n) => n * 2);
 console.log(doubled); // [2, 4, 6, 8, 10]</code></pre>
                     </div>
 
-                    <div class="info-box info-box-warning">
-                        <div class="info-box-header">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <div class="info-box warning">
+                        <div class="info-box-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
                                 <line x1="12" y1="9" x2="12" y2="13"></line>
                                 <line x1="12" y1="17" x2="12.01" y2="17"></line>
                             </svg>
-                            <span>Callback Hell</span>
                         </div>
-                        <p>Nested callbacks can become hard to read and maintain. This is known as "callback hell" or "pyramid of doom". Modern JavaScript uses Promises and async/await to solve this problem (covered in a later topic).</p>
+                        <div class="info-box-content">
+                            <h4>Callback Hell</h4>
+                            <p>Too many nested callbacks create unreadable code ("callback hell"). Modern solutions like Promises and async/await make asynchronous code much cleaner.</p>
+                        </div>
                     </div>
                 
 
                 
-                    <h2>IIFE (Immediately Invoked Function Expression)</h2>
+                    <h2 id="iife">IIFE (Immediately Invoked Function Expression)</h2>
                     <p>An IIFE is a function that runs immediately after it's defined. It's useful for creating private scopes and avoiding global namespace pollution.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Basic IIFE syntax
@@ -459,17 +473,18 @@ console.log(calculator.getHistory());
                 
 
                 
-                    <h2>Recursion</h2>
+                    <h2 id="recursion">Recursion</h2>
                     <p>Recursion is when a function calls itself. It's useful for problems that can be broken down into smaller, similar subproblems.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Factorial: n! = n × (n-1) × (n-2) × ... × 1
@@ -541,36 +556,38 @@ clone.b.c = 999;
 console.log(original.b.c); // 2 (unchanged)</code></pre>
                     </div>
 
-                    <div class="info-box info-box-tip">
-                        <div class="info-box-header">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                                <path d="M2 17l10 5 10-5"></path>
-                                <path d="M2 12l10 5 10-5"></path>
+                    <div class="info-box success">
+                        <div class="info-box-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
                             </svg>
-                            <span>Recursion Tips</span>
                         </div>
-                        <ul>
-                            <li>Always have a base case to stop recursion</li>
-                            <li>Make sure each recursive call moves toward the base case</li>
+                        <div class="info-box-content">
+                            <h4>Recursion Tips</h4>
+                            <ul>
+                                <li>Always have a base case to stop recursion</li>
+                                <li>Make sure each recursive call moves toward the base case</li>
                             <li>Watch for stack overflow with very deep recursion</li>
                             <li>Consider tail call optimization for performance</li>
                         </ul>
+                        </div>
                     </div>
                 
 
                 
-                    <h2>The 'this' Keyword</h2>
+                    <h2 id="this-keyword">The 'this' Keyword</h2>
                     <p>The <code>this</code> keyword refers to the object that is executing the current function. Its value depends on how the function is called.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// 'this' in a method - refers to the object
@@ -638,13 +655,14 @@ const timer4 = {
 
                     <h3>call(), apply(), and bind()</h3>
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">function greet(greeting, punctuation) {
@@ -685,17 +703,18 @@ console.log(numbers.sum.call(moreNumbers)); // 60</code></pre>
                 
 
                 
-                    <h2>Currying</h2>
+                    <h2 id="currying">Currying</h2>
                     <p>Currying is a technique where a function with multiple arguments is transformed into a sequence of functions, each taking a single argument.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Regular function
@@ -764,17 +783,18 @@ console.log(curriedMultiply(2, 3, 4));    // 24</code></pre>
                 
 
                 
-                    <h2>Partial Application</h2>
+                    <h2 id="partial-application">Partial Application</h2>
                     <p>Partial application is creating a new function by pre-filling some arguments of an existing function.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Using bind() for partial application
@@ -823,10 +843,468 @@ getRequest("/users", {});
 postRequest("/users", { name: "John" });
 // POST https://api.example.com/users { name: "John" }</code></pre>
                     </div>
-                
+
+                    <h2 id="memoization">Memoization</h2>
+                    <p>Memoization is an optimization technique that caches function results based on their arguments. It's perfect for expensive computations that are called repeatedly with the same inputs.</p>
+
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Basic memoization
+function memoize(fn) {
+    const cache = new Map();
+    
+    return function(...args) {
+        const key = JSON.stringify(args);
+        
+        if (cache.has(key)) {
+            console.log("Cache hit for:", key);
+            return cache.get(key);
+        }
+        
+        console.log("Computing for:", key);
+        const result = fn.apply(this, args);
+        cache.set(key, result);
+        return result;
+    };
+}
+
+// Expensive fibonacci without memoization
+function slowFib(n) {
+    if (n <= 1) return n;
+    return slowFib(n - 1) + slowFib(n - 2);
+}
+
+// Memoized version - dramatically faster!
+const fastFib = memoize(function fib(n) {
+    if (n <= 1) return n;
+    return fastFib(n - 1) + fastFib(n - 2);
+});
+
+console.time("slowFib(35)");
+console.log(slowFib(35));  // Takes several seconds!
+console.timeEnd("slowFib(35)");
+
+console.time("fastFib(35)");
+console.log(fastFib(35));  // Nearly instant!
+console.timeEnd("fastFib(35)");
+
+// Memoization with WeakMap for object arguments
+function memoizeWithWeakMap(fn) {
+    const cache = new WeakMap();
+    
+    return function(obj) {
+        if (cache.has(obj)) {
+            return cache.get(obj);
+        }
+        
+        const result = fn(obj);
+        cache.set(obj, result);
+        return result;
+    };
+}
+
+// Memoize with custom key function
+function memoizeWithKeyFn(fn, keyFn) {
+    const cache = new Map();
+    
+    return function(...args) {
+        const key = keyFn ? keyFn(...args) : JSON.stringify(args);
+        
+        if (!cache.has(key)) {
+            cache.set(key, fn.apply(this, args));
+        }
+        
+        return cache.get(key);
+    };
+}
+
+// Example: memoize API calls
+const fetchUser = memoizeWithKeyFn(
+    async (userId) => {
+        const response = await fetch(`/api/users/${userId}`);
+        return response.json();
+    },
+    (userId) => `user-${userId}`
+);
+
+// Memoization with cache expiration
+function memoizeWithTTL(fn, ttlMs = 60000) {
+    const cache = new Map();
+    
+    return function(...args) {
+        const key = JSON.stringify(args);
+        const cached = cache.get(key);
+        
+        if (cached && Date.now() - cached.timestamp < ttlMs) {
+            return cached.value;
+        }
+        
+        const result = fn.apply(this, args);
+        cache.set(key, { value: result, timestamp: Date.now() });
+        return result;
+    };
+}</code></pre>
+                    </div>
+
+                    <div class="info-box warning">
+                        <div class="info-box-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                <line x1="12" y1="9" x2="12" y2="13"></line>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                        </div>
+                        <div class="info-box-content">
+                            <h4>When NOT to Memoize</h4>
+                            <ul>
+                                <li>Functions with side effects (API calls without caching strategy)</li>
+                                <li>Functions that return different results for same inputs (random, Date.now)</li>
+                                <li>Functions called with unique arguments each time</li>
+                                <li>When memory is more constrained than CPU</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h2 id="composition">Function Composition</h2>
+                    <p>Function composition is combining simple functions to build more complex ones. The output of one function becomes the input of the next.</p>
+
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Simple composition (right to left)
+const compose = (...fns) => (x) => 
+    fns.reduceRight((acc, fn) => fn(acc), x);
+
+// Pipe (left to right - more intuitive)
+const pipe = (...fns) => (x) => 
+    fns.reduce((acc, fn) => fn(acc), x);
+
+// Example functions
+const addOne = x => x + 1;
+const double = x => x * 2;
+const square = x => x * x;
+
+// Using compose (right to left)
+const composed = compose(square, double, addOne);
+console.log(composed(2));  // 36
+// Steps: 2 → addOne → 3 → double → 6 → square → 36
+
+// Using pipe (left to right)
+const piped = pipe(addOne, double, square);
+console.log(piped(2));     // 36
+// Same result, but reads in order of execution
+
+// Real-world example: text processing
+const trim = str => str.trim();
+const toLowerCase = str => str.toLowerCase();
+const replaceSpaces = str => str.replace(/\s+/g, '-');
+const removeSpecialChars = str => str.replace(/[^\w-]/g, '');
+
+const slugify = pipe(
+    trim,
+    toLowerCase,
+    replaceSpaces,
+    removeSpecialChars
+);
+
+console.log(slugify("  Hello World! How are you?  "));
+// "hello-world-how-are-you"
+
+// Compose with multiple arguments (point-free style)
+const map = fn => arr => arr.map(fn);
+const filter = pred => arr => arr.filter(pred);
+const reduce = (fn, init) => arr => arr.reduce(fn, init);
+
+const sum = reduce((a, b) => a + b, 0);
+const isEven = x => x % 2 === 0;
+const doubleNum = x => x * 2;
+
+const sumOfDoubledEvens = pipe(
+    filter(isEven),
+    map(doubleNum),
+    sum
+);
+
+console.log(sumOfDoubledEvens([1, 2, 3, 4, 5, 6]));
+// [2, 4, 6] → [4, 8, 12] → 24
+
+// Async composition
+const pipeAsync = (...fns) => (x) =>
+    fns.reduce(async (acc, fn) => fn(await acc), x);
+
+const fetchUser = async id => ({ id, name: "John" });
+const fetchPosts = async user => ({ ...user, posts: ["post1", "post2"] });
+const formatData = async data => ({ ...data, formatted: true });
+
+const getUserWithPosts = pipeAsync(fetchUser, fetchPosts, formatData);
+getUserWithPosts(1).then(console.log);
+// { id: 1, name: "John", posts: ["post1", "post2"], formatted: true }</code></pre>
+                    </div>
+
+                    <h2 id="trampolining">Trampolining</h2>
+                    <p>Trampolining is a technique to optimize recursive functions and avoid stack overflow by converting recursion to iteration.</p>
+
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Problem: Deep recursion causes stack overflow
+function factorialBad(n) {
+    if (n <= 1) return 1;
+    return n * factorialBad(n - 1);
+}
+// factorialBad(100000); // RangeError: Maximum call stack size exceeded
+
+// Trampoline function
+function trampoline(fn) {
+    return function(...args) {
+        let result = fn(...args);
+        
+        // Keep calling while result is a function
+        while (typeof result === "function") {
+            result = result();
+        }
+        
+        return result;
+    };
+}
+
+// Trampolined factorial
+function factorialTrampoline(n, acc = 1) {
+    if (n <= 1) return acc;
+    // Return a function instead of calling recursively
+    return () => factorialTrampoline(n - 1, n * acc);
+}
+
+const factorial = trampoline(factorialTrampoline);
+console.log(factorial(5));      // 120
+console.log(factorial(100));    // 9.33e157
+// console.log(factorial(100000)); // Works! No stack overflow
+
+// Trampolined sum
+function sumToN(n, acc = 0) {
+    if (n <= 0) return acc;
+    return () => sumToN(n - 1, acc + n);
+}
+
+const sum = trampoline(sumToN);
+console.log(sum(10));      // 55
+console.log(sum(10000));   // 50005000 (no stack overflow!)
+
+// Mutual recursion with trampoline
+function isEven(n) {
+    if (n === 0) return true;
+    return () => isOdd(n - 1);
+}
+
+function isOdd(n) {
+    if (n === 0) return false;
+    return () => isEven(n - 1);
+}
+
+const checkEven = trampoline(isEven);
+const checkOdd = trampoline(isOdd);
+
+console.log(checkEven(10000));  // true
+console.log(checkOdd(10001));   // true
+
+// Alternative: Convert to iteration manually
+function factorialIterative(n) {
+    let result = 1;
+    for (let i = 2; i <= n; i++) {
+        result *= i;
+    }
+    return result;
+}
+
+// When to use trampolining:
+// - Deep recursive algorithms
+// - Tail-recursive functions
+// - Mutual recursion
+// - When refactoring to iteration is complex</code></pre>
+                    </div>
+
+                    <h2 id="generators">Generator Functions</h2>
+                    <p>Generators are functions that can pause execution and resume later. They're perfect for lazy evaluation, infinite sequences, and implementing iterators.</p>
+
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Basic generator function (note the *)
+function* countUp() {
+    yield 1;
+    yield 2;
+    yield 3;
+}
+
+const counter = countUp();
+console.log(counter.next()); // { value: 1, done: false }
+console.log(counter.next()); // { value: 2, done: false }
+console.log(counter.next()); // { value: 3, done: false }
+console.log(counter.next()); // { value: undefined, done: true }
+
+// Generators are iterable
+for (const num of countUp()) {
+    console.log(num);  // 1, 2, 3
+}
+
+console.log([...countUp()]);  // [1, 2, 3]
+
+// Infinite sequence (lazy evaluation)
+function* infiniteNumbers(start = 0) {
+    let n = start;
+    while (true) {
+        yield n++;
+    }
+}
+
+const numbers = infiniteNumbers();
+console.log(numbers.next().value);  // 0
+console.log(numbers.next().value);  // 1
+console.log(numbers.next().value);  // 2
+// Doesn't create infinite array - values generated on demand
+
+// Taking N items from infinite generator
+function* take(n, iterable) {
+    let count = 0;
+    for (const item of iterable) {
+        if (count >= n) return;
+        yield item;
+        count++;
+    }
+}
+
+console.log([...take(5, infiniteNumbers())]);  // [0, 1, 2, 3, 4]
+
+// Passing values INTO generators
+function* conversation() {
+    const name = yield "What's your name?";
+    const age = yield `Hello, ${name}! How old are you?`;
+    return `${name} is ${age} years old.`;
+}
+
+const chat = conversation();
+console.log(chat.next().value);          // "What's your name?"
+console.log(chat.next("Alice").value);   // "Hello, Alice! How old are you?"
+console.log(chat.next(30).value);        // "Alice is 30 years old."
+
+// Generator for fibonacci sequence
+function* fibonacci() {
+    let [prev, curr] = [0, 1];
+    while (true) {
+        yield curr;
+        [prev, curr] = [curr, prev + curr];
+    }
+}
+
+console.log([...take(10, fibonacci())]);
+// [1, 1, 2, 3, 5, 8, 13, 21, 34, 55]
+
+// Composing generators with yield*
+function* letters() {
+    yield 'a';
+    yield 'b';
+    yield 'c';
+}
+
+function* numbers() {
+    yield 1;
+    yield 2;
+    yield 3;
+}
+
+function* combined() {
+    yield* letters();  // Delegate to another generator
+    yield* numbers();
+}
+
+console.log([...combined()]);  // ['a', 'b', 'c', 1, 2, 3]
+
+// Async generators (ES2018)
+async function* fetchPages(urls) {
+    for (const url of urls) {
+        const response = await fetch(url);
+        yield await response.json();
+    }
+}
+
+// Using async generator
+async function processPages() {
+    const urls = ['/api/page/1', '/api/page/2', '/api/page/3'];
+    
+    for await (const page of fetchPages(urls)) {
+        console.log(page);
+    }
+}
+
+// Custom iterable with generator
+const range = {
+    from: 1,
+    to: 5,
+    
+    *[Symbol.iterator]() {
+        for (let i = this.from; i <= this.to; i++) {
+            yield i;
+        }
+    }
+};
+
+console.log([...range]);  // [1, 2, 3, 4, 5]</code></pre>
+                    </div>
+
+                    <div class="info-box success">
+                        <div class="info-box-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                        </div>
+                        <div class="info-box-content">
+                            <h4>Generator Use Cases</h4>
+                            <ul>
+                                <li><strong>Lazy sequences:</strong> Generate values on demand without memory overhead</li>
+                                <li><strong>Infinite data:</strong> Model infinite streams like Fibonacci, primes</li>
+                                <li><strong>Pagination:</strong> Fetch data page by page as needed</li>
+                                <li><strong>State machines:</strong> Model complex state transitions</li>
+                                <li><strong>Cooperative multitasking:</strong> Simulate concurrency</li>
+                            </ul>
+                        </div>
+                    </div>
 
                 
-                    <h2>Summary</h2>
+                    <h2 id="summary">Summary</h2>
                     <div class="summary-grid">
                         <div class="summary-item">
                             <h4>Closures</h4>
@@ -861,14 +1339,14 @@ postRequest("/users", { name: "John" });
                             <polyline points="15 18 9 12 15 6"></polyline>
                         </svg>
                         <div>
-                            <span class="nav-label">Previous</span>
-                            <span class="nav-title">Data Structures</span>
+                            <div class="topic-nav-label">Previous</div>
+                            <div class="topic-nav-title">Data Structures</div>
                         </div>
                     </a>
                     <a href="07-array-methods.html" class="topic-nav-link next">
                         <div>
-                            <span class="nav-label">Next</span>
-                            <span class="nav-title">Array Methods</span>
+                            <div class="topic-nav-label">Next</div>
+                            <div class="topic-nav-title">Array Methods</div>
                         </div>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <polyline points="9 18 15 12 9 6"></polyline>
@@ -891,6 +1369,10 @@ postRequest("/users", { name: "John" });
                     <li><a href="#this-keyword">The 'this' Keyword</a></li>
                     <li><a href="#currying">Currying</a></li>
                     <li><a href="#partial-application">Partial Application</a></li>
+                    <li><a href="#memoization">Memoization</a></li>
+                    <li><a href="#composition">Function Composition</a></li>
+                    <li><a href="#trampolining">Trampolining</a></li>
+                    <li><a href="#generators">Generator Functions</a></li>
                     <li><a href="#summary">Summary</a></li>
                 </ul>
             </div>

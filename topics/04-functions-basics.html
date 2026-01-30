@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -16,17 +16,22 @@
                     <polyline points="2 17 12 22 22 17"></polyline>
                     <polyline points="2 12 12 17 22 12"></polyline>
                 </svg>
-                JS Guide
+                <span>JS Guide</span>
             </a>
             <div class="nav-search">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="8"></circle>
                     <path d="m21 21-4.35-4.35"></path>
                 </svg>
-                <input type="text" placeholder="Search topics..." id="searchInput">
-                <div class="search-results" id="searchResults"></div>
+                <input type="text" id="search-input" placeholder="Search topics...">
             </div>
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+            <div class="nav-links">
+                <a href="../index.html#foundations" class="nav-link">Foundations</a>
+                <a href="../index.html#intermediate" class="nav-link">Intermediate</a>
+                <a href="../index.html#advanced" class="nav-link">Advanced</a>
+                <a href="../index.html#expert" class="nav-link">Expert</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="3" y1="12" x2="21" y2="12"></line>
                     <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -57,7 +62,7 @@
                         <circle cx="12" cy="12" r="10"></circle>
                         <polyline points="12 6 12 12 16 14"></polyline>
                     </svg>
-                    30 min read
+                    45 min read
                 </span>
                 <span class="topic-level beginner">Beginner</span>
             </div>
@@ -72,36 +77,39 @@
             <h2 id="what-are-functions">What Are Functions?</h2>
             <p>A function is a reusable block of code designed to perform a specific task. Functions help you organize code, avoid repetition, and make your programs more modular and maintainable.</p>
             
-            <div class="info-box">
-                        <div class="info-box-header">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <line x1="12" y1="16" x2="12" y2="12"></line>
-                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                            </svg>
-                            <span>Why Use Functions?</span>
-                        </div>
-                        <ul>
-                            <li><strong>Reusability:</strong> Write once, use many times</li>
-                            <li><strong>Organization:</strong> Break complex problems into smaller pieces</li>
-                            <li><strong>Maintainability:</strong> Fix bugs in one place</li>
-                            <li><strong>Abstraction:</strong> Hide complex implementation details</li>
-                        </ul>
-                    </div>
+            <div class="info-box info">
+                <div class="info-box-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 16v-4"></path>
+                        <path d="M12 8h.01"></path>
+                    </svg>
+                </div>
+                <div class="info-box-content">
+                    <h4>Why Use Functions?</h4>
+                    <ul>
+                        <li><strong>Reusability:</strong> Write once, use many times</li>
+                        <li><strong>Organization:</strong> Break complex problems into smaller pieces</li>
+                        <li><strong>Maintainability:</strong> Fix bugs in one place</li>
+                        <li><strong>Abstraction:</strong> Hide complex implementation details</li>
+                    </ul>
+                </div>
+            </div>
                 
 
                 
-                    <h2>Function Declarations</h2>
+                    <h2 id="function-declarations">Function Declarations</h2>
                     <p>The most traditional way to create a function is using a function declaration. It starts with the <code>function</code> keyword, followed by a name, parameters, and the function body.</p>
                     
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Basic function declaration
@@ -133,13 +141,14 @@ addNumbers(10, 20); // Output: 30</code></pre>
                     <p>Function declarations are hoisted to the top of their scope. This means you can call a function before it's defined in your code:</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// This works due to hoisting!
@@ -152,17 +161,18 @@ function sayHello() {
                 
 
                 
-                    <h2>Function Expressions</h2>
+                    <h2 id="function-expressions">Function Expressions</h2>
                     <p>A function expression creates a function and assigns it to a variable. The function can be named or anonymous (unnamed).</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Anonymous function expression
@@ -188,16 +198,17 @@ const multiply = function(a, b) {
 console.log(multiply(4, 7)); // Output: 28</code></pre>
                     </div>
 
-                    <div class="info-box info-box-warning">
-                        <div class="info-box-header">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <div class="info-box warning">
+                        <div class="info-box-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
                                 <line x1="12" y1="9" x2="12" y2="13"></line>
                                 <line x1="12" y1="17" x2="12.01" y2="17"></line>
                             </svg>
-                            <span>No Hoisting!</span>
                         </div>
-                        <p>Unlike function declarations, function expressions are NOT hoisted. You must define them before calling them:</p>
+                        <div class="info-box-content">
+                            <h4>No Hoisting!</h4>
+                            <p>Unlike function declarations, function expressions are NOT hoisted. You must define them before calling them:</p>
                         <pre><code class="language-javascript">// This will throw an error!
 // greet(); // Error: Cannot access 'greet' before initialization
 
@@ -206,21 +217,23 @@ const greet = function() {
 };
 
 greet(); // This works</code></pre>
+                        </div>
                     </div>
                 
 
                 
-                    <h2>Arrow Functions</h2>
+                    <h2 id="arrow-functions">Arrow Functions</h2>
                     <p>Arrow functions provide a shorter syntax for writing function expressions. Introduced in ES6, they're especially useful for short, simple functions.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Traditional function expression
@@ -265,13 +278,14 @@ console.log(greetUser("Alice")); // Output: Welcome, Alice!</code></pre>
                     <p>When returning an object literal with the concise syntax, wrap it in parentheses:</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Wrong - JavaScript thinks {} is a code block
@@ -289,17 +303,18 @@ console.log(createPerson("John", 30));
                 
 
                 
-                    <h2>Parameters and Arguments</h2>
+                    <h2 id="parameters-arguments">Parameters and Arguments</h2>
                     <p>Parameters are variables listed in a function's definition. Arguments are the actual values passed when calling the function.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">//          parameters
@@ -317,13 +332,14 @@ greet("Alice", 25); // Output: Alice is 25 years old</code></pre>
                     <p>You can set default values for parameters. If no argument is provided, the default is used:</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Default parameter values
@@ -361,13 +377,14 @@ greetFormal("John", "Doe"); // Output: Welcome, John Doe!</code></pre>
                     <p>Rest parameters allow a function to accept an indefinite number of arguments as an array:</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Rest parameter collects all arguments into an array
@@ -408,17 +425,18 @@ console.log(average(10, 20, 30)); // Output: 20</code></pre>
                 
 
                 
-                    <h2>Return Values</h2>
+                    <h2 id="return-values">Return Values</h2>
                     <p>Functions can return a value using the <code>return</code> statement. Once <code>return</code> executes, the function stops immediately.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Returning a value
@@ -473,13 +491,14 @@ console.log(earlyExit(5));  // Output: 10</code></pre>
                     <p>JavaScript functions can only return one value, but you can return an array or object containing multiple values:</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Return an array
@@ -522,17 +541,18 @@ console.log(results);
                 
 
                 
-                    <h2>Function Scope</h2>
+                    <h2 id="scope">Function Scope</h2>
                     <p>Variables declared inside a function are local to that function and cannot be accessed from outside. This is called function scope.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Local scope
@@ -585,31 +605,33 @@ function outer() {
 outer();</code></pre>
                     </div>
 
-                    <div class="info-box info-box-tip">
-                        <div class="info-box-header">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                                <path d="M2 17l10 5 10-5"></path>
-                                <path d="M2 12l10 5 10-5"></path>
+                    <div class="info-box success">
+                        <div class="info-box-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
                             </svg>
-                            <span>Best Practice</span>
                         </div>
-                        <p>Prefer local variables over global ones. Global variables can be modified from anywhere, making bugs harder to track. Keep your functions self-contained when possible.</p>
+                        <div class="info-box-content">
+                            <h4>Best Practice</h4>
+                            <p>Prefer local variables over global ones. Global variables can be modified from anywhere, making bugs harder to track. Keep your functions self-contained when possible.</p>
+                        </div>
                     </div>
                 
 
                 
-                    <h2>Functions as Values</h2>
+                    <h2 id="functions-as-values">Functions as Values</h2>
                     <p>In JavaScript, functions are first-class citizens. This means functions can be assigned to variables, passed as arguments, and returned from other functions.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Functions stored in variables
@@ -666,7 +688,378 @@ console.log(triple(5));  // Output: 15</code></pre>
                 
 
                 
-                    <h2>Summary</h2>
+                    <h2 id="iife">IIFE (Immediately Invoked Function Expression)</h2>
+                    <p>An IIFE is a function that runs as soon as it's defined. It's a pattern used to create private scope and avoid polluting the global namespace.</p>
+
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">IIFE Patterns</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Basic IIFE syntax
+(function() {
+    console.log("I run immediately!");
+})();
+
+// IIFE with arrow function
+(() => {
+    console.log("Arrow IIFE!");
+})();
+
+// IIFE with parameters
+(function(name) {
+    console.log(`Hello, ${name}!`);
+})("World");
+
+// IIFE returning a value
+const result = (function() {
+    const privateValue = 42;
+    return privateValue * 2;
+})();
+console.log(result); // 84
+
+// Creating private scope (Module Pattern)
+const counter = (function() {
+    let count = 0;  // Private variable
+    
+    return {
+        increment: function() { count++; },
+        decrement: function() { count--; },
+        getCount: function() { return count; }
+    };
+})();
+
+counter.increment();
+counter.increment();
+console.log(counter.getCount()); // 2
+// console.log(count); // Error! count is private
+
+// Avoiding global variable conflicts
+(function($, window, undefined) {
+    // $ is guaranteed to be jQuery here
+    // window is the global object
+    // undefined is truly undefined (can't be reassigned)
+    console.log("Safe scope!");
+})(jQuery, window);
+
+// Async IIFE (useful for top-level await alternative)
+(async function() {
+    const data = await fetchSomeData();
+    console.log(data);
+})();
+
+// Or with arrow syntax
+(async () => {
+    const data = await fetchSomeData();
+    console.log(data);
+})();</code></pre>
+                    </div>
+
+                    <div class="info-box info">
+                        <div class="info-box-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 16v-4"></path>
+                                <path d="M12 8h.01"></path>
+                            </svg>
+                        </div>
+                        <div class="info-box-content">
+                            <h4>Modern Alternative</h4>
+                            <p>With ES6 modules, IIFEs are less common since modules have their own scope. However, IIFEs are still useful in scripts, browser console, and when you need immediate execution with private scope.</p>
+                        </div>
+                    </div>
+                
+
+                
+                    <h2 id="naming-conventions">Function Naming Conventions</h2>
+                    <p>Good function names make code self-documenting. Follow these conventions used by professional developers:</p>
+
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">Naming Conventions</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// 1. Use verb + noun for action functions
+function getUserData(userId) { }
+function calculateTotalPrice(items) { }
+function sendEmailNotification(recipient, message) { }
+function validateFormInput(input) { }
+
+// 2. Use "is", "has", "can", "should" for boolean returns
+function isValidEmail(email) { return email.includes("@"); }
+function hasPermission(user, action) { return user.roles.includes(action); }
+function canEdit(document, user) { return document.ownerId === user.id; }
+function shouldUpdate(oldData, newData) { return oldData !== newData; }
+
+// 3. Use "get" for retrieving values (no side effects)
+function getName() { return this.name; }
+function getFormattedDate(date) { return date.toISOString(); }
+function getRandomNumber(min, max) { return Math.random() * (max - min) + min; }
+
+// 4. Use "set" for assigning values
+function setUserName(name) { this.name = name; }
+function setTheme(theme) { document.body.className = theme; }
+
+// 5. Use "create", "make", "build" for factory functions
+function createUser(name, email) { return { name, email }; }
+function makeRequest(url, options) { return fetch(url, options); }
+function buildQueryString(params) { return new URLSearchParams(params); }
+
+// 6. Use "handle" for event handlers
+function handleClick(event) { }
+function handleFormSubmit(event) { }
+function handleKeyPress(event) { }
+
+// 7. Use "on" for callbacks/listeners
+function onUserLogin(callback) { }
+function onDataReceived(data) { }
+function onError(error) { }
+
+// 8. Use "init", "setup" for initialization
+function initApp() { }
+function setupEventListeners() { }
+function initializeDatabase() { }
+
+// 9. Async operations: use "fetch", "load", "save"
+async function fetchUserProfile(userId) { }
+async function loadConfiguration() { }
+async function saveChanges(data) { }
+
+// 10. Transformations: "to", "from", "convert", "parse", "format"
+function toUpperCase(str) { return str.toUpperCase(); }
+function fromJSON(jsonString) { return JSON.parse(jsonString); }
+function convertToArray(iterable) { return Array.from(iterable); }
+function parseDate(dateString) { return new Date(dateString); }
+function formatCurrency(amount) { return `$${amount.toFixed(2)}`; }</code></pre>
+                    </div>
+                
+
+                
+                    <h2 id="pure-functions">Introduction to Pure Functions</h2>
+                    <p>A pure function always returns the same output for the same input and has no side effects. Pure functions are predictable, testable, and easy to reason about.</p>
+
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">Pure vs Impure Functions</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// ✅ PURE FUNCTION - same input always gives same output
+function add(a, b) {
+    return a + b;
+}
+console.log(add(2, 3)); // Always 5
+console.log(add(2, 3)); // Always 5
+
+// ✅ PURE - no external dependencies
+function calculateArea(width, height) {
+    return width * height;
+}
+
+// ✅ PURE - doesn't modify input
+function addItemToArray(arr, item) {
+    return [...arr, item]; // Returns NEW array
+}
+
+const original = [1, 2, 3];
+const updated = addItemToArray(original, 4);
+console.log(original); // [1, 2, 3] - unchanged!
+console.log(updated);  // [1, 2, 3, 4]
+
+// ❌ IMPURE - modifies external state
+let total = 0;
+function addToTotal(amount) {
+    total += amount; // Side effect: modifies external variable
+    return total;
+}
+console.log(addToTotal(10)); // 10
+console.log(addToTotal(10)); // 20 - different output for same input!
+
+// ❌ IMPURE - modifies input (mutation)
+function addItemBad(arr, item) {
+    arr.push(item); // Modifies the original array!
+    return arr;
+}
+
+// ❌ IMPURE - depends on external state
+let taxRate = 0.1;
+function calculateTax(amount) {
+    return amount * taxRate; // Depends on external taxRate
+}
+
+// ❌ IMPURE - has side effects (I/O, DOM, etc.)
+function logMessage(message) {
+    console.log(message); // Side effect: I/O
+}
+
+function updateDOM(elementId, content) {
+    document.getElementById(elementId).textContent = content; // Side effect
+}
+
+// ✅ Making impure functions more pure
+// Inject dependencies as parameters
+function calculateTaxPure(amount, rate) {
+    return amount * rate;
+}
+
+// Return new objects instead of mutating
+function updateUser(user, updates) {
+    return { ...user, ...updates }; // Returns new object
+}</code></pre>
+                    </div>
+
+                    <div class="info-box success">
+                        <div class="info-box-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                        </div>
+                        <div class="info-box-content">
+                            <h4>Benefits of Pure Functions</h4>
+                            <ul>
+                                <li><strong>Predictable:</strong> Same input always gives same output</li>
+                                <li><strong>Testable:</strong> Easy to test without mocking</li>
+                                <li><strong>Cacheable:</strong> Results can be memoized</li>
+                                <li><strong>Parallelizable:</strong> Safe to run concurrently</li>
+                            </ul>
+                        </div>
+                    </div>
+                
+
+                
+                    <h2 id="jsdoc">Documenting Functions with JSDoc</h2>
+                    <p>JSDoc is a standard way to document JavaScript code. It provides type hints, parameter descriptions, and generates documentation.</p>
+
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JSDoc Examples</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">/**
+ * Calculates the sum of two numbers.
+ * @param {number} a - The first number.
+ * @param {number} b - The second number.
+ * @returns {number} The sum of a and b.
+ */
+function add(a, b) {
+    return a + b;
+}
+
+/**
+ * Greets a user by name.
+ * @param {string} name - The user's name.
+ * @param {string} [greeting="Hello"] - Optional greeting phrase.
+ * @returns {string} The greeting message.
+ * @example
+ * greet("Alice");           // "Hello, Alice!"
+ * greet("Bob", "Welcome");  // "Welcome, Bob!"
+ */
+function greet(name, greeting = "Hello") {
+    return `${greeting}, ${name}!`;
+}
+
+/**
+ * Represents a user in the system.
+ * @typedef {Object} User
+ * @property {number} id - The user's unique identifier.
+ * @property {string} name - The user's display name.
+ * @property {string} email - The user's email address.
+ * @property {boolean} [isAdmin=false] - Whether the user has admin privileges.
+ */
+
+/**
+ * Fetches a user by their ID.
+ * @param {number} userId - The ID of the user to fetch.
+ * @returns {Promise&lt;User&gt;} A promise that resolves to the user object.
+ * @throws {Error} If the user is not found.
+ * @async
+ */
+async function fetchUser(userId) {
+    const response = await fetch(`/api/users/${userId}`);
+    if (!response.ok) {
+        throw new Error(`User ${userId} not found`);
+    }
+    return response.json();
+}
+
+/**
+ * Filters an array based on a predicate function.
+ * @template T
+ * @param {T[]} array - The array to filter.
+ * @param {function(T): boolean} predicate - The filter function.
+ * @returns {T[]} A new array with elements that pass the test.
+ */
+function filterArray(array, predicate) {
+    return array.filter(predicate);
+}
+
+/**
+ * @deprecated Use newFunction() instead.
+ * @see newFunction
+ */
+function oldFunction() {
+    // ...
+}
+
+/**
+ * Configuration options for the API client.
+ * @typedef {Object} APIConfig
+ * @property {string} baseUrl - The base URL for API requests.
+ * @property {number} [timeout=5000] - Request timeout in milliseconds.
+ * @property {Object.&lt;string, string&gt;} [headers] - Custom headers.
+ */
+
+/**
+ * Creates an API client with the given configuration.
+ * @param {APIConfig} config - The configuration object.
+ * @returns {Object} The API client instance.
+ */
+function createAPIClient(config) {
+    // Implementation...
+}</code></pre>
+                    </div>
+
+                    <div class="info-box info">
+                        <div class="info-box-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 16v-4"></path>
+                                <path d="M12 8h.01"></path>
+                            </svg>
+                        </div>
+                        <div class="info-box-content">
+                            <h4>VS Code Integration</h4>
+                            <p>VS Code automatically reads JSDoc comments and provides IntelliSense, type checking, and hover documentation. This gives you TypeScript-like benefits without leaving JavaScript!</p>
+                        </div>
+                    </div>
+                
+
+                
+                    <h2 id="summary">Summary</h2>
                     <div class="summary-grid">
                         <div class="summary-item">
                             <h4>Function Declaration</h4>
@@ -732,6 +1125,10 @@ console.log(triple(5));  // Output: 15</code></pre>
                     <li><a href="#return-values">Return Values</a></li>
                     <li><a href="#scope">Function Scope</a></li>
                     <li><a href="#functions-as-values">Functions as Values</a></li>
+                    <li><a href="#iife">IIFE Pattern</a></li>
+                    <li><a href="#naming-conventions">Naming Conventions</a></li>
+                    <li><a href="#pure-functions">Pure Functions</a></li>
+                    <li><a href="#jsdoc">JSDoc Documentation</a></li>
                     <li><a href="#summary">Summary</a></li>
                 </ul>
             </div>

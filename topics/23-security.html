@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -19,7 +19,7 @@
                 JS Guide
             </a>
             <div class="nav-search">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="8"></circle>
                     <path d="m21 21-4.35-4.35"></path>
                 </svg>
@@ -32,7 +32,8 @@
                     <line x1="3" y1="6" x2="21" y2="6"></line>
                     <line x1="3" y1="18" x2="21" y2="18"></line>
                 </svg>
-            </button>
+                                Copy
+                            </button>
         </div>
     </nav>
 
@@ -57,7 +58,7 @@
                         <circle cx="12" cy="12" r="10"></circle>
                         <polyline points="12 6 12 12 16 14"></polyline>
                     </svg>
-                    20 min read
+                    45 min read
                 </span>
                 <span class="topic-level intermediate">Intermediate</span>
             </div>
@@ -74,13 +75,14 @@
                     <p>XSS occurs when attackers inject malicious scripts into web pages viewed by other users.</p>
                     
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// VULNERABLE: Using innerHTML with user input
@@ -153,13 +155,14 @@ function sanitizeURL(url) {
                     <p>CSRF tricks users into performing unwanted actions on sites where they're authenticated.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// CSRF Protection: Include token in requests
@@ -214,13 +217,14 @@ async function secureRequest(url, options = {}) {
                     <p>Prevent code injection through proper input handling.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// NEVER use eval with user input
@@ -280,13 +284,14 @@ db.query("SELECT * FROM users WHERE id = ?", [userId]);</code></pre>
                     <p>Protect sensitive data in transit and storage.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// ===== Sensitive Data Storage =====
@@ -361,13 +366,14 @@ if (location.protocol !== "https:" && location.hostname !== "localhost") {
                     <p>CSP helps prevent XSS by controlling which resources can be loaded.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>HTML</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">HTML</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-html">&lt;!-- CSP via meta tag --&gt;
@@ -383,13 +389,14 @@ if (location.protocol !== "https:" && location.hostname !== "localhost") {
                     </div>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// CSP Directives:
@@ -427,13 +434,14 @@ if (location.protocol !== "https:" && location.hostname !== "localhost") {
                     <p>General guidelines for writing secure JavaScript code.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// 1. Use strict mode
@@ -491,7 +499,337 @@ function logSecurityEvent(type, details) {
 // X-XSS-Protection: 1; mode=block
 // Strict-Transport-Security: max-age=31536000</code></pre>
                     </div>
-                
+
+
+                <!-- Authentication -->
+                <h2 id="authentication">Authentication Best Practices</h2>
+                <p>Secure authentication protects user accounts from unauthorized access. Follow these patterns to implement robust authentication.</p>
+
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span>JavaScript - Secure Authentication</span>
+                        <button class="code-block-copy">Copy</button>
+                    </div>
+                    <pre><code class="language-javascript">// JWT handling
+class AuthManager {
+    #accessToken = null;
+    #refreshToken = null;
+    
+    setTokens(access, refresh) {
+        this.#accessToken = access;
+        this.#refreshToken = refresh;
+        
+        // Store refresh token securely (HttpOnly cookie preferred)
+        // Never store in localStorage for sensitive apps
+    }
+    
+    async getValidToken() {
+        if (!this.#accessToken) return null;
+        
+        // Check if token is expired
+        const payload = this.decodeToken(this.#accessToken);
+        if (payload.exp * 1000 < Date.now()) {
+            return await this.refreshAccessToken();
+        }
+        
+        return this.#accessToken;
+    }
+    
+    decodeToken(token) {
+        // Decode payload (don't trust without server verification)
+        const payload = token.split('.')[1];
+        return JSON.parse(atob(payload));
+    }
+    
+    async refreshAccessToken() {
+        try {
+            const response = await fetch('/api/refresh', {
+                method: 'POST',
+                credentials: 'include' // Include HttpOnly cookie
+            });
+            
+            if (!response.ok) {
+                this.logout();
+                return null;
+            }
+            
+            const { accessToken } = await response.json();
+            this.#accessToken = accessToken;
+            return accessToken;
+        } catch {
+            this.logout();
+            return null;
+        }
+    }
+    
+    logout() {
+        this.#accessToken = null;
+        this.#refreshToken = null;
+        // Clear cookies server-side
+        fetch('/api/logout', { method: 'POST', credentials: 'include' });
+    }
+}
+
+// Password strength validation
+function validatePassword(password) {
+    const checks = {
+        length: password.length >= 12,
+        uppercase: /[A-Z]/.test(password),
+        lowercase: /[a-z]/.test(password),
+        number: /[0-9]/.test(password),
+        special: /[!@#$%^&*(),.?":{}|<>]/.test(password)
+    };
+    
+    const passed = Object.values(checks).filter(Boolean).length;
+    
+    return {
+        valid: passed >= 4 && checks.length,
+        score: passed,
+        checks
+    };
+}
+
+// Brute force protection (client-side delay)
+class LoginThrottle {
+    constructor() {
+        this.attempts = 0;
+        this.lockoutUntil = 0;
+    }
+    
+    canAttempt() {
+        if (Date.now() < this.lockoutUntil) {
+            const remaining = Math.ceil((this.lockoutUntil - Date.now()) / 1000);
+            return { allowed: false, waitSeconds: remaining };
+        }
+        return { allowed: true };
+    }
+    
+    recordFailure() {
+        this.attempts++;
+        if (this.attempts >= 5) {
+            // Exponential backoff: 30s, 60s, 120s...
+            const lockoutSeconds = Math.min(30 * Math.pow(2, this.attempts - 5), 3600);
+            this.lockoutUntil = Date.now() + lockoutSeconds * 1000;
+        }
+    }
+    
+    recordSuccess() {
+        this.attempts = 0;
+        this.lockoutUntil = 0;
+    }
+}</code></pre>
+                </div>
+
+
+                <!-- Input Validation -->
+                <h2 id="input-validation">Input Validation & Sanitization</h2>
+                <p>Validate and sanitize all user input to prevent injection attacks and data corruption.</p>
+
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span>JavaScript - Input Validation</span>
+                        <button class="code-block-copy">Copy</button>
+                    </div>
+                    <pre><code class="language-javascript">// Schema-based validation
+class Validator {
+    static string(value, { minLength = 0, maxLength = Infinity, pattern } = {}) {
+        if (typeof value !== 'string') return { valid: false, error: 'Must be a string' };
+        if (value.length < minLength) return { valid: false, error: `Minimum ${minLength} characters` };
+        if (value.length > maxLength) return { valid: false, error: `Maximum ${maxLength} characters` };
+        if (pattern && !pattern.test(value)) return { valid: false, error: 'Invalid format' };
+        return { valid: true };
+    }
+    
+    static email(value) {
+        const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!pattern.test(value)) return { valid: false, error: 'Invalid email' };
+        return { valid: true };
+    }
+    
+    static number(value, { min = -Infinity, max = Infinity } = {}) {
+        const num = Number(value);
+        if (isNaN(num)) return { valid: false, error: 'Must be a number' };
+        if (num < min) return { valid: false, error: `Minimum value is ${min}` };
+        if (num > max) return { valid: false, error: `Maximum value is ${max}` };
+        return { valid: true };
+    }
+    
+    static validate(data, schema) {
+        const errors = {};
+        
+        for (const [field, rules] of Object.entries(schema)) {
+            const value = data[field];
+            const result = rules(value);
+            
+            if (!result.valid) {
+                errors[field] = result.error;
+            }
+        }
+        
+        return {
+            valid: Object.keys(errors).length === 0,
+            errors
+        };
+    }
+}
+
+// Usage
+const userSchema = {
+    username: v => Validator.string(v, { minLength: 3, maxLength: 20, pattern: /^[a-zA-Z0-9_]+$/ }),
+    email: v => Validator.email(v),
+    age: v => Validator.number(v, { min: 13, max: 120 })
+};
+
+const result = Validator.validate(formData, userSchema);
+
+// HTML sanitization
+function sanitizeHTML(str) {
+    const temp = document.createElement('div');
+    temp.textContent = str;
+    return temp.innerHTML;
+}
+
+// More robust sanitization with DOMPurify
+// import DOMPurify from 'dompurify';
+// const clean = DOMPurify.sanitize(dirty);
+
+// URL validation
+function isValidURL(string) {
+    try {
+        const url = new URL(string);
+        return ['http:', 'https:'].includes(url.protocol);
+    } catch {
+        return false;
+    }
+}
+
+// Safe redirect
+function safeRedirect(url, allowedDomains = []) {
+    try {
+        const parsed = new URL(url, window.location.origin);
+        
+        // Only allow same-origin or whitelisted domains
+        if (parsed.origin === window.location.origin) {
+            window.location.href = url;
+            return true;
+        }
+        
+        if (allowedDomains.includes(parsed.hostname)) {
+            window.location.href = url;
+            return true;
+        }
+        
+        console.warn('Blocked redirect to:', url);
+        return false;
+    } catch {
+        console.error('Invalid URL:', url);
+        return false;
+    }
+}</code></pre>
+                </div>
+
+
+                <!-- HTTPS & Secure Communication -->
+                <h2 id="secure-communication">Secure Communication</h2>
+                <p>Ensure all data transmission is encrypted and protected against interception.</p>
+
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span>JavaScript - Secure Communication</span>
+                        <button class="code-block-copy">Copy</button>
+                    </div>
+                    <pre><code class="language-javascript">// Force HTTPS
+if (location.protocol !== 'https:' && location.hostname !== 'localhost') {
+    location.replace(`https:${location.href.substring(location.protocol.length)}`);
+}
+
+// Secure fetch wrapper
+async function secureFetch(url, options = {}) {
+    // Enforce HTTPS
+    const parsedURL = new URL(url, window.location.origin);
+    if (parsedURL.protocol !== 'https:' && parsedURL.hostname !== 'localhost') {
+        throw new Error('HTTPS required');
+    }
+    
+    // Add security headers
+    const secureOptions = {
+        ...options,
+        credentials: 'same-origin', // Or 'include' for cross-origin with cookies
+        headers: {
+            ...options.headers,
+            'Content-Type': 'application/json'
+        }
+    };
+    
+    // Add CSRF token if available
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+    if (csrfToken) {
+        secureOptions.headers['X-CSRF-Token'] = csrfToken;
+    }
+    
+    return fetch(url, secureOptions);
+}
+
+// Subresource Integrity check
+async function loadScriptWithSRI(url, expectedHash) {
+    const response = await fetch(url);
+    const content = await response.text();
+    
+    // Calculate hash
+    const encoder = new TextEncoder();
+    const data = encoder.encode(content);
+    const hashBuffer = await crypto.subtle.digest('SHA-384', data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    const hashBase64 = btoa(String.fromCharCode(...hashArray));
+    
+    if (`sha384-${hashBase64}` !== expectedHash) {
+        throw new Error('Script integrity check failed');
+    }
+    
+    // Safe to execute
+    const script = document.createElement('script');
+    script.textContent = content;
+    document.head.appendChild(script);
+}
+
+// Encrypt sensitive data before storage
+async function encryptForStorage(data, key) {
+    const encoder = new TextEncoder();
+    const dataBuffer = encoder.encode(JSON.stringify(data));
+    
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    
+    const encrypted = await crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv },
+        key,
+        dataBuffer
+    );
+    
+    return {
+        iv: Array.from(iv),
+        data: Array.from(new Uint8Array(encrypted))
+    };
+}</code></pre>
+                </div>
+
+                <div class="info-box info-box-warning">
+                    <div class="info-box-header">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                        <span>Security Checklist</span>
+                    </div>
+                    <ul>
+                        <li><strong>Never</strong> trust user input - always validate and sanitize</li>
+                        <li><strong>Use HTTPS</strong> for all production traffic</li>
+                        <li><strong>Implement CSP</strong> to prevent XSS attacks</li>
+                        <li><strong>Use HttpOnly cookies</strong> for sensitive tokens</li>
+                        <li><strong>Keep dependencies updated</strong> - run npm audit regularly</li>
+                        <li><strong>Limit permissions</strong> - principle of least privilege</li>
+                    </ul>
+                </div>
 
                 
                     <h2 id="summary">Summary</h2>
@@ -557,6 +895,9 @@ function logSecurityEvent(type, details) {
                     <li><a href="#data-security">Data Security</a></li>
                     <li><a href="#csp">Content Security Policy</a></li>
                     <li><a href="#best-practices">Best Practices</a></li>
+                    <li><a href="#authentication">Authentication</a></li>
+                    <li><a href="#input-validation">Input Validation</a></li>
+                    <li><a href="#secure-communication">Secure Communication</a></li>
                     <li><a href="#summary">Summary</a></li>
                 </ul>
             </div>

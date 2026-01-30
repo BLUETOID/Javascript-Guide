@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -19,7 +19,7 @@
                 JS Guide
             </a>
             <div class="nav-search">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="8"></circle>
                     <path d="m21 21-4.35-4.35"></path>
                 </svg>
@@ -32,7 +32,8 @@
                     <line x1="3" y1="6" x2="21" y2="6"></line>
                     <line x1="3" y1="18" x2="21" y2="18"></line>
                 </svg>
-            </button>
+                                Copy
+                            </button>
         </div>
     </nav>
 
@@ -57,7 +58,7 @@
                         <circle cx="12" cy="12" r="10"></circle>
                         <polyline points="12 6 12 12 16 14"></polyline>
                     </svg>
-                    20 min read
+                    45 min read
                 </span>
                 <span class="topic-level intermediate">Intermediate</span>
             </div>
@@ -96,13 +97,14 @@
                     <p>Before ES6 classes, JavaScript used constructor functions to create objects. They're still valid and help understand how classes work under the hood.</p>
                     
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Constructor function (convention: PascalCase)
@@ -136,13 +138,14 @@ console.log(person1 instanceof Person); // true
                     <p>Adding methods to the prototype is more memory-efficient, as all instances share the same method.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">function Person(name, age) {
@@ -180,13 +183,14 @@ console.log(Object.getPrototypeOf(alice) === Person.prototype); // true (preferr
                     <p>ES6 introduced the <code>class</code> syntax, providing cleaner syntax for creating objects and handling inheritance. It's syntactic sugar over prototypes.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">class Person {
@@ -238,13 +242,14 @@ console.log(alice.age);  // 26</code></pre>
                     <p>Static members belong to the class itself, not to instances. They're useful for utility functions and class-level data.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">class MathUtils {
@@ -316,13 +321,14 @@ console.log(admin.isAdmin); // true</code></pre>
                     <p>Private class members (prefixed with <code>#</code>) can only be accessed within the class. This enables true encapsulation.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">class BankAccount {
@@ -407,13 +413,14 @@ console.log(account.getHistory());
                     <p>Inheritance allows a class to extend another, inheriting its properties and methods while adding or overriding functionality.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Parent/Base class
@@ -492,13 +499,14 @@ console.log(cat instanceof Dog);    // false</code></pre>
                     <p>Polymorphism allows objects of different classes to be treated as objects of a common parent class, each responding appropriately to the same method call.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">class Shape {
@@ -580,13 +588,14 @@ console.log(totalArea(shapes)); // ~114.54</code></pre>
                     <p>Sometimes composition (having objects contain other objects) is more flexible than inheritance. JavaScript supports this pattern well.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// Behaviors as objects (mixins)
@@ -695,7 +704,309 @@ car.start();
                             <li>Use inheritance for clear hierarchies</li>
                         </ul>
                     </div>
-                
+
+                    <h2 id="prototypal-inheritance">Prototypal Inheritance Deep Dive</h2>
+                    <p>JavaScript's inheritance model is prototype-based, not class-based. Understanding prototypes is key to mastering JavaScript OOP.</p>
+
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Every object has an internal [[Prototype]] link
+const animal = {
+    alive: true,
+    breathe() {
+        console.log("Breathing...");
+    }
+};
+
+// Object.create() creates object with specified prototype
+const dog = Object.create(animal);
+dog.bark = function() {
+    console.log("Woof!");
+};
+
+console.log(dog.alive);     // true (inherited from animal)
+dog.breathe();              // "Breathing..." (inherited)
+dog.bark();                 // "Woof!" (own property)
+
+// Checking the prototype chain
+console.log(Object.getPrototypeOf(dog) === animal);  // true
+console.log(dog.__proto__ === animal);                // true (deprecated but works)
+
+// hasOwnProperty vs in operator
+console.log(dog.hasOwnProperty("bark"));   // true (own)
+console.log(dog.hasOwnProperty("alive"));  // false (inherited)
+console.log("alive" in dog);               // true (checks chain)
+
+// The prototype chain
+const poodle = Object.create(dog);
+poodle.breed = "Poodle";
+
+console.log(poodle.breed);   // "Poodle" (own)
+console.log(poodle.bark);    // function (from dog)
+console.log(poodle.alive);   // true (from animal)
+// Chain: poodle -> dog -> animal -> Object.prototype -> null
+
+// Object.create with property descriptors
+const car = Object.create(null, {  // null = no prototype
+    brand: {
+        value: "Toyota",
+        writable: true,
+        enumerable: true,
+        configurable: true
+    },
+    start: {
+        value: function() { console.log("Starting..."); },
+        writable: false
+    }
+});
+
+console.log(car.toString);  // undefined (no Object.prototype!)
+
+// Setting prototype dynamically
+const proto = { greet() { return "Hello!"; } };
+const obj = { name: "Test" };
+
+Object.setPrototypeOf(obj, proto);
+console.log(obj.greet());  // "Hello!"
+// Warning: setPrototypeOf is slow, avoid in performance-critical code</code></pre>
+                    </div>
+
+                    <h2 id="mixins">Mixins - Sharing Behavior</h2>
+                    <p>Mixins allow you to copy properties from multiple sources, enabling multiple inheritance-like behavior.</p>
+
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Basic mixin pattern
+const canSwim = {
+    swim() {
+        console.log(`${this.name} is swimming`);
+    }
+};
+
+const canFly = {
+    fly() {
+        console.log(`${this.name} is flying`);
+    }
+};
+
+const canWalk = {
+    walk() {
+        console.log(`${this.name} is walking`);
+    }
+};
+
+// Apply mixins to a class
+class Animal {
+    constructor(name) {
+        this.name = name;
+    }
+}
+
+class Duck extends Animal {}
+
+// Object.assign copies properties
+Object.assign(Duck.prototype, canSwim, canFly, canWalk);
+
+const donald = new Duck("Donald");
+donald.swim();  // "Donald is swimming"
+donald.fly();   // "Donald is flying"
+donald.walk();  // "Donald is walking"
+
+// Mixin factory function
+function withLogging(Base) {
+    return class extends Base {
+        log(message) {
+            console.log(`[${this.constructor.name}] ${message}`);
+        }
+    };
+}
+
+function withTimestamp(Base) {
+    return class extends Base {
+        get timestamp() {
+            return new Date().toISOString();
+        }
+    };
+}
+
+// Compose mixins
+class Service {}
+class LoggedService extends withTimestamp(withLogging(Service)) {}
+
+const service = new LoggedService();
+service.log("Started");         // "[LoggedService] Started"
+console.log(service.timestamp); // "2024-01-15T10:30:00.000Z"
+
+// Functional mixin pattern
+const withEventEmitter = (superclass) => class extends superclass {
+    #listeners = new Map();
+    
+    on(event, callback) {
+        if (!this.#listeners.has(event)) {
+            this.#listeners.set(event, []);
+        }
+        this.#listeners.get(event).push(callback);
+        return this;
+    }
+    
+    emit(event, ...args) {
+        const callbacks = this.#listeners.get(event) || [];
+        callbacks.forEach(cb => cb(...args));
+        return this;
+    }
+};
+
+class Button extends withEventEmitter(HTMLElement) {}
+
+// Mixin conflict resolution
+const mixin1 = { method() { return "one"; } };
+const mixin2 = { method() { return "two"; } };
+
+// Last one wins with Object.assign
+Object.assign(Target.prototype, mixin1, mixin2);
+new Target().method();  // "two"
+
+// Explicit composition for control
+class Target {
+    method() {
+        return mixin1.method.call(this) + "-" + mixin2.method.call(this);
+    }
+}</code></pre>
+                    </div>
+
+                    <h2 id="object-create-patterns">Object.create Patterns</h2>
+                    <p><code>Object.create</code> provides more control than classes for prototype-based patterns.</p>
+
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy
+                            </button>
+                        </div>
+                        <pre><code class="language-javascript">// Factory pattern with Object.create
+const personProto = {
+    greet() {
+        return `Hello, I'm ${this.name}`;
+    },
+    
+    introduce() {
+        return `${this.greet()}, aged ${this.age}`;
+    }
+};
+
+function createPerson(name, age) {
+    const person = Object.create(personProto);
+    person.name = name;
+    person.age = age;
+    return person;
+}
+
+const alice = createPerson("Alice", 30);
+console.log(alice.introduce()); // "Hello, I'm Alice, aged 30"
+
+// OLOO (Objects Linking to Other Objects) pattern
+const Widget = {
+    init(width, height) {
+        this.width = width;
+        this.height = height;
+        return this;  // Enable chaining
+    },
+    
+    render() {
+        console.log(`Widget: ${this.width}x${this.height}`);
+    }
+};
+
+const Button = Object.create(Widget);
+Button.setup = function(width, height, label) {
+    this.init(width, height);
+    this.label = label;
+    return this;
+};
+Button.render = function() {
+    Widget.render.call(this);  // Call "super"
+    console.log(`Label: ${this.label}`);
+};
+
+const submitBtn = Object.create(Button).setup(100, 40, "Submit");
+submitBtn.render();
+// "Widget: 100x40"
+// "Label: Submit"
+
+// Dictionary object (no prototype pollution)
+const dict = Object.create(null);
+dict.key = "value";
+console.log("toString" in dict);  // false (clean!)
+
+// Immutable prototype pattern
+const immutableProto = Object.freeze({
+    type: "immutable",
+    describe() {
+        return `This is ${this.type}`;
+    }
+});
+
+const obj = Object.create(immutableProto);
+obj.name = "Test";
+// immutableProto.type = "mutable"; // Error in strict mode
+
+// Delegation pattern
+const calculatorMethods = {
+    add(a, b) { return a + b; },
+    subtract(a, b) { return a - b; },
+    multiply(a, b) { return a * b; }
+};
+
+function Calculator() {
+    return Object.create(calculatorMethods);
+}
+
+const calc = Calculator();
+console.log(calc.add(5, 3));      // 8
+console.log(calc.multiply(4, 2)); // 8</code></pre>
+                    </div>
+
+                    <div class="info-box success">
+                        <div class="info-box-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                        </div>
+                        <div class="info-box-content">
+                            <h4>OOP Pattern Guidelines</h4>
+                            <ul>
+                                <li><strong>Classes:</strong> Best for clear hierarchies and familiar syntax</li>
+                                <li><strong>Object.create:</strong> When you need fine-grained prototype control</li>
+                                <li><strong>Mixins:</strong> For sharing behavior across unrelated classes</li>
+                                <li><strong>Composition:</strong> When inheritance doesn't fit (favor this!)</li>
+                                <li><strong>OLOO:</strong> For simpler, prototype-based design without classes</li>
+                            </ul>
+                        </div>
+                    </div>
 
                 
                     <h2 id="summary">Summary</h2>
@@ -763,6 +1074,9 @@ car.start();
                     <li><a href="#inheritance">Inheritance</a></li>
                     <li><a href="#polymorphism">Polymorphism</a></li>
                     <li><a href="#composition">Composition</a></li>
+                    <li><a href="#prototypal-inheritance">Prototypal Inheritance</a></li>
+                    <li><a href="#mixins">Mixins</a></li>
+                    <li><a href="#object-create-patterns">Object.create Patterns</a></li>
                     <li><a href="#summary">Summary</a></li>
                 </ul>
             </div>

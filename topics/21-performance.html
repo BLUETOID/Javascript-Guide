@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -19,7 +19,7 @@
                 JS Guide
             </a>
             <div class="nav-search">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="8"></circle>
                     <path d="m21 21-4.35-4.35"></path>
                 </svg>
@@ -32,7 +32,8 @@
                     <line x1="3" y1="6" x2="21" y2="6"></line>
                     <line x1="3" y1="18" x2="21" y2="18"></line>
                 </svg>
-            </button>
+                                Copy
+                            </button>
         </div>
     </nav>
 
@@ -71,13 +72,14 @@
                     <p>Use built-in APIs to measure and benchmark code performance.</p>
                     
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// console.time / console.timeEnd
@@ -142,13 +144,14 @@ benchmark("Array literal", () => {
                     <p>Optimize DOM operations which are often the main performance bottleneck.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// BAD: Multiple DOM updates cause reflows
@@ -250,13 +253,14 @@ window.addEventListener("scroll", throttle(() => {
                     <p>Avoid memory leaks and optimize memory usage.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// ===== Common Memory Leaks =====
@@ -359,13 +363,14 @@ class ParticlePool {
                     <p>Choose efficient algorithms and data structures.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// ===== Use Map for frequent lookups =====
@@ -454,13 +459,14 @@ fibonacci(40); // Fast with memoization</code></pre>
                     <p>Load resources only when needed.</p>
 
                     <div class="code-block">
-                        <div class="code-header">
-                            <span>JavaScript</span>
-                            <button class="copy-btn" aria-label="Copy code">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="code-block-header">
+                            <span class="code-block-title">JavaScript</span>
+                            <button class="code-block-copy" aria-label="Copy code">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                 </svg>
+                                Copy
                             </button>
                         </div>
                         <pre><code class="language-javascript">// ===== Dynamic Imports =====
@@ -540,8 +546,216 @@ class VirtualList {
     }
 }</code></pre>
                     </div>
+
+
+                <!-- Web Vitals -->
+                <h2 id="web-vitals">Core Web Vitals</h2>
+                <p>Core Web Vitals are Google's metrics for user experience. They measure loading (LCP), interactivity (INP), and visual stability (CLS).</p>
+
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span>JavaScript - Measuring Web Vitals</span>
+                        <button class="code-block-copy">Copy</button>
+                    </div>
+                    <pre><code class="language-javascript">// Using the web-vitals library
+import { onLCP, onINP, onCLS, onFCP, onTTFB } from 'web-vitals';
+
+function sendToAnalytics(metric) {
+    const body = JSON.stringify({
+        name: metric.name,
+        value: metric.value,
+        rating: metric.rating,   // 'good', 'needs-improvement', 'poor'
+        delta: metric.delta,     // Change since last report
+        id: metric.id,
+        navigationType: metric.navigationType
+    });
+    
+    // Use sendBeacon for reliability
+    navigator.sendBeacon('/analytics', body);
+}
+
+// Largest Contentful Paint (LCP) - loading performance
+// Good: < 2.5s, Poor: > 4s
+onLCP(sendToAnalytics);
+
+// Interaction to Next Paint (INP) - responsiveness
+// Good: < 200ms, Poor: > 500ms
+onINP(sendToAnalytics);
+
+// Cumulative Layout Shift (CLS) - visual stability
+// Good: < 0.1, Poor: > 0.25
+onCLS(sendToAnalytics);
+
+// First Contentful Paint (FCP)
+onFCP(sendToAnalytics);
+
+// Time to First Byte (TTFB)
+onTTFB(sendToAnalytics);
+
+// Manual Performance Observer
+const observer = new PerformanceObserver((list) => {
+    for (const entry of list.getEntries()) {
+        console.log(`${entry.name}: ${entry.startTime.toFixed(0)}ms`);
+    }
+});
+
+observer.observe({ type: 'largest-contentful-paint', buffered: true });
+observer.observe({ type: 'layout-shift', buffered: true });
+observer.observe({ type: 'first-input', buffered: true });</code></pre>
+                </div>
+
+
+                <!-- Code Splitting -->
+                <h2 id="code-splitting">Code Splitting</h2>
+                <p>Code splitting breaks your bundle into smaller chunks that load on demand, reducing initial load time and improving performance.</p>
+
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span>JavaScript - Code Splitting Patterns</span>
+                        <button class="code-block-copy">Copy</button>
+                    </div>
+                    <pre><code class="language-javascript">// Route-based splitting
+const routes = {
+    '/': () => import('./pages/Home.js'),
+    '/about': () => import('./pages/About.js'),
+    '/dashboard': () => import('./pages/Dashboard.js')
+};
+
+async function navigate(path) {
+    const loader = routes[path];
+    if (loader) {
+        const module = await loader();
+        module.default.render();
+    }
+}
+
+// Component-based splitting
+async function loadEditor() {
+    const { Editor } = await import('./components/Editor.js');
+    return new Editor();
+}
+
+// Prefetch on hover/focus
+document.querySelectorAll('a').forEach(link => {
+    link.addEventListener('mouseenter', () => {
+        const path = link.getAttribute('href');
+        if (routes[path]) {
+            routes[path](); // Start loading
+        }
+    }, { once: true });
+});
+
+// Webpack magic comments
+const Dashboard = React.lazy(() => 
+    import(
+        /* webpackChunkName: "dashboard" */
+        /* webpackPrefetch: true */
+        './Dashboard'
+    )
+);
+
+// Conditional loading
+const loadPolyfills = async () => {
+    const polyfills = [];
+    
+    if (!('IntersectionObserver' in window)) {
+        polyfills.push(import('intersection-observer'));
+    }
+    
+    if (!('ResizeObserver' in window)) {
+        polyfills.push(import('resize-observer-polyfill'));
+    }
+    
+    await Promise.all(polyfills);
+};
+
+// Load on demand
+button.addEventListener('click', async () => {
+    const { Chart } = await import('chart.js');
+    new Chart(canvas, config);
+});</code></pre>
+                </div>
+
+
+                <!-- Resource Hints -->
+                <h2 id="resource-hints">Resource Hints & Preloading</h2>
+                <p>Resource hints tell the browser about resources it will need soon, allowing it to fetch them early and improve perceived performance.</p>
+
+                <div class="code-block">
+                    <div class="code-block-header">
+                        <span>JavaScript - Resource Hints</span>
+                        <button class="code-block-copy">Copy</button>
+                    </div>
+                    <pre><code class="language-javascript">// Preload - high priority, needed soon
+// &lt;link rel="preload" href="/fonts/main.woff2" as="font" crossorigin&gt;
+// &lt;link rel="preload" href="/hero.jpg" as="image"&gt;
+
+// Prefetch - low priority, might need later
+// &lt;link rel="prefetch" href="/next-page.js"&gt;
+
+// Preconnect - establish connection early
+// &lt;link rel="preconnect" href="https://api.example.com"&gt;
+// &lt;link rel="dns-prefetch" href="https://cdn.example.com"&gt;
+
+// Dynamic resource hints
+function addResourceHint(type, url, options = {}) {
+    const link = document.createElement('link');
+    link.rel = type;
+    link.href = url;
+    
+    if (options.as) link.as = options.as;
+    if (options.crossOrigin) link.crossOrigin = options.crossOrigin;
+    
+    document.head.appendChild(link);
+}
+
+// Preload critical resources
+addResourceHint('preload', '/api/user', { as: 'fetch', crossOrigin: 'anonymous' });
+
+// Prefetch likely next pages
+addResourceHint('prefetch', '/next-page.html');
+
+// Preconnect to API server
+addResourceHint('preconnect', 'https://api.example.com');
+
+// Fetch priority API
+// &lt;img src="hero.jpg" fetchpriority="high"&gt;
+// &lt;img src="footer.jpg" fetchpriority="low"&gt;
+// &lt;script src="critical.js" fetchpriority="high"&gt;&lt;/script&gt;
+
+// Loading attribute for lazy loading
+// &lt;img src="below-fold.jpg" loading="lazy"&gt;
+// &lt;iframe src="widget.html" loading="lazy"&gt;&lt;/iframe&gt;
+
+// Native lazy loading with fallback
+const img = document.createElement('img');
+if ('loading' in img) {
+    img.loading = 'lazy';
+    img.src = 'image.jpg';
+} else {
+    // Use IntersectionObserver fallback
+}</code></pre>
+                </div>
+
+                <div class="info-box info-box-tip">
+                    <div class="info-box-header">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                            <path d="M2 17l10 5 10-5"></path>
+                            <path d="M2 12l10 5 10-5"></path>
+                        </svg>
+                        <span>Performance Checklist</span>
+                    </div>
+                    <ul>
+                        <li><strong>Measure:</strong> Use Lighthouse, WebPageTest, and real user monitoring</li>
+                        <li><strong>Reduce:</strong> Minimize bundle size, compress images, remove unused code</li>
+                        <li><strong>Defer:</strong> Load non-critical resources lazily</li>
+                        <li><strong>Cache:</strong> Use browser caching and service workers</li>
+                        <li><strong>Optimize:</strong> Use efficient algorithms and avoid layout thrashing</li>
+                    </ul>
+                </div>
+
                 
-            <h2 id="summary">
                     <h2 id="summary">Summary</h2>
                     <div class="summary-grid">
                         <div class="summary-item">
@@ -604,6 +818,9 @@ class VirtualList {
                     <li><a href="#memory-management">Memory Management</a></li>
                     <li><a href="#algorithm-optimization">Algorithm Optimization</a></li>
                     <li><a href="#lazy-loading">Lazy Loading</a></li>
+                    <li><a href="#web-vitals">Core Web Vitals</a></li>
+                    <li><a href="#code-splitting">Code Splitting</a></li>
+                    <li><a href="#resource-hints">Resource Hints</a></li>
                     <li><a href="#summary">Summary</a></li>
                 </ul>
             </div>
